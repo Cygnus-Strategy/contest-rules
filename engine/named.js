@@ -159,7 +159,14 @@ export function contactPoints(c, q) {
   throw new Error(`${c.id}: no points rule`);
 }
 
-/** Fill {name} placeholders in a text template. */
+/**
+ * Fill placeholders in a text template. {name} is the value; {name:word} is the value and the word, plural unless the
+ * value is 1 ({points:point} is "1 point" or "2 points"); {name:word/words} gives the plural when it isn't word + s.
+ */
 export function fill(/** @type {string} */ text, /** @type {Record<string, unknown>} */ vars) {
-  return text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  return text.replace(/\{(\w+)(?::([^}/]+)(?:\/([^}]+))?)?\}/g, (m, k, one, many) => {
+    if (!(k in vars)) return m;
+    const v = vars[k];
+    return one === undefined ? String(v) : `${v} ${v === 1 ? one : many ?? one + 's'}`;
+  });
 }

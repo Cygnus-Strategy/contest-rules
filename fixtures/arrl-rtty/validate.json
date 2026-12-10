@@ -1,14 +1,14 @@
 [
   {
     "contact": {"band": "20", "mode": "RY", "call": "N1TEST", "x": ["", "NY"]},
-    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": true, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": true, "newMultiplier": false, "sent": ["599", "7"], "worked": [2]}
   },
   {
     "contact": {"band": "80", "mode": "RY", "call": "N1TEST", "x": ["", "NY"]},
-    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": false, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": false, "newMultiplier": false, "sent": ["599", "7"], "worked": []}
   },
   {
     "contact": {"band": "80", "mode": "RY", "call": "K3FAKE", "x": ["", "JAL"]},
-    "expected": {"call": "ok", "exchange": ["599", "JAL"], "errors": ["", "list"], "dupe": false, "newMultiplier": true}
+    "expected": {"call": "ok", "exchange": ["599", "JAL"], "errors": ["", "list"], "dupe": false, "newMultiplier": true, "sent": ["599", "7"], "worked": []}
   }
 ]

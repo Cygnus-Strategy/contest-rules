@@ -1,10 +1,10 @@
 [
   {
     "contact": {"band": "144", "mode": "DG", "call": "N1TEST", "x": ["EN61"]},
-    "expected": {"call": "ok", "exchange": ["EN61"], "errors": [""], "dupe": true, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["EN61"], "errors": [""], "dupe": true, "newMultiplier": false, "sent": ["DM79"], "worked": [2]}
   },
   {
     "contact": {"band": "144", "mode": "DG", "call": "JA1DEMO", "x": ["PM95"]},
-    "expected": {"call": "ok", "exchange": ["PM95"], "errors": [""], "dupe": false, "newMultiplier": true}
+    "expected": {"call": "ok", "exchange": ["PM95"], "errors": [""], "dupe": false, "newMultiplier": true, "sent": ["DM79"], "worked": []}
   }
 ]

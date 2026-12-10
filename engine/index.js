@@ -55,6 +55,9 @@ export { distanceKm, gridCenter, baseCall, category, isRover, modeGroup, outside
  * @property {number} score
  * @property {string} description
  * @property {number} outside     Contest contacts on a band or mode the category doesn't allow (not counted).
+ * @property {number} count       Contacts that count: inside the operating windows and the category, not dupes.
+ * @property {number} practiceCount  Every contact logged outside the operating windows (Callboard shows it as a separate count).
+ * @property {number} scoreMultipliers  The multiplier the score uses (an ARRL VHF rover's own grids included).
  * @property {{score: number, description: string, points: number, multipliers: number, contacts: number}} practice
  *   The practice contacts scored on their own. Never part of the score; Callboard shows it before the contest.
  */
@@ -191,11 +194,12 @@ function scoreGroup(/** @type {Contest} */ contest, /** @type {Log} */ log, /** 
     own.add((q.s || [])[0]);
   }
   /** @type {Tally} */
-  const T = { points, multipliers: mults.size, ownGrids: own.size, byBand, contacts, score: 0, description: '', outside: 0, practice: /** @type {any} */ (null) };
+  const T = { points, multipliers: mults.size, ownGrids: own.size, byBand, contacts, score: 0, description: '', outside: 0, count: n, practiceCount: 0, scoreMultipliers: mults.size, practice: /** @type {any} */ (null) };
   const method = SCORE[contest.score.method];
   if (!method) throw new Error(`${contest.id}: unknown score method ${contest.score.method}`);
   const { score, vars } = method(T, contest, log);
   T.score = score;
+  if (typeof vars.multipliers === 'number') T.scoreMultipliers = vars.multipliers;
   T.description = fill(contest.score.text, { points: T.points, multipliers: T.multipliers, own: T.ownGrids, ...vars });
   return { T, seen, mults, n };
 }
@@ -211,6 +215,7 @@ function run(/** @type {Contest} */ contest, /** @type {Log} */ log) {
   const T = live.T;
   T.contacts = contacts;
   T.outside = contacts.filter((q) => q.outside && !q.practice).length;
+  T.practiceCount = contacts.filter((q) => q.practice).length;
   if (T.outside) T.description += ` (${T.outside} ${T.outside === 1 ? 'contact' : 'contacts'} outside your category not counted)`;
   T.practice = { score: prac.T.score, description: prac.T.description, points: prac.T.points, multipliers: prac.T.multipliers, contacts: prac.n };
   return { T, live, prac };
@@ -246,6 +251,8 @@ export function fieldError(field, v) {
  * falls outside the operating windows.
  * Values are expected upper case, as Callboard's entry fields make them. A 'list' error is a warning Callboard lets
  * the operator override; 'missing' and 'bad' block logging.
+ * `sent` is the exchange this station would send for it, and `worked` the contacts already logged in its group with
+ * the same dupe key (with `rework`, the contact may still be new; Callboard uses them to hint at a rover who moved).
  * @param {Contest} contest @param {Log} log
  * @param {{call: string, x?: string[], band: string, mode?: string, t?: number|string}} contact
  */
@@ -259,6 +266,8 @@ export function validate(contest, log, contact) {
   const { live, prac } = run(contest, log), g = contact.t !== undefined && !inWindow(contest, log, contact.t) ? prac : live;
   const mk = multiplierKey(contest, q, log);
   return {
+    sent: q.s,
+    worked: (g.seen.get(dupeKey(contest, q, log)) || []).map((o) => ({ ...o })),
     call: new RegExp(contest.shared.patterns.call).test(contact.call) ? 'ok' : 'bad',
     exchange: x,
     fields,

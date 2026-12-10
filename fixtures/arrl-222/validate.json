@@ -1,14 +1,14 @@
 [
   {
     "contact": {"band": "222", "mode": "FM", "call": "N1TEST", "x": ["DM79AB"]},
-    "expected": {"call": "ok", "exchange": ["DM79AB"], "errors": [""], "dupe": true, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["DM79AB"], "errors": [""], "dupe": true, "newMultiplier": false, "sent": ["DM79AA"], "worked": [2]}
   },
   {
     "contact": {"band": "902", "mode": "FM", "call": "N1TEST", "x": ["DM79AB"]},
-    "expected": {"call": "ok", "exchange": ["DM79AB"], "errors": [""], "dupe": false, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["DM79AB"], "errors": [""], "dupe": false, "newMultiplier": false, "sent": ["DM79AA"], "worked": []}
   },
   {
     "contact": {"band": "222", "mode": "FM", "call": "N4MOCK", "x": ["DM79"]},
-    "expected": {"call": "ok", "exchange": ["DM79"], "errors": ["bad"], "dupe": false, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["DM79"], "errors": ["bad"], "dupe": false, "newMultiplier": false, "sent": ["DM79AA"], "worked": []}
   }
 ]

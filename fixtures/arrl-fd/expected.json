@@ -1,12 +1,15 @@
 {
   "score": 70,
-  "description": "14 points × 5 power (bonus points not included)",
+  "description": "14 points × 5 for power (bonus points not included)",
   "points": 14,
   "multipliers": 0,
+  "scoreMultipliers": 0,
   "ownGrids": 1,
   "byBand": {"20": 4, "40": 4, "144": 1},
+  "count": 9,
   "outside": 0,
-  "practice": {"score": 5, "description": "1 points × 5 power (bonus points not included)", "points": 1, "multipliers": 0, "contacts": 1},
+  "practiceCount": 1,
+  "practice": {"score": 5, "description": "1 point × 5 for power (bonus points not included)", "points": 1, "multipliers": 0, "contacts": 1},
   "contacts": [
     {"id": 1, "dupe": false, "mult": false, "practice": true, "outside": false},
     {"id": 2, "dupe": false, "mult": false, "practice": false, "outside": false},

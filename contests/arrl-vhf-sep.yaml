@@ -87,8 +87,8 @@ points:
 
 score:
   method: points-times-multipliers-plus-rover-grids
-  text: '{points} points × {multipliers} grids{rover}'
-  roverText: ' (incl. {own} you activated)'
+  text: '{points:point} × {multipliers:grid}{rover}'
+  roverText: ' (including {own} you activated)'
 
 editions:
   - year: 2027

@@ -66,7 +66,7 @@ points:
 
 score:
   method: winter-field-day-objectives
-  text: '{points} points × (objective multiplier {objectives} + 1)'
+  text: '{points:point} × (objectives {objectives} + 1)'
 
 objectives:
   - id: altEq

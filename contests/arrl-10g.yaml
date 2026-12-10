@@ -49,7 +49,7 @@ points:
 score:
   method: points-plus-per-multiplier
   perMultiplier: 100
-  text: '{points} distance points + {multipliers} × 100 per station and band'
+  text: '{points:distance point} + {multipliers} × 100 per station and band'
 
 editions:
   - year: 2027

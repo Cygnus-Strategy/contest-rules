@@ -1,12 +1,15 @@
 {
   "score": 494,
-  "description": "26 points × (objective multiplier 18 + 1)",
+  "description": "26 points × (objectives 18 + 1)",
   "points": 26,
   "multipliers": 0,
+  "scoreMultipliers": 0,
   "ownGrids": 1,
   "byBand": {"10": 3, "15": 3, "20": 3, "40": 3, "80": 3, "144": 1, "160": 3},
+  "count": 19,
   "outside": 0,
-  "practice": {"score": 11, "description": "1 points × (objective multiplier 10 + 1)", "points": 1, "multipliers": 0, "contacts": 1},
+  "practiceCount": 1,
+  "practice": {"score": 11, "description": "1 point × (objectives 10 + 1)", "points": 1, "multipliers": 0, "contacts": 1},
   "contacts": [
     {"id": 1, "dupe": false, "mult": false, "practice": true, "outside": false},
     {"id": 2, "dupe": false, "mult": false, "practice": false, "outside": false},

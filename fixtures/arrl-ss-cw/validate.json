@@ -1,14 +1,38 @@
 [
   {
     "contact": {"band": "20", "mode": "CW", "call": "N1TEST", "x": ["20", "A", "85", "ENY"]},
-    "expected": {"call": "ok", "exchange": ["20", "A", "85", "ENY"], "errors": ["", "", "", ""], "dupe": true, "newMultiplier": false}
+    "expected": {
+      "call": "ok",
+      "exchange": ["20", "A", "85", "ENY"],
+      "errors": ["", "", "", ""],
+      "dupe": true,
+      "newMultiplier": false,
+      "sent": ["7", "A", "03", "CO"],
+      "worked": [2]
+    }
   },
   {
     "contact": {"band": "20", "mode": "CW", "call": "N7FAKE", "x": ["21", "S", "75", "NFL"]},
-    "expected": {"call": "ok", "exchange": ["21", "S", "75", "NFL"], "errors": ["", "", "", ""], "dupe": false, "newMultiplier": false}
+    "expected": {
+      "call": "ok",
+      "exchange": ["21", "S", "75", "NFL"],
+      "errors": ["", "", "", ""],
+      "dupe": false,
+      "newMultiplier": false,
+      "sent": ["7", "A", "03", "CO"],
+      "worked": []
+    }
   },
   {
     "contact": {"band": "20", "mode": "CW", "call": "N7FAKE", "x": ["21", "X", "7", "ZZZ"]},
-    "expected": {"call": "ok", "exchange": ["21", "X", "7", "ZZZ"], "errors": ["", "bad", "bad", "list"], "dupe": false, "newMultiplier": true}
+    "expected": {
+      "call": "ok",
+      "exchange": ["21", "X", "7", "ZZZ"],
+      "errors": ["", "bad", "bad", "list"],
+      "dupe": false,
+      "newMultiplier": true,
+      "sent": ["7", "A", "03", "CO"],
+      "worked": []
+    }
   }
 ]

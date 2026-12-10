@@ -1,14 +1,14 @@
 [
   {
     "contact": {"band": "50", "mode": "FM", "call": "W2DEMO", "x": ["DM69"]},
-    "expected": {"call": "ok", "exchange": ["DM69"], "errors": [""], "dupe": false, "newMultiplier": true}
+    "expected": {"call": "ok", "exchange": ["DM69"], "errors": [""], "dupe": false, "newMultiplier": true, "sent": ["DM79"], "worked": []}
   },
   {
     "contact": {"band": "144", "mode": "FM", "call": "W2DEMO", "x": ["DM69"]},
-    "expected": {"call": "ok", "exchange": ["DM69"], "errors": [""], "dupe": true, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["DM69"], "errors": [""], "dupe": true, "newMultiplier": false, "sent": ["DM79"], "worked": [5]}
   },
   {
     "contact": {"band": "144", "mode": "FM", "call": "N7FAKE", "x": ["dm79"]},
-    "expected": {"call": "ok", "exchange": ["dm79"], "errors": ["bad"], "dupe": false, "newMultiplier": true}
+    "expected": {"call": "ok", "exchange": ["dm79"], "errors": ["bad"], "dupe": false, "newMultiplier": true, "sent": ["DM79"], "worked": []}
   }
 ]

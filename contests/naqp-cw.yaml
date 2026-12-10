@@ -42,7 +42,7 @@ exchange:
 dupe: [band, call]
 
 multiplier:
-  label: Mults
+  label: Multipliers
   # Rule 11: other North American entities log their DXCC prefix, so the Dominican Republic logs HI like Hawaii.
   # A location of HI from an HI-prefix call is counted as the Dominican Republic.
   key:
@@ -52,7 +52,7 @@ multiplier:
 
 points: {fixed: 1}
 
-score: {method: points-times-multipliers, text: '{points} contacts × {multipliers} band mults'}
+score: {method: points-times-multipliers, text: '{points:contact} × {multipliers:band multiplier}'}
 
 editions:
   - year: 2027

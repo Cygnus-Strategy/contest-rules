@@ -1,12 +1,15 @@
 {
   "score": 16,
-  "description": "4 contacts × 4 band mults",
+  "description": "4 contacts × 4 band multipliers",
   "points": 4,
   "multipliers": 4,
+  "scoreMultipliers": 4,
   "ownGrids": 1,
   "byBand": {"20": 1, "40": 1, "80": 2},
+  "count": 4,
   "outside": 0,
-  "practice": {"score": 0, "description": "0 contacts × 0 band mults", "points": 0, "multipliers": 0, "contacts": 0},
+  "practiceCount": 0,
+  "practice": {"score": 0, "description": "0 contacts × 0 band multipliers", "points": 0, "multipliers": 0, "contacts": 0},
   "contacts": [
     {"id": 1, "dupe": false, "mult": true, "practice": false, "outside": false},
     {"id": 2, "dupe": false, "mult": true, "practice": false, "outside": false},

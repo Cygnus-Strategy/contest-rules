@@ -55,7 +55,7 @@ points:
   byBand: {'144': 2}
   default: 1
 
-score: {method: points-times-multipliers, text: '{points} points × {multipliers} grids'}
+score: {method: points-times-multipliers, text: '{points:point} × {multipliers:grid}'}
 
 editions:
   - year: 2027
