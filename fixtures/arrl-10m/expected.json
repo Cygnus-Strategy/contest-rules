@@ -1,12 +1,15 @@
 {
   "score": 32,
-  "description": "8 points × 4 mults (DX by prefix, estimated) (3 contacts outside your category not counted)",
+  "description": "8 points × 4 multipliers (DX counted by prefix, an estimate) (3 contacts outside your category not counted)",
   "points": 8,
   "multipliers": 4,
+  "scoreMultipliers": 4,
   "ownGrids": 1,
   "byBand": {"10": 4},
+  "count": 4,
   "outside": 3,
-  "practice": {"score": 0, "description": "0 points × 0 mults (DX by prefix, estimated)", "points": 0, "multipliers": 0, "contacts": 0},
+  "practiceCount": 1,
+  "practice": {"score": 0, "description": "0 points × 0 multipliers (DX counted by prefix, an estimate)", "points": 0, "multipliers": 0, "contacts": 0},
   "contacts": [
     {"id": 1, "dupe": false, "mult": false, "practice": true, "outside": true},
     {"id": 2, "dupe": false, "mult": false, "practice": false, "outside": true},

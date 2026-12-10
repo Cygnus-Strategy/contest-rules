@@ -7,7 +7,7 @@ Thank you for helping keep these rules right. A wrong rule can cost someone thei
 1. **One contest per pull request.** If a sponsor changed two contests, send two pull requests.
 2. **Cite the sponsor's rules.** Link the rules page or PDF and name the section, like "2027 rules, section 5.2". A rule from memory or from another logger isn't enough.
 3. **Add or update the fixture.** Every contest has a made-up log in `fixtures/<id>/` with its exact expected score and Cabrillo file. Change it so it shows your rule working.
-4. **Run the checks:** `npm ci`, `npm run validate` and `npm test`.
+4. **Run the checks:** `npm ci`, `npm run build`, `npm run validate` and `npm test`. Commit `dist/` with your change.
 5. **A person approves every merge.** CODEOWNERS asks for a review automatically. Nothing merges on a green check alone.
 
 ## Making a change
@@ -16,7 +16,7 @@ Thank you for helping keep these rules right. A wrong rule can cost someone thei
 2. If the rule changes the score or the Cabrillo file, add contacts to `fixtures/<id>/log.json` that show it. For example, if 2 m now counts 3 points, make sure the log has a 2 m contact.
 3. Run `npm run fixture -- <id>`. It rewrites the expected outputs from your change.
 4. Read the diff of `fixtures/<id>/` line by line and check it against the sponsor's rules. That diff is what your reviewer checks too, so say in the pull request why each changed number is right.
-5. Run `npm run validate` and `npm test`.
+5. Run `npm run build` (it rewrites `dist/callboard-rules.js`, the copy browsers load), then `npm run validate` and `npm test`.
 
 ### A new year
 
@@ -60,6 +60,16 @@ The schema in `schema/contest.schema.json` is the full reference. Field by field
 | `maintainers` | GitHub handles of people who look after this contest. Empty is fine. |
 
 Key parts (`dupe` and `multiplier.key`) are `band`, `mode`, `modeGroup`, `call`, `baseCall` (the call without anything after a slash), or `{exchange: n}` and `{sent: n}` for a field, counted from 0. A part can add `chars: 4` (first 4 characters), `when: their-call-is-rover` or `when: my-log-is-rover` (left out otherwise), or `whenNumber: dx-prefix` (a number becomes DX plus the call's prefix).
+
+## Releases and how a fix reaches Callboard
+
+Callboard runs a tagged release of this repo, not main. After a change merges, a maintainer releases it:
+
+1. Bump `version` in `package.json` (semver: a fix or a rule change for a new year is a patch or minor; a change to the engine's API that breaks callers is major) and add a `CHANGELOG.md` entry saying what changes for someone's score or log file.
+2. `npm run build`, `npm run validate`, `npm test`. The build writes the version into `dist/callboard-rules.js`.
+3. Merge that to main, then tag it: `git tag v1.2.0 && git push origin v1.2.0`. Never move or reuse a tag.
+
+Callboard then moves its pin to the new tag, copies the build into its site, runs every fixture here through its page, and deploys to callboard.club.
 
 ## Becoming a maintainer
 

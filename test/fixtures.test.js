@@ -17,7 +17,7 @@ for (const id of contestIds()) {
   test(`${id}: score`, () => {
     const exp = json(id, 'expected.json'), T = tally(contest, log());
     assert.deepEqual(
-      { score: T.score, description: T.description, points: T.points, multipliers: T.multipliers, ownGrids: T.ownGrids, byBand: T.byBand, outside: T.outside, practice: T.practice, contacts: T.contacts.map((q) => ({ id: q.id, dupe: q.dupe, mult: q.mult, practice: q.practice, outside: q.outside })) },
+      { score: T.score, description: T.description, points: T.points, multipliers: T.multipliers, scoreMultipliers: T.scoreMultipliers, ownGrids: T.ownGrids, byBand: T.byBand, count: T.count, outside: T.outside, practiceCount: T.practiceCount, practice: T.practice, contacts: T.contacts.map((q) => ({ id: q.id, dupe: q.dupe, mult: q.mult, practice: q.practice, outside: q.outside })) },
       exp);
   });
 
@@ -35,7 +35,7 @@ for (const id of contestIds()) {
   test(`${id}: entry checks`, () => {
     for (const { contact, expected } of json(id, 'validate.json')) {
       const v = validate(contest, log(), contact);
-      assert.deepEqual({ call: v.call, exchange: v.exchange, errors: v.fields.map((f) => f.error), dupe: v.dupe, newMultiplier: v.newMultiplier }, expected, JSON.stringify(contact));
+      assert.deepEqual({ call: v.call, exchange: v.exchange, errors: v.fields.map((f) => f.error), dupe: v.dupe, newMultiplier: v.newMultiplier, sent: v.sent, worked: v.worked.map((q) => q.id) }, expected, JSON.stringify(contact));
     }
   });
 

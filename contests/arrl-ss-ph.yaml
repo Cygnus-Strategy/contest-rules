@@ -55,7 +55,7 @@ multiplier:
 
 points: {fixed: 2}
 
-score: {method: points-times-multipliers, text: '{points} points × {multipliers} sections'}
+score: {method: points-times-multipliers, text: '{points:point} × {multipliers:section}'}
 
 editions:
   - year: 2027

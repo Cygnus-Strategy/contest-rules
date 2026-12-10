@@ -64,7 +64,7 @@ exchange:
 dupe: [call, mode]
 
 multiplier:
-  label: Mults
+  label: Multipliers
   key:
     - mode
     - {exchange: 1, whenNumber: dx-prefix}
@@ -75,7 +75,7 @@ points:
 
 score:
   method: points-times-multipliers
-  text: '{points} points × {multipliers} mults (DX by prefix, estimated)'
+  text: '{points:point} × {multipliers:multiplier} (DX counted by prefix, an estimate)'
 
 editions:
   - year: 2026

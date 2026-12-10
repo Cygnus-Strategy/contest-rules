@@ -3,9 +3,12 @@
   "description": "1151 distance points + 7 × 100 per station and band",
   "points": 1151,
   "multipliers": 7,
+  "scoreMultipliers": 7,
   "ownGrids": 3,
   "byBand": {"10G": 5, "24G": 1, "47G": 1, "75G": 1, "122G": 1},
+  "count": 9,
   "outside": 0,
+  "practiceCount": 1,
   "practice": {"score": 228, "description": "128 distance points + 1 × 100 per station and band", "points": 128, "multipliers": 1, "contacts": 1},
   "contacts": [
     {"id": 1, "dupe": false, "mult": true, "practice": true, "outside": false},

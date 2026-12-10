@@ -69,7 +69,7 @@ score:
   method: points-times-power-multiplier
   config: fdp
   default: 2
-  text: '{points} points × {power} power (bonus points not included)'
+  text: '{points:point} × {power} for power (bonus points not included)'
 
 editions:
   - year: 2027

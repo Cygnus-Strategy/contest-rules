@@ -1,12 +1,15 @@
 {
   "score": 15,
-  "description": "5 points × 3 mults (DX by prefix, estimated)",
+  "description": "5 points × 3 multipliers (DX counted by prefix, an estimate)",
   "points": 5,
   "multipliers": 3,
+  "scoreMultipliers": 3,
   "ownGrids": 1,
   "byBand": {"10": 1, "15": 1, "20": 2, "40": 1},
+  "count": 5,
   "outside": 0,
-  "practice": {"score": 1, "description": "1 points × 1 mults (DX by prefix, estimated)", "points": 1, "multipliers": 1, "contacts": 1},
+  "practiceCount": 1,
+  "practice": {"score": 1, "description": "1 point × 1 multiplier (DX counted by prefix, an estimate)", "points": 1, "multipliers": 1, "contacts": 1},
   "contacts": [
     {"id": 1, "dupe": false, "mult": true, "practice": true, "outside": false},
     {"id": 2, "dupe": false, "mult": true, "practice": false, "outside": false},

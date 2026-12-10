@@ -89,7 +89,7 @@
       "type": "object", "additionalProperties": false, "required": ["method", "text"],
       "properties": {
         "method": { "enum": ["points-times-multipliers", "points-times-multipliers-plus-rover-grids", "points", "points-plus-per-multiplier", "points-times-power-multiplier", "winter-field-day-objectives"] },
-        "text": { "type": "string", "description": "Shown under the score. Placeholders: {points}, {multipliers}, {own}, plus {rover}, {power} or {objectives} from the method." },
+        "text": { "type": "string", "description": "Shown under the score. Placeholders: {points}, {multipliers}, {own}, plus {rover}, {power} or {objectives} from the method. {points:point} adds the word, plural unless the value is 1; {name:word/words} for an irregular plural." },
         "roverText": { "type": "string" },
         "perMultiplier": { "type": "number" },
         "config": { "type": "string" },

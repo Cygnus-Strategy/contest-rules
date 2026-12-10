@@ -31,9 +31,15 @@ Anything not confirmed is marked in the contest file (`unconfirmed` on an editio
 
 ## How Callboard uses this
 
-These files and this engine are the same rules Callboard runs in your browser. Today Callboard carries its own copy, built from this repo and checked against the same fixtures; it moves to reading this package directly in early 2027. As you log, the engine checks the call and exchange, says whether a contact is a dupe or a new multiplier, and keeps the score. When the contest is over it writes the Cabrillo file (and the Field Day dupe sheet) that you send to the sponsor. Nothing about your log leaves your browser to do this.
+These files and this engine are the rules Callboard runs in your browser: Callboard loads `dist/callboard-rules.js`, this package's browser build, from a tagged release. As you log, the engine checks the call and exchange, says whether a contact is a dupe or a new multiplier, and keeps the score. When the contest is over it writes the Cabrillo file (and the Field Day dupe sheet) that you send to the sponsor. Nothing about your log leaves your browser to do this.
 
-A change merged here reaches callboard.club with the next Callboard update that takes it in.
+A change merged here reaches callboard.club like this:
+
+1. The pull request is reviewed and merged here.
+2. A maintainer releases it: the version in `package.json` and a `CHANGELOG.md` entry, `npm run build`, then a tag like `v1.2.0` on main.
+3. Callboard moves its pinned version to the new tag, copies the new build into its site, runs its tests (every fixture here is run through the Callboard page too) and deploys.
+
+So a fix usually reaches callboard.club within days of its release, not with some later app update.
 
 The score Callboard shows is a claimed score. The sponsor's log checking decides the final one.
 
@@ -45,7 +51,8 @@ data/shared.yaml       lists (ARRL sections, states, provinces, NAQP prefixes), 
 schema/                JSON Schemas for the YAML files
 engine/                validate, tally, cabrillo, dupeSheet: plain JavaScript, no dependencies
 fixtures/<id>/         a made-up log per contest with its exact expected score and Cabrillo file
-scripts/               validator, YAML loader, fixture updater
+dist/                  callboard-rules.js, the browser build (npm run build; committed, checked in CI)
+scripts/               validator, YAML loader, fixture updater, browser build
 test/                  node --test suites
 ```
 
@@ -69,7 +76,19 @@ cabrillo(contest, log, { createdBy: 'My logger 1.0' });
 validate(contest, log, { call: 'W2DEMO', band: '20', mode: 'CW', x: ['ADA', 'FL'] });
 ```
 
-In a browser, resolve each contest with `resolveContest(parsedYaml, parsedShared)` from `engine/index.js` and skip the loader.
+`tally()` also gives `count` (contacts that score), `practiceCount`, `outside` and the practice contacts' own score; `validate()` gives the exchange you would send (`sent`) and the contacts it would repeat (`worked`).
+
+In a browser, use the build: one script with no dependencies that holds the engine and every contest, already compiled from YAML to JSON, so no YAML parser ships to the browser.
+
+```html
+<script src="callboard-rules.js"></script>
+<script>
+  const { contests, tally } = ContestRules;   // also ContestRules.version and ContestRules.shared
+  tally(contests['naqp-cw'], log).score;
+</script>
+```
+
+Or resolve each contest yourself with `resolveContest(parsedYaml, parsedShared)` from `engine/index.js`.
 
 ## Proposing a change
 
@@ -85,7 +104,8 @@ You need Node.js 20 or later.
 ```
 npm ci
 npm run validate     # every contest file against the schema
-npm test             # schema, fixtures, engine
+npm test             # schema, fixtures, engine, and the browser build against the fixtures
+npm run build        # rewrite dist/callboard-rules.js after changing contests/, data/ or engine/
 ```
 
 ## License
