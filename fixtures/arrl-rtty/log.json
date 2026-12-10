@@ -1,5 +1,5 @@
 {
-  "description": "Sent from outside North America (DX sends a serial): 1 point a contact, one per band, states and provinces as multipliers.",
+  "description": "Sent from outside North America (DX sends a serial): 1 point a contact, one per band, states and provinces as multipliers. Contact 1 is practice: contest serials start again at 1.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -17,12 +17,12 @@
     "mode": "RY",
     "qsos": [
       {"id": 1, "t": "2027-01-01T18:00Z", "band": "20", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "1"]},
-      {"id": 2, "t": "2027-01-02T18:01Z", "band": "20", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "2"]},
-      {"id": 3, "t": "2027-01-02T18:02Z", "band": "40", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "3"]},
-      {"id": 4, "t": "2027-01-02T18:03Z", "band": "40", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "4"]},
-      {"id": 5, "t": "2027-01-02T18:04Z", "band": "20", "mode": "RY", "call": "VE3MOCK", "x": ["599", "ON"], "s": ["599", "5"]},
-      {"id": 6, "t": "2027-01-02T18:05Z", "band": "15", "mode": "RY", "call": "DL1TEST", "x": ["599", "101"], "s": ["599", "6"]},
-      {"id": 7, "t": "2027-01-02T18:06Z", "band": "10", "mode": "RY", "call": "W2DEMO", "x": ["599", "NY"], "s": ["599", "7"]}
+      {"id": 2, "t": "2027-01-02T18:01Z", "band": "20", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "1"]},
+      {"id": 3, "t": "2027-01-02T18:02Z", "band": "40", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "2"]},
+      {"id": 4, "t": "2027-01-02T18:03Z", "band": "40", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "3"]},
+      {"id": 5, "t": "2027-01-02T18:04Z", "band": "20", "mode": "RY", "call": "VE3MOCK", "x": ["599", "ON"], "s": ["599", "4"]},
+      {"id": 6, "t": "2027-01-02T18:05Z", "band": "15", "mode": "RY", "call": "DL1TEST", "x": ["599", "101"], "s": ["599", "5"]},
+      {"id": 7, "t": "2027-01-02T18:06Z", "band": "10", "mode": "RY", "call": "W2DEMO", "x": ["599", "NY"], "s": ["599", "6"]}
     ]
   }
 }

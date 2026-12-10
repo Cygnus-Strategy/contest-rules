@@ -1,16 +1,18 @@
 {
-  "score": 28,
-  "description": "7 points × 4 grids",
-  "points": 7,
-  "multipliers": 4,
+  "score": 18,
+  "description": "6 points × 3 grids",
+  "points": 6,
+  "multipliers": 3,
   "ownGrids": 1,
-  "byBand": {"50": 3, "144": 2},
+  "byBand": {"50": 2, "144": 2},
+  "outside": 0,
+  "practice": {"score": 1, "description": "1 points × 1 grids", "points": 1, "multipliers": 1, "contacts": 1},
   "contacts": [
-    {"id": 1, "dupe": false, "mult": true, "practice": false},
-    {"id": 2, "dupe": false, "mult": true, "practice": false},
-    {"id": 3, "dupe": true, "mult": false, "practice": false},
-    {"id": 4, "dupe": false, "mult": true, "practice": false},
-    {"id": 5, "dupe": false, "mult": false, "practice": false},
-    {"id": 6, "dupe": false, "mult": true, "practice": true}
+    {"id": 1, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 2, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 3, "dupe": true, "mult": false, "practice": false, "outside": false},
+    {"id": 4, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 5, "dupe": false, "mult": false, "practice": false, "outside": false},
+    {"id": 6, "dupe": false, "mult": true, "practice": true, "outside": false}
   ]
 }

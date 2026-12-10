@@ -1,5 +1,5 @@
 {
-  "description": "Single op, low power: 1 point a contact, multipliers per band, DX stations count for points but not multipliers.",
+  "description": "Single op, low power: 1 point a contact, multipliers per band, DX stations count for points but not multipliers. Hawaii and the Dominican Republic both log HI; the HI8 call makes it a separate multiplier.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -24,7 +24,10 @@
       {"id": 5, "t": "2027-01-09T18:04Z", "band": "40", "mode": "CW", "call": "W2DEMO", "x": ["ADA", "NY"], "s": ["SAM", "CO"]},
       {"id": 6, "t": "2027-01-09T18:05Z", "band": "20", "mode": "CW", "call": "KP4TEST", "x": ["SAM", "KP4"], "s": ["SAM", "CO"]},
       {"id": 7, "t": "2027-01-09T18:06Z", "band": "20", "mode": "CW", "call": "JA1DEMO", "x": ["ADA", "DX"], "s": ["SAM", "CO"]},
-      {"id": 8, "t": "2027-01-09T18:07Z", "band": "160", "mode": "CW", "call": "VE3MOCK", "x": ["ALEX", "ON"], "s": ["SAM", "CO"]}
+      {"id": 8, "t": "2027-01-09T18:07Z", "band": "160", "mode": "CW", "call": "VE3MOCK", "x": ["ALEX", "ON"], "s": ["SAM", "CO"]},
+      {"id": 9, "t": "2027-01-09T18:08Z", "band": "20", "mode": "CW", "call": "KH6DEMO", "x": ["ADA", "HI"], "s": ["SAM", "CO"]},
+      {"id": 10, "t": "2027-01-09T18:09Z", "band": "20", "mode": "CW", "call": "HI8DEMO", "x": ["ALEX", "HI"], "s": ["SAM", "CO"]},
+      {"id": 11, "t": "2027-01-09T18:10Z", "band": "20", "mode": "CW", "call": "KH7DEMO", "x": ["SAM", "HI"], "s": ["SAM", "CO"]}
     ]
   }
 }

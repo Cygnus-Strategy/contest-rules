@@ -32,11 +32,10 @@ exchange:
     - {id: grid6, label: Grid, pattern: '^[A-R]{2}[0-9]{2}[A-X]{2}$', maxLength: 6}
   sent: [grid]
 
-dupe:
-  - band
-  - call
-  - {exchange: 0}
-  - {sent: 0}
+# Rules 2.4, 5.3.1 and 6.3: once per band from each location; a portable designator doesn't make a call unique;
+# a station may be worked again on a band once either station has moved at least 16 km.
+dupe: [band, baseCall]
+rework: {minKm: 16}
 
 multiplier:
   label: Stations

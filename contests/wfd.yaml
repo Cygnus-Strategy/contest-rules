@@ -39,6 +39,10 @@ setupChoices:
   wpow:
     - {value: LOW, label: Low (100 W or less)}
     - {value: QRP, label: 'QRP (5 W CW/digital, 10 W phone)'}
+  # 2027 rules: Mexico stations use MX, all others outside W/VE use DX.
+  sec:
+    lists: [arrl-sections]
+    values: [MX, DX]
 
 exchange:
   received:
@@ -116,6 +120,7 @@ objectives:
   - id: qrp
     label: QRP
     multiplier: 4
+    setup: {wpow: QRP}
     description: Every station in your operation stays at 10 W or less on phone and 5 W or less on CW and digital, the whole time.
   - id: six
     label: Six continuous hours

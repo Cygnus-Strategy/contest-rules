@@ -19,7 +19,7 @@
     "modes": { "$ref": "#/$defs/modeList" },
     "setup": {
       "type": "array", "uniqueItems": true,
-      "items": { "enum": ["cat", "grid", "sec", "autoLoc", "power", "chk", "loc10", "opname", "nloc", "fdc", "fdp", "wfc", "wpow", "obj"] },
+      "items": { "enum": ["cat", "grid", "sec", "autoLoc", "power", "chk", "loc10", "opname", "nloc", "fdc", "fdp", "fdop", "wfc", "wpow", "obj"] },
       "description": "Setup questions Callboard asks. Each one is a key in the log's cfg."
     },
     "setupChoices": {
@@ -62,6 +62,11 @@
       }
     },
     "dupe": { "$ref": "#/$defs/key", "description": "Two contacts with the same key are dupes." },
+    "rework": {
+      "type": "object", "additionalProperties": false, "required": ["minKm"],
+      "description": "Distance contests: a contact with the same dupe key is not a dupe once either station has moved at least minKm (sent or received grid centers).",
+      "properties": { "minKm": { "type": "number", "exclusiveMinimum": 0 } }
+    },
     "multiplier": {
       "type": "object", "additionalProperties": false, "required": ["label"],
       "properties": {
@@ -98,6 +103,7 @@
         "properties": {
           "id": { "type": "string" }, "label": { "type": "string" }, "multiplier": { "type": "number" }, "description": { "type": "string" },
           "implies": { "type": "array", "items": { "type": "string" } },
+          "setup": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Counted when these setup values match, not ticked by hand (WFD QRP follows the QRP power category)." },
           "auto": {
             "type": "object", "additionalProperties": false, "minProperties": 1,
             "description": "Counted from the log, not ticked by hand.",
@@ -128,8 +134,8 @@
         "tagConfirmed": { "type": "boolean", "default": true, "description": "false while the tag is not confirmed in the sponsor's own rules." },
         "headers": {
           "oneOf": [
-            { "const": "standard", "description": "LOCATION, CATEGORY-* from the category, CATEGORY-TRANSMITTER: ONE and GRID-LOCATOR." },
-            { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["tag", "config"], "properties": { "tag": { "type": "string", "pattern": "^[A-Z-]+$" }, "config": { "type": "string" }, "default": { "type": "string" } } } }
+            { "const": "standard", "description": "LOCATION, CATEGORY-* from the category, CATEGORY-TRANSMITTER: ONE and GRID-LOCATOR (a rover's: the grid of its first contact in the file)." },
+            { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["tag"], "oneOf": [{ "required": ["config"] }, { "required": ["fixed"] }, { "required": ["named"] }], "properties": { "tag": { "type": "string", "pattern": "^[A-Z-]+$" }, "config": { "type": "string" }, "default": { "type": "string" }, "fixed": { "type": "string" }, "named": { "enum": ["fd-operator", "fd-power", "fd-station"], "description": "A value worked out in engine/named.js (HEADER)." } } } }
           ]
         },
         "location": { "type": "string", "description": "Setup key written as LOCATION with standard headers." },
@@ -194,15 +200,16 @@
       "description": "Parts joined with '|'.",
       "items": {
         "oneOf": [
-          { "enum": ["band", "mode", "modeGroup", "call", "baseCall"] },
+          { "enum": ["band", "mode", "modeGroup", "call", "baseCall"], "description": "baseCall: the call without designators, the longest part between slashes (W1AW/7 and W1AW/P are W1AW)." },
           {
-            "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 4,
+            "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 5,
             "properties": {
               "exchange": { "type": "integer", "minimum": 0 },
               "sent": { "type": "integer", "minimum": 0 },
               "chars": { "type": "integer", "minimum": 1, "description": "Use only the first n characters." },
               "when": { "enum": ["their-call-is-rover", "my-log-is-rover"], "description": "Leave the part out unless this holds." },
-              "whenNumber": { "enum": ["dx-prefix"], "description": "If the value is a number, use DX plus the call's prefix instead." }
+              "whenNumber": { "enum": ["dx-prefix"], "description": "If the value is a number, use DX plus the call's prefix instead." },
+              "callRule": { "enum": ["naqp-hi"], "description": "naqp-hi: location HI from an HI-prefix call is the Dominican Republic (HI-DR), not Hawaii." }
             },
             "oneOf": [{ "required": ["exchange"] }, { "required": ["sent"] }]
           }

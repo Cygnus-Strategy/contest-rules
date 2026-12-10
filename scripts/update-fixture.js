@@ -34,7 +34,7 @@ function pretty(/** @type {any} */ v, ind = '') {
 const write = (/** @type {string} */ f, /** @type {string} */ text) => { fs.writeFileSync(path.join(dir, f), text); console.log('wrote', path.relative(ROOT, path.join(dir, f))); };
 
 const T = tally(contest, log());
-write('expected.json', pretty({ score: T.score, description: T.description, points: T.points, multipliers: T.multipliers, ownGrids: T.ownGrids, byBand: T.byBand, contacts: T.contacts.map((q) => ({ id: q.id, dupe: q.dupe, mult: q.mult, practice: q.practice })) }) + '\n');
+write('expected.json', pretty({ score: T.score, description: T.description, points: T.points, multipliers: T.multipliers, ownGrids: T.ownGrids, byBand: T.byBand, outside: T.outside, practice: T.practice, contacts: T.contacts.map((q) => ({ id: q.id, dupe: q.dupe, mult: q.mult, practice: q.practice, outside: q.outside })) }) + '\n');
 write('expected.cabrillo', cabrillo(contest, log(), { ...fx.options, includePractice: true }));
 write('expected-without-practice.cabrillo', cabrillo(contest, log(), { ...fx.options, includePractice: false }));
 if (contest.submission.outputs.includes('dupe-sheet')) write('expected-dupe-sheet.txt', dupeSheet(contest, log()));

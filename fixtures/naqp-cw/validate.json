@@ -14,5 +14,9 @@
   {
     "contact": {"band": "80", "mode": "CW", "call": "N7FAKE", "x": ["ADA2", "NY"]},
     "expected": {"call": "ok", "exchange": ["ADA2", "NY"], "errors": ["bad", ""], "dupe": false, "newMultiplier": true}
+  },
+  {
+    "contact": {"band": "40", "mode": "CW", "call": "HI8DEMO", "x": ["ALEX", "HI"]},
+    "expected": {"call": "ok", "exchange": ["ALEX", "HI"], "errors": ["", ""], "dupe": false, "newMultiplier": true}
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "description": "Single op, low power (precedence A): 2 points a contact, one contact per station on any band, sections are multipliers.",
+  "description": "Single op, low power (precedence A): 2 points a contact, one contact per station on any band, sections are multipliers. Contact 1 is practice: contest serials start again at 1.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -17,12 +17,12 @@
     "mode": "CW",
     "qsos": [
       {"id": 1, "t": "2027-11-05T21:00Z", "band": "40", "mode": "CW", "call": "N1TEST", "x": ["1", "A", "85", "ENY"], "s": ["1", "A", "03", "CO"]},
-      {"id": 2, "t": "2027-11-06T21:01Z", "band": "40", "mode": "CW", "call": "N1TEST", "x": ["12", "A", "85", "ENY"], "s": ["2", "A", "03", "CO"]},
-      {"id": 3, "t": "2027-11-06T21:02Z", "band": "20", "mode": "CW", "call": "N1TEST", "x": ["13", "A", "85", "ENY"], "s": ["3", "A", "03", "CO"]},
-      {"id": 4, "t": "2027-11-06T21:03Z", "band": "20", "mode": "CW", "call": "W2DEMO", "x": ["140", "B", "99", "NFL"], "s": ["4", "A", "03", "CO"]},
-      {"id": 5, "t": "2027-11-06T21:04Z", "band": "80", "mode": "CW", "call": "K3FAKE", "x": ["7", "Q", "61", "NFL"], "s": ["5", "A", "03", "CO"]},
-      {"id": 6, "t": "2027-11-06T21:05Z", "band": "15", "mode": "CW", "call": "VE3MOCK", "x": ["220", "U", "10", "ONS"], "s": ["6", "A", "03", "CO"]},
-      {"id": 7, "t": "2027-11-06T21:06Z", "band": "10", "mode": "CW", "call": "N4MOCK", "x": ["3", "M", "22", "CO"], "s": ["7", "A", "03", "CO"]}
+      {"id": 2, "t": "2027-11-06T21:01Z", "band": "40", "mode": "CW", "call": "N1TEST", "x": ["12", "A", "85", "ENY"], "s": ["1", "A", "03", "CO"]},
+      {"id": 3, "t": "2027-11-06T21:02Z", "band": "20", "mode": "CW", "call": "N1TEST", "x": ["13", "A", "85", "ENY"], "s": ["2", "A", "03", "CO"]},
+      {"id": 4, "t": "2027-11-06T21:03Z", "band": "20", "mode": "CW", "call": "W2DEMO", "x": ["140", "B", "99", "NFL"], "s": ["3", "A", "03", "CO"]},
+      {"id": 5, "t": "2027-11-06T21:04Z", "band": "80", "mode": "CW", "call": "K3FAKE", "x": ["7", "Q", "61", "NFL"], "s": ["4", "A", "03", "CO"]},
+      {"id": 6, "t": "2027-11-06T21:05Z", "band": "15", "mode": "CW", "call": "VE3MOCK", "x": ["220", "U", "10", "ONS"], "s": ["5", "A", "03", "CO"]},
+      {"id": 7, "t": "2027-11-06T21:06Z", "band": "10", "mode": "CW", "call": "N4MOCK", "x": ["3", "M", "22", "CO"], "s": ["6", "A", "03", "CO"]}
     ]
   }
 }

@@ -5,13 +5,15 @@
   "multipliers": 3,
   "ownGrids": 1,
   "byBand": {"10": 1, "15": 1, "20": 2, "40": 1},
+  "outside": 0,
+  "practice": {"score": 1, "description": "1 points × 1 mults (DX by prefix, estimated)", "points": 1, "multipliers": 1, "contacts": 1},
   "contacts": [
-    {"id": 1, "dupe": false, "mult": true, "practice": true},
-    {"id": 2, "dupe": true, "mult": false, "practice": false},
-    {"id": 3, "dupe": false, "mult": false, "practice": false},
-    {"id": 4, "dupe": true, "mult": false, "practice": false},
-    {"id": 5, "dupe": false, "mult": true, "practice": false},
-    {"id": 6, "dupe": false, "mult": true, "practice": false},
-    {"id": 7, "dupe": false, "mult": false, "practice": false}
+    {"id": 1, "dupe": false, "mult": true, "practice": true, "outside": false},
+    {"id": 2, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 3, "dupe": false, "mult": false, "practice": false, "outside": false},
+    {"id": 4, "dupe": true, "mult": false, "practice": false, "outside": false},
+    {"id": 5, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 6, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 7, "dupe": false, "mult": false, "practice": false, "outside": false}
   ]
 }

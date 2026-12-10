@@ -5,10 +5,12 @@
   "multipliers": 4,
   "ownGrids": 1,
   "byBand": {"20": 1, "40": 1, "80": 2},
+  "outside": 0,
+  "practice": {"score": 0, "description": "0 contacts × 0 band mults", "points": 0, "multipliers": 0, "contacts": 0},
   "contacts": [
-    {"id": 1, "dupe": false, "mult": true, "practice": false},
-    {"id": 2, "dupe": false, "mult": true, "practice": false},
-    {"id": 3, "dupe": false, "mult": true, "practice": false},
-    {"id": 4, "dupe": false, "mult": true, "practice": false}
+    {"id": 1, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 2, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 3, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 4, "dupe": false, "mult": true, "practice": false, "outside": false}
   ]
 }

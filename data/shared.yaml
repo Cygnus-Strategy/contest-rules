@@ -40,8 +40,8 @@ lists:
     description: Canadian provinces and territories as NAQP uses them.
     values: [AB, BC, MB, NB, NL, NT, NS, NU, 'ON', PE, QC, SK, YT]
   naqp-prefixes:
-    description: Other North American prefixes that count as NAQP multipliers.
-    values: ['4U1', '6Y', '8P', C6, CM, CY9, CY0, FG, FJ, FM, FO, FP, FS, HH, HI, HK0, HP, HR, J3, J6, J7, J8, KG4, KP1, KP2, KP4, KP5, OX, PJ5, PJ7, TG, TI, TI9, V2, V3, V4, VP2E, VP2M, VP2V, VP5, VP9, XE, XF4, YN, YS, YV0, ZF]
+    description: Other North American prefixes that count as NAQP multipliers. The Dominican Republic's prefix HI is the same code as Hawaii, so it comes from us-states; its contacts are told apart by call (callRule naqp-hi).
+    values: ['4U1', '6Y', '8P', C6, CM, CY9, CY0, FG, FJ, FM, FO, FP, FS, HH, HK0, HP, HR, J3, J6, J7, J8, KG4, KP1, KP2, KP4, KP5, OX, PJ5, PJ7, TG, TI, TI9, V2, V3, V4, VP2E, VP2M, VP2V, VP5, VP9, XE, XF4, YN, YS, YV0, ZF]
 
 # Band id: display name, and the frequency column written in Cabrillo QSO lines.
 bands:
