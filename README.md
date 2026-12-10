@@ -31,9 +31,9 @@ Anything not confirmed is marked in the contest file (`unconfirmed` on an editio
 
 ## How Callboard uses this
 
-Callboard reads these contest files and runs this engine in your browser. As you log, the engine checks the call and exchange, says whether a contact is a dupe or a new multiplier, and keeps the score. When the contest is over it writes the Cabrillo file (and the Field Day dupe sheet) that you send to the sponsor. Nothing about your log leaves your browser to do this.
+These files and this engine are the same rules Callboard runs in your browser. Today Callboard carries its own copy, built from this repo and checked against the same fixtures; it moves to reading this package directly in early 2027. As you log, the engine checks the call and exchange, says whether a contact is a dupe or a new multiplier, and keeps the score. When the contest is over it writes the Cabrillo file (and the Field Day dupe sheet) that you send to the sponsor. Nothing about your log leaves your browser to do this.
 
-A change merged here reaches callboard.club with the next Callboard update.
+A change merged here reaches callboard.club with the next Callboard update that takes it in.
 
 The score Callboard shows is a claimed score. The sponsor's log checking decides the final one.
 
