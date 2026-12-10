@@ -34,12 +34,16 @@ bands:
 defaultBands: ['40', '20', '144']
 modes: [PH, FM, CW, DG]
 
-setup: [fdc, sec, fdp]
+setup: [fdc, sec, fdp, fdop]
 setupChoices:
   fdp:
     - {value: '5', label: '×5: 5 W or less, battery/solar'}
     - {value: '2', label: '×2: 100 W or less'}
     - {value: '1', label: '×1: over 100 W'}
+  fdop:
+    - {value: '', label: Go by my class}
+    - {value: SINGLE-OP, label: One operator}
+    - {value: MULTI-OP, label: More than one}
 
 exchange:
   received:
@@ -77,8 +81,14 @@ editions:
 cabrillo:
   contest: ARRL-FD
   tagConfirmed: false
+  # Category lines as in the ARRL-FD Cabrillo form at b4h.net/cabforms (the converter ARRL links); ARRL has no template of its own.
   headers:
     - {tag: LOCATION, config: sec}
+    - {tag: CATEGORY-OPERATOR, named: fd-operator}
+    - {tag: CATEGORY-BAND, fixed: ALL}
+    - {tag: CATEGORY-MODE, fixed: MIXED}
+    - {tag: CATEGORY-POWER, named: fd-power}
+    - {tag: CATEGORY-STATION, named: fd-station}
     - {tag: X-CLASS, config: fdc}
   qsoMode: mode-group
 

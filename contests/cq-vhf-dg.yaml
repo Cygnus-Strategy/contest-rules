@@ -18,20 +18,20 @@ setup: [cat, grid, sec, autoLoc]
 categories:
   - id: SOLP
     label: Single op, low power
-    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DIGI, power: LOW}
+    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DG, power: LOW}
   - id: SOHP
     label: Single op, high power
-    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DIGI, power: HIGH}
+    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DG, power: HIGH}
   - id: SOQ
     label: Single op, QRP
-    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DIGI, power: QRP}
+    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DG, power: QRP}
   - id: R
     label: Rover
     rover: true
-    cabrillo: {operator: ROVER, band: ALL, mode: DIGI, power: LOW}
+    cabrillo: {operator: ROVER, band: ALL, mode: DG, power: LOW}
   - id: HT
     label: Hilltopper (6 h, 100 W)
-    cabrillo: {operator: HILLTOPPER, band: ALL, mode: DIGI, power: LOW}
+    cabrillo: {operator: HILLTOPPER, band: ALL, mode: DG, power: LOW}
 
 exchange:
   received:

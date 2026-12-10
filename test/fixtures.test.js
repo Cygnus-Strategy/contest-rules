@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, contestIds, loadContest, loadShared } from '../scripts/load.js';
-import { cabrillo, dupeSheet, isRover, sentExchange, tally, validate } from '../engine/index.js';
+import { cabrillo, dupeSheet, isRover, nextSerial, sentExchange, tally, validate } from '../engine/index.js';
 
 const shared = loadShared();
 const read = (/** @type {string} */ id, /** @type {string} */ f) => fs.readFileSync(path.join(ROOT, 'fixtures', id, f), 'utf8');
@@ -17,7 +17,7 @@ for (const id of contestIds()) {
   test(`${id}: score`, () => {
     const exp = json(id, 'expected.json'), T = tally(contest, log());
     assert.deepEqual(
-      { score: T.score, description: T.description, points: T.points, multipliers: T.multipliers, ownGrids: T.ownGrids, byBand: T.byBand, contacts: T.contacts.map((q) => ({ id: q.id, dupe: q.dupe, mult: q.mult, practice: q.practice })) },
+      { score: T.score, description: T.description, points: T.points, multipliers: T.multipliers, ownGrids: T.ownGrids, byBand: T.byBand, outside: T.outside, practice: T.practice, contacts: T.contacts.map((q) => ({ id: q.id, dupe: q.dupe, mult: q.mult, practice: q.practice, outside: q.outside })) },
       exp);
   });
 
@@ -42,7 +42,7 @@ for (const id of contestIds()) {
   test(`${id}: sent exchange matches what was logged`, (t) => {
     const lg = log();
     if (isRover(contest, lg)) return t.skip('a rover log changes grids between contacts');
-    lg.qsos.forEach((q, i) => assert.deepEqual(sentExchange(contest, { ...lg, mode: q.mode }, i + 1), q.s, `contact ${q.id}`));
+    lg.qsos.forEach((q, i) => assert.deepEqual(sentExchange(contest, { ...lg, mode: q.mode }, nextSerial(contest, { ...lg, qsos: lg.qsos.slice(0, i) }, q.t)), q.s, `contact ${q.id}`));
   });
 
   test(`${id}: the engine does not change its input`, () => {

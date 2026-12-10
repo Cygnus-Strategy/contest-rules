@@ -21,18 +21,27 @@ setupChoices:
 categories:
   - id: SOM
     label: Single op, mixed
-    cabrillo: {mode: MIXED, assisted: NON-ASSISTED}
+    cabrillo: {band: 10M, mode: MIXED, assisted: NON-ASSISTED}
   - id: SOP
     label: Single op, phone only
     modes: [PH]
-    cabrillo: {mode: SSB, assisted: NON-ASSISTED}
+    cabrillo: {band: 10M, mode: SSB, assisted: NON-ASSISTED}
   - id: SOC
     label: Single op, CW only
     modes: [CW]
-    cabrillo: {mode: CW, assisted: NON-ASSISTED}
+    cabrillo: {band: 10M, mode: CW, assisted: NON-ASSISTED}
   - id: SOUM
     label: Single op unlimited, mixed
-    cabrillo: {mode: MIXED, assisted: ASSISTED}
+    cabrillo: {band: 10M, mode: MIXED, assisted: ASSISTED}
+  # Rules 3.2: Single Operator Unlimited may also enter phone-only or CW-only.
+  - id: SOUP
+    label: Single op unlimited, phone only
+    modes: [PH]
+    cabrillo: {band: 10M, mode: SSB, assisted: ASSISTED}
+  - id: SOUC
+    label: Single op unlimited, CW only
+    modes: [CW]
+    cabrillo: {band: 10M, mode: CW, assisted: ASSISTED}
 powers: [QRP, LOW, HIGH]
 
 exchange:

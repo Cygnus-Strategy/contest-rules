@@ -13,14 +13,18 @@ defaultBands: ['160', '80', '40', '20', '15', '10']
 modes: [CW]
 
 setup: [cat, power, chk, sec]
+# W/VE stations only (rules 2.1): no DX section, sent or received.
+setupChoices:
+  sec:
+    lists: [arrl-sections]
 
 categories:
   - id: SO
     label: Single op
-    cabrillo: {mode: CW, assisted: NON-ASSISTED}
+    cabrillo: {band: ALL, mode: CW, assisted: NON-ASSISTED}
   - id: SOU
     label: Single op unlimited
-    cabrillo: {mode: CW, assisted: ASSISTED}
+    cabrillo: {band: ALL, mode: CW, assisted: ASSISTED}
 powers: [QRP, LOW, HIGH]
 
 exchange:
@@ -31,7 +35,6 @@ exchange:
     - id: sec
       label: Section
       lists: [arrl-sections]
-      values: [DX]
       maxLength: 3
   sent:
     - serial
@@ -42,7 +45,8 @@ exchange:
     - {config: chk}
     - {config: sec}
 
-dupe: [call]
+# W1AW and W1AW/7 are the same station (Rules for Entry COND.2.1).
+dupe: [baseCall]
 
 multiplier:
   label: Sections

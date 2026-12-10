@@ -21,10 +21,10 @@ setupChoices:
 categories:
   - id: SO
     label: Single op
-    cabrillo: {mode: CW, assisted: NON-ASSISTED}
+    cabrillo: {band: ALL, mode: CW, assisted: NON-ASSISTED}
   - id: SOA
     label: Single op assisted
-    cabrillo: {mode: CW, assisted: ASSISTED}
+    cabrillo: {band: ALL, mode: CW, assisted: ASSISTED}
 powers: [LOW, QRP]
 
 exchange:
@@ -43,9 +43,11 @@ dupe: [band, call]
 
 multiplier:
   label: Mults
+  # Rule 11: other North American entities log their DXCC prefix, so the Dominican Republic logs HI like Hawaii.
+  # A location of HI from an HI-prefix call is counted as the Dominican Republic.
   key:
     - band
-    - {exchange: 1}
+    - {exchange: 1, callRule: naqp-hi}
   skip: {exchange: 1, equals: DX}
 
 points: {fixed: 1}

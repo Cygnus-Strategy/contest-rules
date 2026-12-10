@@ -3,10 +3,11 @@
 
 import { distanceKm, gridCenter } from './geo.js';
 import {
-  SCORE, SENT, WHEN, WHEN_NUMBER, category, contactPoints, fill, isRover, modeGroup, myGrid, winterFieldDayObjectives,
+  CALL_RULE, HEADER, SCORE, SENT, WHEN, WHEN_NUMBER, baseCall, category, contactPoints, fill, isRover, modeGroup, myGrid,
+  outsideCategory, winterFieldDayObjectives,
 } from './named.js';
 
-export { distanceKm, gridCenter, category, isRover, modeGroup, winterFieldDayObjectives };
+export { distanceKm, gridCenter, baseCall, category, isRover, modeGroup, outsideCategory, winterFieldDayObjectives };
 
 /**
  * A contact as Callboard stores it.
@@ -44,7 +45,7 @@ export { distanceKm, gridCenter, category, isRover, modeGroup, winterFieldDayObj
  */
 
 /**
- * @typedef {Contact & {dupe: boolean, mult: boolean, practice: boolean}} ScoredContact
+ * @typedef {Contact & {dupe: boolean, mult: boolean, practice: boolean, outside: boolean}} ScoredContact
  * @typedef {Object} Tally
  * @property {number} points
  * @property {number} multipliers
@@ -53,6 +54,9 @@ export { distanceKm, gridCenter, category, isRover, modeGroup, winterFieldDayObj
  * @property {ScoredContact[]} contacts  Copies of the log's contacts in time order, flagged.
  * @property {number} score
  * @property {string} description
+ * @property {number} outside     Contest contacts on a band or mode the category doesn't allow (not counted).
+ * @property {{score: number, description: string, points: number, multipliers: number, contacts: number}} practice
+ *   The practice contacts scored on their own. Never part of the score; Callboard shows it before the contest.
  */
 
 const toMs = (/** @type {number|string} */ t) => (typeof t === 'number' ? t : Date.parse(t));
@@ -90,7 +94,23 @@ export function inWindow(/** @type {Contest} */ contest, /** @type {Log} */ log,
 }
 
 /**
- * The exchange this station sends for contact number n (1 for the first contact).
+ * The serial number to send next: one more than the highest serial already sent, counting contest contacts
+ * and practice contacts apart (a contact at time t is practice when t is outside the operating windows).
+ * Without t the contact is taken as a contest contact. Deleting an earlier contact doesn't reuse its number.
+ * @param {Contest} contest @param {Log} log @param {number|string} [t]
+ */
+export function nextSerial(contest, log, t) {
+  const i = contest.exchange.sent.findIndex((/** @type {any} */ p) => p === 'serial' || (p && p.serialWhen !== undefined));
+  if (i < 0) return log.qsos.length + 1;
+  const practice = t !== undefined && !inWindow(contest, log, t);
+  return 1 + log.qsos.reduce((m, q) => {
+    const v = (q.s || [])[i] || '';
+    return !inWindow(contest, log, q.t) === practice && /^\d+$/.test(v) ? Math.max(m, +v) : m;
+  }, 0);
+}
+
+/**
+ * The exchange this station sends for contact number n (1 for the first contact; see nextSerial).
  * @param {Contest} contest @param {Log} log @param {number} n
  * @returns {(string|undefined)[]}
  */
@@ -118,7 +138,7 @@ function key(/** @type {Contest} */ c, /** @type {any[]} */ parts, /** @type {Co
     let v;
     if (typeof p === 'string') {
       v = p === 'band' ? q.band : p === 'mode' ? q.mode : p === 'modeGroup' ? modeGroup(q.mode)
-        : p === 'call' ? q.call : p === 'baseCall' ? q.call.split('/')[0] : undefined;
+        : p === 'call' ? q.call : p === 'baseCall' ? baseCall(q.call) : undefined;
       if (v === undefined) throw new Error(`${c.id}: unknown key part ${p}`);
     } else {
       if (p.when && !WHEN[/** @type {keyof WHEN} */ (p.when)](c, lg, q)) v = SKIP;
@@ -126,6 +146,7 @@ function key(/** @type {Contest} */ c, /** @type {any[]} */ parts, /** @type {Co
         v = ('exchange' in p ? q.x : q.s)[p.exchange ?? p.sent];
         if (v !== undefined && p.chars) v = v.slice(0, p.chars);
         if (p.whenNumber && /^\d+$/.test(v)) v = WHEN_NUMBER[/** @type {keyof WHEN_NUMBER} */ (p.whenNumber)](q);
+        if (p.callRule && v !== undefined) v = CALL_RULE[/** @type {keyof CALL_RULE} */ (p.callRule)](v, q);
       }
     }
     if (v !== SKIP) out.push(v ?? '');
@@ -144,21 +165,25 @@ export function multiplierKey(/** @type {Contest} */ c, /** @type {Contact} */ q
   return key(c, m.key, q, lg) || null;
 }
 
-/**
- * Score a log. Contacts are taken in time order; the first of each dupe key scores, later ones are dupes.
- * Contacts outside the operating windows are flagged practice but still counted, as Callboard does today.
- * @param {Contest} contest @param {Log} log
- * @returns {Tally}
- */
-export function tally(contest, log) {
-  const seen = new Set(), mults = new Set(), own = new Set(), byBand = /** @type {Record<string, number>} */ ({});
-  let points = 0;
-  const contacts = log.qsos.map((q) => /** @type {ScoredContact} */ ({ ...q })).sort((a, b) => toMs(a.t) - toMs(b.t));
+/** True when q repeats an accepted contact: same dupe key and, with `rework`, neither station has moved far enough. */
+function isDupe(/** @type {Contest} */ c, /** @type {Log} */ lg, /** @type {Contact} */ q, /** @type {Map<string, Contact[]>} */ seen) {
+  const prev = seen.get(dupeKey(c, q, lg));
+  if (!prev) return false;
+  if (!c.rework) return true;
+  const near = (/** @type {string} */ a, /** @type {string} */ b) => (distanceKm(a, b) || 0) < c.rework.minKm;
+  return prev.some((o) => near((o.s || [])[0], (q.s || [])[0]) && near((o.x || [])[0], (q.x || [])[0]));
+}
+
+/** Score one group of contacts (contest or practice) on its own: dupes and multipliers never cross groups. */
+function scoreGroup(/** @type {Contest} */ contest, /** @type {Log} */ log, /** @type {ScoredContact[]} */ contacts) {
+  const seen = /** @type {Map<string, Contact[]>} */ (new Map()), mults = new Set(), own = new Set(), byBand = /** @type {Record<string, number>} */ ({});
+  let points = 0, n = 0;
   for (const q of contacts) {
-    const k = dupeKey(contest, q, log);
-    q.dupe = seen.has(k); q.mult = false; q.practice = !inWindow(contest, log, q.t);
+    q.dupe = isDupe(contest, log, q, seen);
     if (q.dupe) continue;
-    seen.add(k);
+    const k = dupeKey(contest, q, log);
+    (seen.get(k) || seen.set(k, []).get(k) || []).push(q);
+    n++;
     points += contactPoints(contest, q);
     const mk = multiplierKey(contest, q, log);
     if (mk && !mults.has(mk)) { q.mult = true; mults.add(mk); }
@@ -166,13 +191,41 @@ export function tally(contest, log) {
     own.add((q.s || [])[0]);
   }
   /** @type {Tally} */
-  const T = { points, multipliers: mults.size, ownGrids: own.size, byBand, contacts, score: 0, description: '' };
+  const T = { points, multipliers: mults.size, ownGrids: own.size, byBand, contacts, score: 0, description: '', outside: 0, practice: /** @type {any} */ (null) };
   const method = SCORE[contest.score.method];
   if (!method) throw new Error(`${contest.id}: unknown score method ${contest.score.method}`);
   const { score, vars } = method(T, contest, log);
   T.score = score;
   T.description = fill(contest.score.text, { points: T.points, multipliers: T.multipliers, own: T.ownGrids, ...vars });
-  return T;
+  return { T, seen, mults, n };
+}
+
+/** tally() plus the dupe and multiplier sets of each group, for validate(). */
+function run(/** @type {Contest} */ contest, /** @type {Log} */ log) {
+  const contacts = log.qsos.map((q) => /** @type {ScoredContact} */ ({ ...q })).sort((a, b) => toMs(a.t) - toMs(b.t));
+  for (const q of contacts) {
+    q.dupe = false; q.mult = false; q.practice = !inWindow(contest, log, q.t); q.outside = outsideCategory(contest, log, q);
+  }
+  const live = scoreGroup(contest, log, contacts.filter((q) => !q.practice && !q.outside));
+  const prac = scoreGroup(contest, log, contacts.filter((q) => q.practice && !q.outside));
+  const T = live.T;
+  T.contacts = contacts;
+  T.outside = contacts.filter((q) => q.outside && !q.practice).length;
+  if (T.outside) T.description += ` (${T.outside} ${T.outside === 1 ? 'contact' : 'contacts'} outside your category not counted)`;
+  T.practice = { score: prac.T.score, description: prac.T.description, points: prac.T.points, multipliers: prac.T.multipliers, contacts: prac.n };
+  return { T, live, prac };
+}
+
+/**
+ * Score a log. Contacts are taken in time order; the first of each dupe key scores, later ones are dupes.
+ * Only contacts inside the operating windows count. Practice contacts (outside them) are flagged and scored on
+ * their own in T.practice, so they never make a contest contact a dupe or take a multiplier. Contacts on a band
+ * or mode the category doesn't allow are flagged `outside` and not counted.
+ * @param {Contest} contest @param {Log} log
+ * @returns {Tally}
+ */
+export function tally(contest, log) {
+  return run(contest, log).T;
 }
 
 /**
@@ -189,44 +242,50 @@ export function fieldError(field, v) {
 
 /**
  * Check a contact before it is logged: call shape, each exchange field (after defaults such as RST), dupe and new multiplier.
+ * The contact is checked against the contest contacts, or against the practice contacts when contact.t is given and
+ * falls outside the operating windows.
  * Values are expected upper case, as Callboard's entry fields make them. A 'list' error is a warning Callboard lets
  * the operator override; 'missing' and 'bad' block logging.
  * @param {Contest} contest @param {Log} log
- * @param {{call: string, x?: string[], band: string, mode?: string}} contact
+ * @param {{call: string, x?: string[], band: string, mode?: string, t?: number|string}} contact
  */
 export function validate(contest, log, contact) {
   const mode = contact.mode ?? log.mode ?? '';
   const recv = contest.exchange.received;
   const x = recv.map((/** @type {any} */ f, /** @type {number} */ i) => (contact.x || [])[i] || (f.default ? f.default[mode] ?? f.default['*'] : ''));
   const fields = recv.map((/** @type {any} */ f, /** @type {number} */ i) => ({ id: f.id, value: x[i], error: fieldError(f, x[i]) }));
-  const q = { t: 0, band: contact.band, mode, call: contact.call, x, s: sentExchange(contest, { ...log, mode }, log.qsos.length + 1) };
-  const T = tally(contest, log), live = T.contacts.filter((o) => !o.dupe);
-  const keys = new Set(live.map((o) => dupeKey(contest, o, log)));
-  const mks = new Set(live.map((o) => multiplierKey(contest, o, log)));
-  const mk = multiplierKey(contest, /** @type {Contact} */ (q), log);
+  /** @type {Contact} */
+  const q = { t: contact.t ?? 0, band: contact.band, mode, call: contact.call, x, s: sentExchange(contest, { ...log, mode }, nextSerial(contest, log, contact.t)) };
+  const { live, prac } = run(contest, log), g = contact.t !== undefined && !inWindow(contest, log, contact.t) ? prac : live;
+  const mk = multiplierKey(contest, q, log);
   return {
     call: new RegExp(contest.shared.patterns.call).test(contact.call) ? 'ok' : 'bad',
     exchange: x,
     fields,
-    dupe: keys.has(dupeKey(contest, /** @type {Contact} */ (q), log)),
-    newMultiplier: !!(mk && !mks.has(mk)),
+    dupe: isDupe(contest, log, q, g.seen),
+    newMultiplier: !!(mk && !g.mults.has(mk)),
   };
 }
 
 const pad = (/** @type {number} */ n) => String(n).padStart(2, '0');
 
 /**
- * Write the Cabrillo 3.0 log. CRLF line endings, as Callboard writes it.
+ * Write the Cabrillo 3.0 log. CRLF line endings, as Callboard writes it. CLAIMED-SCORE is the contest score
+ * (never practice); contacts outside the category are left out. A rover's GRID-LOCATOR is the grid of its first
+ * contact in the file.
  * @param {Contest} contest @param {Log} log
  * @param {{includePractice?: boolean, createdBy?: string}} [opts]  includePractice defaults to true (Callboard's default).
  */
 export function cabrillo(contest, log, opts = {}) {
   const { includePractice = true, createdBy = 'Callboard' } = opts;
-  const T = tally(contest, log), qs = T.contacts.filter((q) => includePractice || !q.practice);
+  const T = tally(contest, log), qs = T.contacts.filter((q) => (includePractice || !q.practice) && !q.outside);
   const cab = contest.cabrillo, cf = log.cfg || {}, k = (category(contest, log) || {}).cabrillo || {};
   const out = ['START-OF-LOG: 3.0', 'CONTEST: ' + cab.contest, 'CALLSIGN: ' + (cf.call || '')];
   if (Array.isArray(cab.headers)) {
-    for (const h of cab.headers) out.push(h.tag + ': ' + (cf[h.config] || h.default || ''));
+    for (const h of cab.headers) {
+      const v = h.fixed !== undefined ? h.fixed : h.named ? HEADER[h.named](contest, log) : cf[h.config] || h.default || '';
+      out.push(h.tag + ': ' + v);
+    }
   } else {
     out.push('LOCATION: ' + (cf[cab.location || 'sec'] || ''), 'CATEGORY-OPERATOR: ' + (k.operator || 'SINGLE-OP'));
     if (k.assisted) out.push('CATEGORY-ASSISTED: ' + k.assisted);
@@ -237,7 +296,8 @@ export function cabrillo(contest, log, opts = {}) {
     if (pw) out.push('CATEGORY-POWER: ' + pw);
     if (k.station) out.push('CATEGORY-STATION: ' + k.station);
     out.push('CATEGORY-TRANSMITTER: ONE');
-    if (cab.gridLocator && cf.grid) out.push('GRID-LOCATOR: ' + cf.grid);
+    const grid = isRover(contest, log) ? ((qs.find((q) => q.s && q.s[0]) || { s: [log.myGrid] }).s || [])[0] : cf.grid;
+    if (cab.gridLocator && grid) out.push('GRID-LOCATOR: ' + grid);
   }
   out.push('CLAIMED-SCORE: ' + T.score);
   if (cf.club) out.push('CLUB: ' + cf.club);
@@ -252,18 +312,21 @@ export function cabrillo(contest, log, opts = {}) {
 }
 
 /**
- * Field Day dupe sheet: non-dupe calls grouped by band and mode group, each group sorted.
+ * Field Day dupe sheet: non-dupe calls grouped by band and mode group, each group sorted. Groups go in the
+ * contest's band order, then phone, CW, digital (FD rules 8.4.2: sorted by band and mode). Each call appears once
+ * per group, even when practice contacts are included.
  * @param {Contest} contest @param {Log} log
  * @param {{includePractice?: boolean}} [opts]
  */
 export function dupeSheet(contest, log, opts = {}) {
   const { includePractice = true } = opts;
-  const T = tally(contest, log), cf = log.cfg || {}, g = /** @type {Record<string, string[]>} */ ({});
+  const T = tally(contest, log), cf = log.cfg || {}, g = /** @type {Record<string, string[]>} */ ({}), ord = /** @type {Record<string, number>} */ ({});
   for (const q of T.contacts) {
-    if (q.dupe || (!includePractice && q.practice)) continue;
+    if (q.dupe || q.outside || (!includePractice && q.practice)) continue;
     const k = contest.shared.bands[q.band].name + ' ' + contest.shared.modes[modeGroup(q.mode)];
-    (g[k] = g[k] || []).push(q.call);
+    ord[k] = contest.bands.indexOf(q.band) * 10 + ['PH', 'CW', 'DG'].indexOf(modeGroup(q.mode));
+    if (!(g[k] = g[k] || []).includes(q.call)) g[k].push(q.call);
   }
   const head = sentExchange(contest, log, 1).map((v) => `${v}`).join(' ');
-  return `Dupe sheet · ${cf.call} · ${head}\r\n` + Object.keys(g).map((k) => `\r\n${k} (${g[k].length})\r\n` + g[k].sort().join('  ')).join('\r\n') + '\r\n';
+  return `Dupe sheet · ${cf.call} · ${head}\r\n` + Object.keys(g).sort((a, b) => ord[a] - ord[b]).map((k) => `\r\n${k} (${g[k].length})\r\n` + g[k].sort().join('  ')).join('\r\n') + '\r\n';
 }

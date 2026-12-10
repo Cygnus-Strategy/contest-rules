@@ -1,5 +1,5 @@
 {
-  "description": "Mixed mode from Colorado: CW 4 points, phone 2; the same station counts once per mode; DX multipliers by prefix from their serial.",
+  "description": "Single op, phone only, entered after logging CW too: CW contacts are left out of the score and the file. Mixed mode from Colorado: CW 4 points, phone 2; the same station counts once per mode; DX multipliers by prefix from their serial.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -9,7 +9,7 @@
       "name": "Sam Example",
       "email": "n0call@example.com",
       "club": "Example Radio Club",
-      "cat": "SOM",
+      "cat": "SOP",
       "power": "LOW",
       "loc10": "CO"
     },

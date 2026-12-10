@@ -18,6 +18,9 @@ export function callPrefix(/** @type {string} */ call) {
   return m ? m[1] : call;
 }
 
+/** A call without portable or prefix designators: the longest part between slashes (W1AW/7 and W1AW/P are W1AW). */
+export const baseCall = (/** @type {string} */ call) => call.split('/').reduce((a, b) => (b.length > a.length ? b : a), '');
+
 /** True when a call is signed /R (a rover). */
 export const isRoverCall = (/** @type {string} */ call) => /\/R$/.test(call);
 
@@ -46,6 +49,40 @@ export const WHEN = {
 /** Replacements a key part can make (`whenNumber`): a serial number in place of a location means DX. */
 export const WHEN_NUMBER = {
   'dx-prefix': (/** @type {Contact} */ q) => 'DX' + callPrefix(q.call),
+};
+
+/** Rules that change a key part's value by the call (`callRule`). */
+export const CALL_RULE = {
+  /* NAQP rule 11: other North American entities log their DXCC prefix, so the Dominican Republic (HI) logs the same code as Hawaii. */
+  'naqp-hi': (/** @type {string} */ v, /** @type {Contact} */ q) => (v === 'HI' && /^HI\d/.test(baseCall(q.call)) ? 'HI-DR' : v),
+};
+
+/**
+ * True when a contact is on a band or mode the log's category doesn't allow. Such contacts stay in the log
+ * but are left out of the score and the Cabrillo file.
+ * @param {Contest} contest @param {Log} log @param {Contact} q
+ */
+export function outsideCategory(contest, log, q) {
+  const k = category(contest, log);
+  if (!k) return false;
+  if (k.bands && !k.bands.includes(q.band)) return true;
+  const modes = k.fmOnly ? ['FM'] : k.modes || contest.modes;
+  return !modes.includes(q.mode);
+}
+
+/**
+ * Header values worked out from setup (`cabrillo.headers[].named`).
+ * Field Day: class letter A or F means a group (MULTI-OP) unless setup says otherwise; A and B are portable, C mobile,
+ * D, E and F fixed; the power multiplier gives the power (x5 QRP, x2 LOW, x1 HIGH).
+ * @type {Record<string, (c: Contest, lg: Log) => string>}
+ */
+export const HEADER = {
+  'fd-operator': (c, lg) => {
+    const cf = lg.cfg || {}, l = (/^\d+([A-F])/.exec(cf.fdc || '') || [0, 'D'])[1];
+    return cf.fdop || (l === 'A' || l === 'F' ? 'MULTI-OP' : 'SINGLE-OP');
+  },
+  'fd-power': (c, lg) => ({ 5: 'QRP', 1: 'HIGH' })[/** @type {1|5} */ (+(lg.cfg || {}).fdp)] || 'LOW',
+  'fd-station': (c, lg) => ({ A: 'PORTABLE', B: 'PORTABLE', C: 'MOBILE' })[/** @type {'A'} */ ((/^\d+([A-F])/.exec((lg.cfg || {}).fdc || '') || [0, 'D'])[1])] || 'FIXED',
 };
 
 /**
@@ -84,17 +121,19 @@ export const SCORE = {
 };
 
 /**
- * Winter Field Day objectives in force for a log: the ones ticked in setup, any they imply,
- * and the band and mode ones counted from the log (non-dupe contacts inside the contest window).
+ * Winter Field Day objectives in force for a log: the ones ticked in setup, the ones that follow a setup value
+ * (QRP from the QRP power category), any they imply, and the band and mode ones counted from the log
+ * (non-dupe contacts inside the contest window and the category).
  * @param {Contest} contest @param {Tally} T @param {Log} log
  * @returns {{got: Set<string>, bands: number}}
  */
 export function winterFieldDayObjectives(contest, T, log) {
-  const objs = contest.objectives || [];
-  const auto = new Set(objs.filter((o) => o.auto).map((o) => o.id));
-  const got = new Set(((log.cfg || {}).obj || []).filter((/** @type {string} */ k) => !auto.has(k)));
+  const objs = contest.objectives || [], cfg = log.cfg || {};
+  const auto = new Set(objs.filter((o) => o.auto || o.setup).map((o) => o.id));
+  const got = new Set((cfg.obj || []).filter((/** @type {string} */ k) => !auto.has(k)));
+  for (const o of objs) if (o.setup && Object.entries(o.setup).every(([k, v]) => cfg[k] === v)) got.add(o.id);
   for (const o of objs) if (o.implies && got.has(o.id)) for (const k of o.implies) got.add(k);
-  const real = T.contacts.filter((q) => !q.dupe && !q.practice), per = /** @type {Record<string, number>} */ ({});
+  const real = T.contacts.filter((q) => !q.dupe && !q.practice && !q.outside), per = /** @type {Record<string, number>} */ ({});
   for (const q of real) per[q.band] = (per[q.band] || 0) + 1;
   const nb = Object.values(per).filter((n) => n >= 3).length;
   const groups = new Set(real.map((q) => (modeGroup(q.mode) === 'RY' ? 'DG' : modeGroup(q.mode)))).size;

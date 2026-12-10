@@ -1,5 +1,5 @@
 {
-  "description": "10 GHz and up, both weekends: distance points plus 100 per station per band; a new grid pair is a new contact.",
+  "description": "10 GHz and up, both weekends: distance points plus 100 per station per band. A rework counts once either station has moved 16 km (contact 5); K3FAKE/P a few km away is a dupe (contact 12).",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {"call": "N0CALL", "grid": "DM79AA", "sec": "CO", "name": "Sam Example", "email": "n0call@example.com", "club": "Example Radio Club", "cat": "UP"},
@@ -15,7 +15,9 @@
       {"id": 7, "t": "2027-08-21T10:36Z", "band": "47G", "mode": "CW", "call": "W2DEMO/R", "x": ["DN70AB"], "s": ["DM79MM"]},
       {"id": 8, "t": "2027-09-18T09:30Z", "band": "10G", "mode": "FM", "call": "W2DEMO", "x": ["DN70XX"], "s": ["DN70AA"]},
       {"id": 9, "t": "2027-09-18T09:31Z", "band": "75G", "mode": "DG", "call": "K3FAKE", "x": ["DN70BB"], "s": ["DN70AA"]},
-      {"id": 10, "t": "2027-09-18T09:32Z", "band": "122G", "mode": "CW", "call": "K3FAKE", "x": ["DN70BC"], "s": ["DN70AA"]}
+      {"id": 10, "t": "2027-09-18T09:32Z", "band": "122G", "mode": "CW", "call": "K3FAKE", "x": ["DN70BC"], "s": ["DN70AA"]},
+      {"id": 11, "t": "2027-09-18T09:33Z", "band": "10G", "mode": "CW", "call": "K3FAKE", "x": ["DN70BB"], "s": ["DN70AA"]},
+      {"id": 12, "t": "2027-09-18T09:34Z", "band": "10G", "mode": "CW", "call": "K3FAKE/P", "x": ["DN70BC"], "s": ["DN70AB"]}
     ]
   }
 }

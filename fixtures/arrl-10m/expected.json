@@ -1,19 +1,21 @@
 {
-  "score": 140,
-  "description": "20 points × 7 mults (DX by prefix, estimated)",
-  "points": 20,
-  "multipliers": 7,
-  "ownGrids": 2,
-  "byBand": {"10": 7},
+  "score": 32,
+  "description": "8 points × 4 mults (DX by prefix, estimated) (3 contacts outside your category not counted)",
+  "points": 8,
+  "multipliers": 4,
+  "ownGrids": 1,
+  "byBand": {"10": 4},
+  "outside": 3,
+  "practice": {"score": 0, "description": "0 points × 0 mults (DX by prefix, estimated)", "points": 0, "multipliers": 0, "contacts": 0},
   "contacts": [
-    {"id": 1, "dupe": false, "mult": true, "practice": true},
-    {"id": 2, "dupe": true, "mult": false, "practice": false},
-    {"id": 3, "dupe": false, "mult": true, "practice": false},
-    {"id": 4, "dupe": true, "mult": false, "practice": false},
-    {"id": 5, "dupe": false, "mult": true, "practice": false},
-    {"id": 6, "dupe": false, "mult": true, "practice": false},
-    {"id": 7, "dupe": false, "mult": true, "practice": false},
-    {"id": 8, "dupe": false, "mult": true, "practice": false},
-    {"id": 9, "dupe": false, "mult": true, "practice": false}
+    {"id": 1, "dupe": false, "mult": false, "practice": true, "outside": true},
+    {"id": 2, "dupe": false, "mult": false, "practice": false, "outside": true},
+    {"id": 3, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 4, "dupe": true, "mult": false, "practice": false, "outside": false},
+    {"id": 5, "dupe": false, "mult": false, "practice": false, "outside": true},
+    {"id": 6, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 7, "dupe": false, "mult": false, "practice": false, "outside": true},
+    {"id": 8, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 9, "dupe": false, "mult": true, "practice": false, "outside": false}
   ]
 }

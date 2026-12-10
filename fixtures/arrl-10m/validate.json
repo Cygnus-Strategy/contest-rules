@@ -1,7 +1,7 @@
 [
   {
     "contact": {"band": "10", "mode": "CW", "call": "N1TEST", "x": ["", "NY"]},
-    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": true, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": false, "newMultiplier": true}
   },
   {
     "contact": {"band": "10", "mode": "CW", "call": "W2DEMO", "x": ["", "FL"]},
@@ -17,6 +17,6 @@
   },
   {
     "contact": {"band": "10", "mode": "CW", "call": "W2DEMO", "x": ["60", "NY"]},
-    "expected": {"call": "ok", "exchange": ["60", "NY"], "errors": ["bad", ""], "dupe": false, "newMultiplier": false}
+    "expected": {"call": "ok", "exchange": ["60", "NY"], "errors": ["bad", ""], "dupe": false, "newMultiplier": true}
   }
 ]

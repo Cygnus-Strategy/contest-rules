@@ -10,5 +10,9 @@
   {
     "contact": {"band": "10G", "mode": "CW", "call": "N4MOCK", "x": ["DN70"]},
     "expected": {"call": "ok", "exchange": ["DN70"], "errors": ["bad"], "dupe": false, "newMultiplier": true}
+  },
+  {
+    "contact": {"band": "10G", "mode": "CW", "call": "K3FAKE/P", "x": ["DN70BB"]},
+    "expected": {"call": "ok", "exchange": ["DN70BB"], "errors": [""], "dupe": true, "newMultiplier": false}
   }
 ]

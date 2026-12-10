@@ -21,10 +21,10 @@ setupChoices:
 categories:
   - id: SO
     label: Single op
-    cabrillo: {mode: RTTY, assisted: NON-ASSISTED}
+    cabrillo: {band: ALL, mode: RTTY, assisted: NON-ASSISTED}
   - id: SOU
     label: Single op unlimited
-    cabrillo: {mode: RTTY, assisted: ASSISTED}
+    cabrillo: {band: ALL, mode: RTTY, assisted: ASSISTED}
 powers: [QRP, LOW, HIGH]
 
 exchange:
