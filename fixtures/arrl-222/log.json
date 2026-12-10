@@ -1,0 +1,28 @@
+{
+  "description": "Fixed station: kilometers times band factor; a dupe is the same call, band and 4 character grids.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79AA",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "SOF"
+    },
+    "myGrid": "DM79AA",
+    "mode": "CW",
+    "qsos": [
+      {"id": 1, "t": "2027-08-06T18:00Z", "band": "222", "mode": "FM", "call": "N1TEST", "x": ["DM79KX"], "s": ["DM79AA"]},
+      {"id": 2, "t": "2027-08-07T18:05Z", "band": "222", "mode": "FM", "call": "N1TEST", "x": ["DM79KX"], "s": ["DM79AA"]},
+      {"id": 3, "t": "2027-08-07T18:06Z", "band": "432", "mode": "PH", "call": "N1TEST", "x": ["DM79KX"], "s": ["DM79AA"]},
+      {"id": 4, "t": "2027-08-07T18:07Z", "band": "432", "mode": "CW", "call": "N1TEST", "x": ["DM79LL"], "s": ["DM79AA"]},
+      {"id": 5, "t": "2027-08-07T18:30Z", "band": "902", "mode": "CW", "call": "W2DEMO", "x": ["DN70AB"], "s": ["DM79AA"]},
+      {"id": 6, "t": "2027-08-07T18:31Z", "band": "1.2G", "mode": "CW", "call": "W2DEMO", "x": ["DN70AB"], "s": ["DM79AA"]},
+      {"id": 7, "t": "2027-08-07T19:00Z", "band": "10G", "mode": "PH", "call": "K3FAKE", "x": ["DM78MM"], "s": ["DM79AA"]},
+      {"id": 8, "t": "2027-08-07T19:01Z", "band": "24G", "mode": "PH", "call": "K3FAKE", "x": ["DM78MM"], "s": ["DM79AA"]},
+      {"id": 9, "t": "2027-08-07T19:02Z", "band": "3.4G", "mode": "CW", "call": "K3FAKE", "x": ["DM79AA"], "s": ["DM79AA"]}
+    ]
+  }
+}

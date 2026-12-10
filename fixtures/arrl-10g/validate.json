@@ -1,0 +1,14 @@
+[
+  {
+    "contact": {"band": "10G", "mode": "CW", "call": "N1TEST", "x": ["DM79KX"]},
+    "expected": {"call": "ok", "exchange": ["DM79KX"], "errors": [""], "dupe": false, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "24G", "mode": "CW", "call": "W2DEMO", "x": ["DN70XX"]},
+    "expected": {"call": "ok", "exchange": ["DN70XX"], "errors": [""], "dupe": false, "newMultiplier": true}
+  },
+  {
+    "contact": {"band": "10G", "mode": "CW", "call": "N4MOCK", "x": ["DN70"]},
+    "expected": {"call": "ok", "exchange": ["DN70"], "errors": ["bad"], "dupe": false, "newMultiplier": true}
+  }
+]

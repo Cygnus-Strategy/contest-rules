@@ -1,0 +1,22 @@
+[
+  {
+    "contact": {"band": "10", "mode": "CW", "call": "N1TEST", "x": ["", "NY"]},
+    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": true, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "10", "mode": "CW", "call": "W2DEMO", "x": ["", "FL"]},
+    "expected": {"call": "ok", "exchange": ["599", "FL"], "errors": ["", ""], "dupe": false, "newMultiplier": true}
+  },
+  {
+    "contact": {"band": "10", "mode": "PH", "call": "W2DEMO", "x": ["", "NY"]},
+    "expected": {"call": "ok", "exchange": ["59", "NY"], "errors": ["", ""], "dupe": false, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "10", "mode": "PH", "call": "W2DEMO", "x": ["", "ZZ"]},
+    "expected": {"call": "ok", "exchange": ["59", "ZZ"], "errors": ["", "list"], "dupe": false, "newMultiplier": true}
+  },
+  {
+    "contact": {"band": "10", "mode": "CW", "call": "W2DEMO", "x": ["60", "NY"]},
+    "expected": {"call": "ok", "exchange": ["60", "NY"], "errors": ["bad", ""], "dupe": false, "newMultiplier": false}
+  }
+]

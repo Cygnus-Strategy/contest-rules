@@ -1,0 +1,31 @@
+{
+  "description": "Class 2A on battery (power multiplier 5): phone 1 point, CW and digital 2; FM and phone share a dupe group.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "fdc": "2A",
+      "fdp": "5"
+    },
+    "myGrid": "DM79",
+    "mode": "PH",
+    "qsos": [
+      {"id": 1, "t": "2027-06-25T18:00Z", "band": "40", "mode": "PH", "call": "N1TEST", "x": ["1D", "ENY"], "s": ["2A", "CO"]},
+      {"id": 2, "t": "2027-06-26T18:01Z", "band": "40", "mode": "PH", "call": "N1TEST", "x": ["1D", "ENY"], "s": ["2A", "CO"]},
+      {"id": 3, "t": "2027-06-26T18:02Z", "band": "40", "mode": "CW", "call": "N1TEST", "x": ["1D", "ENY"], "s": ["2A", "CO"]},
+      {"id": 4, "t": "2027-06-26T18:03Z", "band": "40", "mode": "PH", "call": "W2DEMO", "x": ["3A", "NFL"], "s": ["2A", "CO"]},
+      {"id": 5, "t": "2027-06-26T18:04Z", "band": "20", "mode": "CW", "call": "K3FAKE", "x": ["1E", "WWA"], "s": ["2A", "CO"]},
+      {"id": 6, "t": "2027-06-26T18:05Z", "band": "20", "mode": "DG", "call": "K3FAKE", "x": ["1E", "WWA"], "s": ["2A", "CO"]},
+      {"id": 7, "t": "2027-06-26T18:06Z", "band": "144", "mode": "FM", "call": "N4MOCK", "x": ["2B", "CO"], "s": ["2A", "CO"]},
+      {"id": 8, "t": "2027-06-26T18:07Z", "band": "144", "mode": "PH", "call": "N4MOCK", "x": ["2B", "CO"], "s": ["2A", "CO"]},
+      {"id": 9, "t": "2027-06-26T18:08Z", "band": "20", "mode": "CW", "call": "VE3MOCK", "x": ["5A", "ONS"], "s": ["2A", "CO"]},
+      {"id": 10, "t": "2027-06-26T18:09Z", "band": "20", "mode": "CW", "call": "JA1DEMO", "x": ["1D", "DX"], "s": ["2A", "CO"]},
+      {"id": 11, "t": "2027-06-26T18:10Z", "band": "40", "mode": "PH", "call": "K6TEST", "x": ["12F", "SV"], "s": ["2A", "CO"]}
+    ]
+  }
+}

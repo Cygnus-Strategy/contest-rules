@@ -1,0 +1,10 @@
+[
+  {
+    "contact": {"band": "144", "mode": "DG", "call": "N1TEST", "x": ["EN61"]},
+    "expected": {"call": "ok", "exchange": ["EN61"], "errors": [""], "dupe": true, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "144", "mode": "DG", "call": "JA1DEMO", "x": ["PM95"]},
+    "expected": {"call": "ok", "exchange": ["PM95"], "errors": [""], "dupe": false, "newMultiplier": true}
+  }
+]

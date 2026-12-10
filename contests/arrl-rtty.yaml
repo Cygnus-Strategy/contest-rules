@@ -1,0 +1,83 @@
+# ARRL RTTY Roundup
+# Rules: https://www.arrl.org/rtty-roundup
+# Format: schema/contest.schema.json, explained in CONTRIBUTING.md.
+
+id: arrl-rtty
+name: ARRL RTTY Roundup
+group: HF
+sponsor: ARRL
+source: https://www.arrl.org/rtty-roundup
+
+bands: ['80', '40', '20', '15', '10']
+defaultBands: ['40', '20']
+modes: [RY]
+
+setup: [cat, power, loc10, sec]
+setupChoices:
+  loc10:
+    lists: [us-states, canada-arrl]
+    values: [DX]
+
+categories:
+  - id: SO
+    label: Single op
+    cabrillo: {mode: RTTY, assisted: NON-ASSISTED}
+  - id: SOU
+    label: Single op unlimited
+    cabrillo: {mode: RTTY, assisted: ASSISTED}
+powers: [QRP, LOW, HIGH]
+
+exchange:
+  received:
+    - id: rst
+      label: RST
+      pattern: ^[1-5][1-9][1-9]?$
+      maxLength: 3
+      numeric: true
+      default: {PH: '59', FM: '59', '*': '599'}
+    - id: lru
+      label: State / Nr
+      lists: [us-states, canada-arrl]
+      orNumber: true
+      maxLength: 4
+  sent:
+    - {fixed: '599'}
+    - {config: loc10, serialWhen: DX}
+
+dupe: [band, call]
+
+multiplier:
+  label: Mults
+  key:
+    - {exchange: 1, whenNumber: dx-prefix}
+
+points: {fixed: 1}
+
+score:
+  method: points-times-multipliers
+  text: '{points} points × {multipliers} mults (DX by prefix, estimated)'
+
+editions:
+  - year: 2027
+    windows:
+      - {start: 2027-01-02T18:00Z, end: 2027-01-03T23:59Z}
+    logDeadline: 2027-01-10T23:59Z
+
+cabrillo:
+  contest: ARRL-RTTY
+  tagConfirmed: false
+  headers: standard
+  location: sec
+  assistedDefault: NON-ASSISTED
+  qsoMode: mode
+
+submission:
+  url: https://contest-log-submission.arrl.org/
+  outputs: [cabrillo]
+  form: arrl
+  steps:
+    - Press Copy Cabrillo log.
+    - Open [contest-log-submission.arrl.org](https://contest-log-submission.arrl.org/), pick this contest and paste it in.
+    - Fill in ARRL's form with the values below so it matches your log.
+
+maintainers: []

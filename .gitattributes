@@ -1,0 +1,2 @@
+# Expected outputs are compared byte for byte. Cabrillo and dupe sheets use CRLF line endings.
+fixtures/** -text

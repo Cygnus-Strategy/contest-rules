@@ -1,0 +1,147 @@
+# Winter Field Day
+# Rules: https://winterfieldday.org/downloads/2027-rules-v3.pdf
+# Format: schema/contest.schema.json, explained in CONTRIBUTING.md.
+
+id: wfd
+name: Winter Field Day
+group: Field Day
+sponsor: Winter Field Day Association
+source: https://winterfieldday.org/downloads/2027-rules-v3.pdf
+
+bands:
+  - '160'
+  - '80'
+  - '40'
+  - '20'
+  - '15'
+  - '10'
+  - '50'
+  - '144'
+  - '222'
+  - '432'
+  - '902'
+  - 1.2G
+  - 2.3G
+  - 3.4G
+  - 5.7G
+  - 10G
+  - 24G
+  - 47G
+  - 75G
+  - 122G
+  - 134G
+  - 241G
+defaultBands: ['40', '20', '144']
+modes: [PH, FM, CW, DG]
+
+setup: [wfc, sec, wpow, obj]
+setupChoices:
+  wpow:
+    - {value: LOW, label: Low (100 W or less)}
+    - {value: QRP, label: 'QRP (5 W CW/digital, 10 W phone)'}
+
+exchange:
+  received:
+    - {id: wfc, label: Class, pattern: '^\d{1,2}[HIOM]$', maxLength: 3}
+    - id: wloc
+      label: Section
+      lists: [arrl-sections]
+      values: [MX, DX]
+      maxLength: 3
+  sent:
+    - {config: wfc}
+    - {config: sec}
+
+dupe: [band, modeGroup, call]
+
+multiplier: {label: Points}
+
+points:
+  byModeGroup: {PH: 1}
+  default: 2
+
+score:
+  method: winter-field-day-objectives
+  text: '{points} points × (objective multiplier {objectives} + 1)'
+
+objectives:
+  - id: altEq
+    label: Station equipment on alternative power
+    multiplier: 1
+    description: 'Everything in the station runs off the grid for the whole event: radios, laptops, networking and accessories. Lights and heat can still be on the grid.'
+  - id: alt100
+    label: 100% alternative power
+    multiplier: 2
+    description: 'Nothing at all is on the grid: station gear plus lights, heat and anything else the operators use. Generators, batteries, solar and wind all count, and batteries may only be recharged from them. Also counts the objective above.'
+    implies: [altEq]
+  - id: away
+    label: Away from home
+    multiplier: 3
+    description: The station is set up more than half a mile from your home.
+  - id: ants
+    label: Multiple new antennas
+    multiplier: 1
+    description: Put up two or more antennas that were not up before setup began, and make at least one contact on each. A multiband antenna counts once.
+  - id: sstv
+    label: WFD SSTV image
+    multiplier: 2
+    description: Send and receive the official WFD SSTV image and exchange in a logged contact.
+  - id: xrep
+    label: Cross-band repeater
+    multiplier: 3
+    description: Set up a cross-band repeater after setup starts and make three contacts through it with stations away from your site. These contacts do not go in the log.
+  - id: winlink
+    label: Winlink email
+    multiplier: 1
+    description: Send and receive at least one Winlink email over the air during the event.
+  - id: bull
+    label: WFD Bulletin
+    multiplier: 1
+    description: Copy the WFD Bulletin accurately and send your copy in with your log. Times and frequencies are posted on winterfieldday.org before the event.
+  - id: b6
+    label: Three contacts on six bands
+    multiplier: 6
+    description: At least three contacts on each of six bands. Callboard counts this from your log.
+    auto: {bandsWithThree: 6}
+  - id: b12
+    label: Three contacts on twelve bands
+    multiplier: 6
+    description: At least three contacts on each of twelve bands, which also earns the six-band objective. Callboard counts this from your log.
+    auto: {bandsWithThree: 12}
+  - id: modes
+    label: Multiple modes
+    multiplier: 2
+    description: 'At least one contact in two of the mode groups: phone, CW and digital. Callboard counts this from your log.'
+    auto: {modeGroups: 2}
+  - id: qrp
+    label: QRP
+    multiplier: 4
+    description: Every station in your operation stays at 10 W or less on phone and 5 W or less on CW and digital, the whole time.
+  - id: six
+    label: Six continuous hours
+    multiplier: 2
+    description: Someone stays at the radio, listening and ready to answer, for six hours straight. You do not have to be making contacts the whole time.
+
+editions:
+  - year: 2027
+    windows:
+      - {start: 2027-01-23T16:00Z, end: 2027-01-24T21:59Z}
+    logDeadline: 2027-03-01T23:59Z
+
+cabrillo:
+  contest: WFD
+  headers:
+    - {tag: LOCATION, config: sec}
+    - {tag: CATEGORY-POWER, config: wpow, default: LOW}
+    - {tag: X-EXCHANGE, config: wfc}
+  qsoMode: mode-group
+  endOfLogTrailingSpace: true
+
+submission:
+  url: https://www.winterfieldday.org/
+  outputs: [cabrillo]
+  steps:
+    - Press Copy Cabrillo log, then save it as yourcall.log.
+    - Submit it on the [Winter Field Day site](https://www.winterfieldday.org/) and tick the objectives you completed.
+
+maintainers: []

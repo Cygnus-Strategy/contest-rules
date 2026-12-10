@@ -1,0 +1,17 @@
+{
+  "score": 15,
+  "description": "5 points × 3 mults (DX by prefix, estimated)",
+  "points": 5,
+  "multipliers": 3,
+  "ownGrids": 1,
+  "byBand": {"10": 1, "15": 1, "20": 2, "40": 1},
+  "contacts": [
+    {"id": 1, "dupe": false, "mult": true, "practice": true},
+    {"id": 2, "dupe": true, "mult": false, "practice": false},
+    {"id": 3, "dupe": false, "mult": false, "practice": false},
+    {"id": 4, "dupe": true, "mult": false, "practice": false},
+    {"id": 5, "dupe": false, "mult": true, "practice": false},
+    {"id": 6, "dupe": false, "mult": true, "practice": false},
+    {"id": 7, "dupe": false, "mult": false, "practice": false}
+  ]
+}

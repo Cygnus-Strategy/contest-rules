@@ -1,0 +1,17 @@
+{
+  "score": 40,
+  "description": "10 points × 4 sections",
+  "points": 10,
+  "multipliers": 4,
+  "ownGrids": 5,
+  "byBand": {"10": 1, "15": 1, "20": 1, "40": 1, "80": 1},
+  "contacts": [
+    {"id": 1, "dupe": false, "mult": true, "practice": true},
+    {"id": 2, "dupe": true, "mult": false, "practice": false},
+    {"id": 3, "dupe": true, "mult": false, "practice": false},
+    {"id": 4, "dupe": false, "mult": true, "practice": false},
+    {"id": 5, "dupe": false, "mult": false, "practice": false},
+    {"id": 6, "dupe": false, "mult": true, "practice": false},
+    {"id": 7, "dupe": false, "mult": true, "practice": false}
+  ]
+}

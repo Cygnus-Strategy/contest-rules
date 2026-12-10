@@ -1,0 +1,20 @@
+{
+  "score": 1743,
+  "description": "1143 distance points + 6 × 100 per station and band",
+  "points": 1143,
+  "multipliers": 6,
+  "ownGrids": 3,
+  "byBand": {"10G": 4, "24G": 1, "47G": 1, "75G": 1, "122G": 1},
+  "contacts": [
+    {"id": 1, "dupe": false, "mult": true, "practice": true},
+    {"id": 2, "dupe": true, "mult": false, "practice": false},
+    {"id": 3, "dupe": false, "mult": true, "practice": false},
+    {"id": 4, "dupe": true, "mult": false, "practice": false},
+    {"id": 5, "dupe": false, "mult": false, "practice": false},
+    {"id": 6, "dupe": false, "mult": true, "practice": false},
+    {"id": 7, "dupe": false, "mult": true, "practice": false},
+    {"id": 8, "dupe": false, "mult": false, "practice": false},
+    {"id": 9, "dupe": false, "mult": true, "practice": false},
+    {"id": 10, "dupe": false, "mult": true, "practice": false}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "description": "Single op, low power: 1 point a contact, multipliers per band, DX stations count for points but not multipliers.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "SO",
+      "power": "LOW",
+      "opname": "SAM",
+      "nloc": "CO"
+    },
+    "myGrid": "DM79",
+    "mode": "CW",
+    "qsos": [
+      {"id": 1, "t": "2027-01-08T18:00Z", "band": "20", "mode": "CW", "call": "N1TEST", "x": ["ALEX", "NY"], "s": ["SAM", "CO"]},
+      {"id": 2, "t": "2027-01-09T18:01Z", "band": "20", "mode": "CW", "call": "N1TEST", "x": ["ALEX", "NY"], "s": ["SAM", "CO"]},
+      {"id": 3, "t": "2027-01-09T18:02Z", "band": "40", "mode": "CW", "call": "N1TEST", "x": ["ALEX", "NY"], "s": ["SAM", "CO"]},
+      {"id": 4, "t": "2027-01-09T18:03Z", "band": "40", "mode": "CW", "call": "N1TEST", "x": ["ALEX", "NY"], "s": ["SAM", "CO"]},
+      {"id": 5, "t": "2027-01-09T18:04Z", "band": "40", "mode": "CW", "call": "W2DEMO", "x": ["ADA", "NY"], "s": ["SAM", "CO"]},
+      {"id": 6, "t": "2027-01-09T18:05Z", "band": "20", "mode": "CW", "call": "KP4TEST", "x": ["SAM", "KP4"], "s": ["SAM", "CO"]},
+      {"id": 7, "t": "2027-01-09T18:06Z", "band": "20", "mode": "CW", "call": "JA1DEMO", "x": ["ADA", "DX"], "s": ["SAM", "CO"]},
+      {"id": 8, "t": "2027-01-09T18:07Z", "band": "160", "mode": "CW", "call": "VE3MOCK", "x": ["ALEX", "ON"], "s": ["SAM", "CO"]}
+    ]
+  }
+}

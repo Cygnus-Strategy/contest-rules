@@ -1,0 +1,8 @@
+# Every pull request needs a review from an owner before it can merge.
+# Default owner for everything:
+*                         @pid1
+
+# A contest can also have its own maintainer. Add a line like this one, with that person's
+# GitHub handle, and list the same handle under "maintainers" in the contest file:
+# /contests/naqp-cw.yaml  @<their-github-handle>
+# /fixtures/naqp-cw/      @<their-github-handle>

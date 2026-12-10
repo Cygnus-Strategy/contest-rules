@@ -1,0 +1,6 @@
+[
+  {
+    "contact": {"band": "160", "mode": "RY", "call": "N1TEST", "x": ["SAM", "NY"]},
+    "expected": {"call": "ok", "exchange": ["SAM", "NY"], "errors": ["", ""], "dupe": false, "newMultiplier": true}
+  }
+]

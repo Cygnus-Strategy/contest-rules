@@ -1,0 +1,10 @@
+[
+  {
+    "contact": {"band": "20", "mode": "PH", "call": "N1TEST", "x": ["20", "A", "85", "ENY"]},
+    "expected": {"call": "ok", "exchange": ["20", "A", "85", "ENY"], "errors": ["", "", "", ""], "dupe": true, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "20", "mode": "PH", "call": "N7FAKE", "x": ["21", "S", "75", "TER"]},
+    "expected": {"call": "ok", "exchange": ["21", "S", "75", "TER"], "errors": ["", "", "", ""], "dupe": false, "newMultiplier": true}
+  }
+]

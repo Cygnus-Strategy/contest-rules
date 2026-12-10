@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Cygnus-Strategy/contest-rules/schema/contest.schema.json",
+  "title": "Contest definition",
+  "description": "One contest, as contests/<id>.yaml. Named rules (score methods, conditions) are implemented in engine/named.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "group", "sponsor", "source", "bands", "defaultBands", "modes", "setup", "exchange", "dupe", "multiplier", "points", "score", "editions", "cabrillo", "submission", "maintainers"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Matches the file name. Callboard stores it in saved logs, so never change it." },
+    "name": { "type": "string", "minLength": 1 },
+    "group": { "enum": ["VHF and up", "Field Day", "HF"] },
+    "sponsor": { "type": "string", "minLength": 1 },
+    "source": { "$ref": "#/$defs/url", "description": "The sponsor's rules page." },
+    "vhf": { "type": "boolean", "description": "Grid exchange contest. Callboard shows distances, warns on far FM contacts and offers GPS grids." },
+    "sixCharGrid": { "type": "boolean", "description": "Your own grid is 6 characters." },
+    "bands": { "$ref": "#/$defs/bandList" },
+    "defaultBands": { "$ref": "#/$defs/bandList" },
+    "modes": { "$ref": "#/$defs/modeList" },
+    "setup": {
+      "type": "array", "uniqueItems": true,
+      "items": { "enum": ["cat", "grid", "sec", "autoLoc", "power", "chk", "loc10", "opname", "nloc", "fdc", "fdp", "wfc", "wpow", "obj"] },
+      "description": "Setup questions Callboard asks. Each one is a key in the log's cfg."
+    },
+    "setupChoices": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["value", "label"], "properties": { "value": { "type": "string" }, "label": { "type": "string" } } } },
+          { "$ref": "#/$defs/listRef" }
+        ]
+      }
+    },
+    "categories": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label", "cabrillo"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9]+$" },
+          "label": { "type": "string" },
+          "rover": { "type": "boolean" },
+          "fmOnly": { "type": "boolean" },
+          "bands": { "$ref": "#/$defs/bandList" },
+          "modes": { "$ref": "#/$defs/modeList" },
+          "cabrillo": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "operator": { "type": "string" }, "band": { "type": "string" }, "mode": { "type": "string" },
+              "power": { "enum": ["QRP", "LOW", "HIGH"] }, "station": { "type": "string" },
+              "assisted": { "enum": ["ASSISTED", "NON-ASSISTED"] }
+            }
+          }
+        }
+      }
+    },
+    "powers": { "type": "array", "items": { "enum": ["QRP", "LOW", "HIGH"] }, "uniqueItems": true },
+    "exchange": {
+      "type": "object", "additionalProperties": false, "required": ["received", "sent"],
+      "properties": {
+        "received": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/field" } },
+        "sent": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sentPart" } }
+      }
+    },
+    "dupe": { "$ref": "#/$defs/key", "description": "Two contacts with the same key are dupes." },
+    "multiplier": {
+      "type": "object", "additionalProperties": false, "required": ["label"],
+      "properties": {
+        "label": { "type": "string" },
+        "key": { "$ref": "#/$defs/key" },
+        "skip": { "$ref": "#/$defs/valueTest", "description": "No multiplier when this matches." }
+      }
+    },
+    "points": {
+      "description": "Points for one non-dupe contact.",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["fixed"], "properties": { "fixed": { "type": "number" } } },
+        { "type": "object", "additionalProperties": false, "required": ["byBand", "default"], "properties": { "byBand": { "$ref": "#/$defs/numberByBand" }, "default": { "type": "number" } } },
+        { "type": "object", "additionalProperties": false, "required": ["byMode", "default"], "properties": { "byMode": { "$ref": "#/$defs/numberByMode" }, "default": { "type": "number" } } },
+        { "type": "object", "additionalProperties": false, "required": ["byModeGroup", "default"], "properties": { "byModeGroup": { "$ref": "#/$defs/numberByMode" }, "default": { "type": "number" } } },
+        { "type": "object", "additionalProperties": false, "required": ["distance", "default"], "description": "Kilometers between grid centers times a band factor.", "properties": { "distance": { "const": true }, "byBand": { "$ref": "#/$defs/numberByBand" }, "default": { "type": "number" } } }
+      ]
+    },
+    "score": {
+      "type": "object", "additionalProperties": false, "required": ["method", "text"],
+      "properties": {
+        "method": { "enum": ["points-times-multipliers", "points-times-multipliers-plus-rover-grids", "points", "points-plus-per-multiplier", "points-times-power-multiplier", "winter-field-day-objectives"] },
+        "text": { "type": "string", "description": "Shown under the score. Placeholders: {points}, {multipliers}, {own}, plus {rover}, {power} or {objectives} from the method." },
+        "roverText": { "type": "string" },
+        "perMultiplier": { "type": "number" },
+        "config": { "type": "string" },
+        "default": { "type": "number" }
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label", "multiplier", "description"],
+        "properties": {
+          "id": { "type": "string" }, "label": { "type": "string" }, "multiplier": { "type": "number" }, "description": { "type": "string" },
+          "implies": { "type": "array", "items": { "type": "string" } },
+          "auto": {
+            "type": "object", "additionalProperties": false, "minProperties": 1,
+            "description": "Counted from the log, not ticked by hand.",
+            "properties": { "bandsWithThree": { "type": "integer", "minimum": 1 }, "modeGroups": { "type": "integer", "minimum": 1 } }
+          }
+        }
+      }
+    },
+    "editions": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["year", "windows", "logDeadline"],
+        "properties": {
+          "year": { "type": "integer", "minimum": 2000 },
+          "windows": {
+            "type": "array", "minItems": 1,
+            "items": { "type": "object", "additionalProperties": false, "required": ["start", "end"], "properties": { "start": { "$ref": "#/$defs/utc" }, "end": { "$ref": "#/$defs/utc", "description": "The last minute of operating, included." } } }
+          },
+          "logDeadline": { "$ref": "#/$defs/utc" },
+          "unconfirmed": { "type": "string", "description": "Set while dates or the deadline are not confirmed by the sponsor. Callboard shows this note." }
+        }
+      }
+    },
+    "cabrillo": {
+      "type": "object", "additionalProperties": false, "required": ["contest", "headers", "qsoMode"],
+      "properties": {
+        "contest": { "type": "string", "pattern": "^[A-Z0-9-]+$", "description": "The CONTEST: tag." },
+        "tagConfirmed": { "type": "boolean", "default": true, "description": "false while the tag is not confirmed in the sponsor's own rules." },
+        "headers": {
+          "oneOf": [
+            { "const": "standard", "description": "LOCATION, CATEGORY-* from the category, CATEGORY-TRANSMITTER: ONE and GRID-LOCATOR." },
+            { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["tag", "config"], "properties": { "tag": { "type": "string", "pattern": "^[A-Z-]+$" }, "config": { "type": "string" }, "default": { "type": "string" } } } }
+          ]
+        },
+        "location": { "type": "string", "description": "Setup key written as LOCATION with standard headers." },
+        "assistedDefault": { "enum": ["ASSISTED", "NON-ASSISTED"], "description": "CATEGORY-ASSISTED when the category doesn't set one." },
+        "gridLocator": { "type": "boolean" },
+        "qsoMode": { "enum": ["mode", "mode-group"], "description": "mode-group writes FM contacts as PH." },
+        "endOfLogTrailingSpace": { "type": "boolean" }
+      }
+    },
+    "submission": {
+      "type": "object", "additionalProperties": false, "required": ["url", "outputs", "steps"],
+      "properties": {
+        "url": { "$ref": "#/$defs/url" },
+        "outputs": { "type": "array", "minItems": 1, "items": { "enum": ["cabrillo", "dupe-sheet"] }, "uniqueItems": true },
+        "form": { "enum": ["arrl"], "description": "Callboard lists the values for ARRL's web form." },
+        "steps": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Plain sentences; links as [text](url)." }
+      }
+    },
+    "maintainers": { "type": "array", "items": { "type": "string", "pattern": "^@[A-Za-z0-9-]+$" }, "uniqueItems": true, "description": "GitHub handles who look after this contest." }
+  },
+  "$defs": {
+    "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$", "description": "UTC, to the minute, like 2027-01-16T19:00Z." },
+    "band": { "enum": ["160", "80", "40", "20", "15", "10", "50", "144", "222", "432", "902", "1.2G", "2.3G", "3.4G", "5.7G", "10G", "24G", "47G", "75G", "122G", "134G", "241G"] },
+    "bandList": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/band" } },
+    "mode": { "enum": ["PH", "FM", "CW", "DG", "RY"] },
+    "modeList": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/mode" } },
+    "numberByBand": { "type": "object", "propertyNames": { "$ref": "#/$defs/band" }, "additionalProperties": { "type": "number" } },
+    "numberByMode": { "type": "object", "propertyNames": { "$ref": "#/$defs/mode" }, "additionalProperties": { "type": "number" } },
+    "listRef": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": { "lists": { "type": "array", "items": { "type": "string" } }, "values": { "type": "array", "items": { "type": "string" } } }
+    },
+    "field": {
+      "type": "object", "additionalProperties": false, "required": ["id", "label", "maxLength"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "pattern": { "type": "string", "description": "JavaScript regular expression the value must match." },
+        "lists": { "type": "array", "items": { "type": "string" }, "description": "Names of lists in data/shared.yaml." },
+        "values": { "type": "array", "items": { "type": "string" }, "description": "Extra allowed values." },
+        "orNumber": { "type": "boolean", "description": "A number of up to 4 digits is also accepted (a DX serial)." },
+        "maxLength": { "type": "integer", "minimum": 1 },
+        "numeric": { "type": "boolean", "description": "Callboard shows a number keypad." },
+        "default": { "type": "object", "description": "Value used when left empty, by mode; '*' for any other mode.", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "sentPart": {
+      "oneOf": [
+        { "enum": ["grid", "serial"], "description": "grid: your grid (a rover's current grid). serial: the contact number." },
+        { "type": "object", "additionalProperties": false, "required": ["fixed"], "properties": { "fixed": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["byMode"], "properties": { "byMode": { "type": "object", "additionalProperties": { "type": "string" } } } },
+        { "type": "object", "additionalProperties": false, "required": ["config"], "properties": { "config": { "type": "string" }, "serialWhen": { "type": "string", "description": "Send the contact number instead when the setup value is this." } } },
+        {
+          "type": "object", "additionalProperties": false, "required": ["precedence"],
+          "properties": { "precedence": { "type": "object", "additionalProperties": false, "required": ["byPower", "default"], "properties": { "assisted": { "type": "string" }, "byPower": { "type": "object", "additionalProperties": { "type": "string" } }, "default": { "type": "string" } } } }
+        }
+      ]
+    },
+    "key": {
+      "type": "array", "minItems": 1,
+      "description": "Parts joined with '|'.",
+      "items": {
+        "oneOf": [
+          { "enum": ["band", "mode", "modeGroup", "call", "baseCall"] },
+          {
+            "type": "object", "additionalProperties": false, "minProperties": 1, "maxProperties": 4,
+            "properties": {
+              "exchange": { "type": "integer", "minimum": 0 },
+              "sent": { "type": "integer", "minimum": 0 },
+              "chars": { "type": "integer", "minimum": 1, "description": "Use only the first n characters." },
+              "when": { "enum": ["their-call-is-rover", "my-log-is-rover"], "description": "Leave the part out unless this holds." },
+              "whenNumber": { "enum": ["dx-prefix"], "description": "If the value is a number, use DX plus the call's prefix instead." }
+            },
+            "oneOf": [{ "required": ["exchange"] }, { "required": ["sent"] }]
+          }
+        ]
+      }
+    },
+    "valueTest": {
+      "type": "object", "additionalProperties": false, "required": ["equals"],
+      "properties": { "exchange": { "type": "integer", "minimum": 0 }, "sent": { "type": "integer", "minimum": 0 }, "equals": { "type": "string" } },
+      "oneOf": [{ "required": ["exchange"] }, { "required": ["sent"] }]
+    }
+  }
+}

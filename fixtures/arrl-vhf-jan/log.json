@@ -1,0 +1,24 @@
+{
+  "description": "Fixed single op, low power: band points, grid multipliers per band, dupes by band, a rover worked from two grids, practice contacts.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {"call": "N0CALL", "grid": "DM79", "sec": "CO", "name": "Sam Example", "email": "n0call@example.com", "club": "Example Radio Club", "cat": "SOLP"},
+    "myGrid": "DM79",
+    "mode": "FM",
+    "qsos": [
+      {"id": 1, "t": "2027-01-15T19:00Z", "band": "144", "mode": "FM", "call": "N7FAKE", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 2, "t": "2027-01-16T19:05Z", "band": "144", "mode": "FM", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 3, "t": "2027-01-16T19:07Z", "band": "432", "mode": "FM", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 4, "t": "2027-01-16T19:12Z", "band": "144", "mode": "PH", "call": "W2DEMO", "x": ["DN70"], "s": ["DM79"]},
+      {"id": 5, "t": "2027-01-16T19:14Z", "band": "144", "mode": "FM", "call": "W2DEMO", "x": ["DN70"], "s": ["DM79"]},
+      {"id": 6, "t": "2027-01-16T19:30Z", "band": "144", "mode": "CW", "call": "K3FAKE/R", "x": ["DM78"], "s": ["DM79"]},
+      {"id": 7, "t": "2027-01-16T20:35Z", "band": "144", "mode": "CW", "call": "K3FAKE/R", "x": ["DM89"], "s": ["DM79"]},
+      {"id": 8, "t": "2027-01-16T20:36Z", "band": "222", "mode": "FM", "call": "K3FAKE/R", "x": ["DM89"], "s": ["DM79"]},
+      {"id": 9, "t": "2027-01-16T21:00Z", "band": "50", "mode": "DG", "call": "N4MOCK", "x": ["CN87"], "s": ["DM79"]},
+      {"id": 10, "t": "2027-01-16T21:20Z", "band": "902", "mode": "PH", "call": "N4MOCK", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 11, "t": "2027-01-16T21:30Z", "band": "1.2G", "mode": "CW", "call": "W5DEMO", "x": ["DN80"], "s": ["DM79"]},
+      {"id": 12, "t": "2027-01-16T21:40Z", "band": "10G", "mode": "PH", "call": "W5DEMO", "x": ["DN80"], "s": ["DM79"]},
+      {"id": 13, "t": "2027-01-17T01:40Z", "band": "432", "mode": "FM", "call": "W2DEMO", "x": ["DN70"], "s": ["DM79"]}
+    ]
+  }
+}

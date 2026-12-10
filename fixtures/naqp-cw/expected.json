@@ -1,0 +1,18 @@
+{
+  "score": 24,
+  "description": "6 contacts × 4 band mults",
+  "points": 6,
+  "multipliers": 4,
+  "ownGrids": 1,
+  "byBand": {"20": 3, "40": 2, "160": 1},
+  "contacts": [
+    {"id": 1, "dupe": false, "mult": true, "practice": true},
+    {"id": 2, "dupe": true, "mult": false, "practice": false},
+    {"id": 3, "dupe": false, "mult": true, "practice": false},
+    {"id": 4, "dupe": true, "mult": false, "practice": false},
+    {"id": 5, "dupe": false, "mult": false, "practice": false},
+    {"id": 6, "dupe": false, "mult": true, "practice": false},
+    {"id": 7, "dupe": false, "mult": false, "practice": false},
+    {"id": 8, "dupe": false, "mult": true, "practice": false}
+  ]
+}

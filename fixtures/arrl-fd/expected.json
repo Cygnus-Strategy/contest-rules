@@ -1,0 +1,21 @@
+{
+  "score": 70,
+  "description": "14 points × 5 power (bonus points not included)",
+  "points": 14,
+  "multipliers": 0,
+  "ownGrids": 1,
+  "byBand": {"20": 4, "40": 4, "144": 1},
+  "contacts": [
+    {"id": 1, "dupe": false, "mult": false, "practice": true},
+    {"id": 2, "dupe": true, "mult": false, "practice": false},
+    {"id": 3, "dupe": false, "mult": false, "practice": false},
+    {"id": 4, "dupe": false, "mult": false, "practice": false},
+    {"id": 5, "dupe": false, "mult": false, "practice": false},
+    {"id": 6, "dupe": false, "mult": false, "practice": false},
+    {"id": 7, "dupe": false, "mult": false, "practice": false},
+    {"id": 8, "dupe": true, "mult": false, "practice": false},
+    {"id": 9, "dupe": false, "mult": false, "practice": false},
+    {"id": 10, "dupe": false, "mult": false, "practice": false},
+    {"id": 11, "dupe": false, "mult": false, "practice": false}
+  ]
+}

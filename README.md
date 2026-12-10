@@ -1,0 +1,93 @@
+# contest-rules
+
+The contest rules behind [Callboard](https://callboard.club), a free ham radio contest logger that runs in your browser.
+
+Each file in `contests/` describes one contest: the exchange, bands and modes, what counts as a dupe, what counts as a multiplier, points per contact, the operating dates, the log deadline, the Cabrillo header and how to send in your log. The small engine in `engine/` turns a log and a contest file into a score, a Cabrillo file and, for Field Day, a dupe sheet.
+
+Contest rules change. When a sponsor changes a rule, a pull request here is how the fix gets into Callboard. Corrections from people who know a contest well are welcome.
+
+## Contests
+
+| File | Contest | Sponsor | Edition | Not confirmed yet |
+| --- | --- | --- | --- | --- |
+| `arrl-vhf-jan` | ARRL January VHF | ARRL | 2027 | |
+| `arrl-vhf-jun` | ARRL June VHF | ARRL | 2027 | |
+| `arrl-vhf-sep` | ARRL September VHF | ARRL | 2027 | |
+| `cq-vhf` | CQ WW VHF (SSB, CW, FM) | CQ magazine | 2027 | Log deadline, estimated from last year |
+| `cq-vhf-dg` | CQ WW VHF (Digital) | CQ magazine | 2027 | Log deadline, estimated from last year |
+| `arrl-222` | ARRL 222 MHz and Up Distance | ARRL | 2027 | Cabrillo tag `ARRL-222` |
+| `arrl-10g` | ARRL 10 GHz and Up | ARRL | 2027 | |
+| `arrl-fd` | ARRL Field Day | ARRL | 2027 | Cabrillo tag `ARRL-FD`; dates follow the usual rule, 2027 rules not out yet |
+| `wfd` | Winter Field Day | Winter Field Day Association | 2027 | |
+| `arrl-ss-cw` | ARRL Sweepstakes (CW) | ARRL | 2027 | |
+| `arrl-ss-ph` | ARRL Sweepstakes (Phone) | ARRL | 2027 | |
+| `arrl-10m` | ARRL 10-Meter Contest | ARRL | 2026 | |
+| `arrl-rtty` | ARRL RTTY Roundup | ARRL | 2027 | Cabrillo tag `ARRL-RTTY` |
+| `naqp-cw` | NAQP (CW) | National Contest Journal (NCJ) | 2027 | Dates follow the usual rule, 2027 rules not out yet |
+| `naqp-ssb` | NAQP (SSB) | National Contest Journal (NCJ) | 2027 | Dates follow the usual rule, 2027 rules not out yet |
+| `naqp-rtty` | NAQP (RTTY) | National Contest Journal (NCJ) | 2027 | Dates follow the usual rule, 2027 rules not out yet |
+
+Anything not confirmed is marked in the contest file (`unconfirmed` on an edition, `tagConfirmed: false` on a Cabrillo tag), and Callboard shows a note about it on its Submit page.
+
+## How Callboard uses this
+
+Callboard reads these contest files and runs this engine in your browser. As you log, the engine checks the call and exchange, says whether a contact is a dupe or a new multiplier, and keeps the score. When the contest is over it writes the Cabrillo file (and the Field Day dupe sheet) that you send to the sponsor. Nothing about your log leaves your browser to do this.
+
+A change merged here reaches callboard.club with the next Callboard update.
+
+The score Callboard shows is a claimed score. The sponsor's log checking decides the final one.
+
+## What's here
+
+```
+contests/<id>.yaml     one file per contest
+data/shared.yaml       lists (ARRL sections, states, provinces, NAQP prefixes), bands, modes
+schema/                JSON Schemas for the YAML files
+engine/                validate, tally, cabrillo, dupeSheet: plain JavaScript, no dependencies
+fixtures/<id>/         a made-up log per contest with its exact expected score and Cabrillo file
+scripts/               validator, YAML loader, fixture updater
+test/                  node --test suites
+```
+
+The engine is pure: no DOM, no storage, no network and no clock. Every time it uses comes from the log you pass in. Rules the YAML can't say on its own (Winter Field Day objectives, an ARRL VHF rover's own grids, a DX serial standing in for a location) are small named functions in `engine/named.js`, and contest files refer to them by name.
+
+## Using the engine
+
+```js
+import { loadContest } from 'contest-rules/load';   // Node: reads the YAML
+import { tally, cabrillo, validate } from 'contest-rules';
+
+const contest = loadContest('naqp-cw');
+const log = {
+  cfg: { call: 'N0CALL', cat: 'SO', power: 'LOW', opname: 'SAM', nloc: 'CO', name: 'Sam Example', email: 'n0call@example.com' },
+  qsos: [
+    { id: 1, t: '2027-01-09T18:01Z', band: '20', mode: 'CW', call: 'N1TEST', x: ['ALEX', 'NY'], s: ['SAM', 'CO'] },
+  ],
+};
+tally(contest, log).score;                // 1
+cabrillo(contest, log, { createdBy: 'My logger 1.0' });
+validate(contest, log, { call: 'W2DEMO', band: '20', mode: 'CW', x: ['ADA', 'FL'] });
+```
+
+In a browser, resolve each contest with `resolveContest(parsedYaml, parsedShared)` from `engine/index.js` and skip the loader.
+
+## Proposing a change
+
+- **A rule changed, or Callboard has it wrong:** open an issue with the "Contest rule changed" form, or send a pull request. Link the sponsor's rules.
+- **A contest you'd like added:** open an issue with the "Add a contest" form.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the file format, the fixtures and how review works. In short: one contest per pull request, cite the sponsor's rules, and add or update the fixture. A person reviews and approves every merge, because a wrong rule can cost someone their score.
+
+## Running the checks
+
+You need Node.js 20 or later.
+
+```
+npm ci
+npm run validate     # every contest file against the schema
+npm test             # schema, fixtures, engine
+```
+
+## License
+
+BSD 3-Clause. See [LICENSE](LICENSE).

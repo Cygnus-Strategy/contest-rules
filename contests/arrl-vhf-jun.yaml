@@ -1,0 +1,116 @@
+# ARRL June VHF
+# Rules: https://www.arrl.org/june-vhf
+# Format: schema/contest.schema.json, explained in CONTRIBUTING.md.
+
+id: arrl-vhf-jun
+name: ARRL June VHF
+group: VHF and up
+sponsor: ARRL
+source: https://www.arrl.org/june-vhf
+vhf: true
+
+bands:
+  - '50'
+  - '144'
+  - '222'
+  - '432'
+  - '902'
+  - 1.2G
+  - 2.3G
+  - 3.4G
+  - 5.7G
+  - 10G
+  - 24G
+  - 47G
+  - 75G
+  - 122G
+  - 134G
+  - 241G
+defaultBands: ['144', '432']
+modes: [FM, PH, CW, DG]
+
+setup: [cat, grid, sec, autoLoc]
+
+categories:
+  - id: SOFM
+    label: Single op, FM only
+    fmOnly: true
+    bands: ['50', '144', '222', '432', '902', 1.2G]
+    cabrillo: {band: VHF-FM-ONLY, mode: FM, power: LOW, station: FIXED}
+  - id: SOLP
+    label: Single op, low power
+    cabrillo: {band: ALL, mode: MIXED, power: LOW, station: FIXED}
+  - id: SOHP
+    label: Single op, high power
+    cabrillo: {band: ALL, mode: MIXED, power: HIGH, station: FIXED}
+  - id: SO3B
+    label: Single op, 3 band
+    bands: ['50', '144', '432']
+    cabrillo: {band: VHF-3-BAND, mode: MIXED, power: LOW, station: FIXED}
+  - id: SOP
+    label: Single op portable (10 W)
+    cabrillo: {band: ALL, mode: MIXED, power: QRP, station: PORTABLE}
+  - id: R
+    label: Classic rover
+    rover: true
+    cabrillo: {band: ALL, mode: MIXED, station: ROVER}
+  - id: LR
+    label: Limited rover
+    rover: true
+    bands: ['50', '144', '222', '432']
+    cabrillo: {band: ALL, mode: MIXED, power: LOW, station: ROVER-LIMITED}
+  - id: UR
+    label: Unlimited rover
+    rover: true
+    cabrillo: {band: ALL, mode: MIXED, station: ROVER-UNLIMITED}
+
+exchange:
+  received:
+    - {id: grid4, label: Grid, pattern: '^[A-R]{2}[0-9]{2}$', maxLength: 4}
+  sent: [grid]
+
+dupe:
+  - band
+  - call
+  - {exchange: 0, when: their-call-is-rover}
+  - {sent: 0, when: my-log-is-rover}
+
+multiplier:
+  label: Grids
+  key:
+    - band
+    - {exchange: 0}
+
+points:
+  byBand: {'50': 1, '144': 1, '222': 2, '432': 2, '902': 3, 1.2G: 3}
+  default: 4
+
+score:
+  method: points-times-multipliers-plus-rover-grids
+  text: '{points} points × {multipliers} grids{rover}'
+  roverText: ' (incl. {own} you activated)'
+
+editions:
+  - year: 2027
+    windows:
+      - {start: 2027-06-12T18:00Z, end: 2027-06-14T02:59Z}
+    logDeadline: 2027-06-24T02:59Z
+
+cabrillo:
+  contest: ARRL-VHF-JUN
+  headers: standard
+  location: sec
+  assistedDefault: NON-ASSISTED
+  gridLocator: true
+  qsoMode: mode
+
+submission:
+  url: https://contest-log-submission.arrl.org/
+  outputs: [cabrillo]
+  form: arrl
+  steps:
+    - Press Copy Cabrillo log.
+    - Open [contest-log-submission.arrl.org](https://contest-log-submission.arrl.org/), pick this contest and paste it in.
+    - Fill in ARRL's form with the values below so it matches your log.
+
+maintainers: []

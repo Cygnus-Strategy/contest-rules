@@ -1,0 +1,78 @@
+# ARRL Sweepstakes (CW)
+# Rules: https://www.arrl.org/sweepstakes
+# Format: schema/contest.schema.json, explained in CONTRIBUTING.md.
+
+id: arrl-ss-cw
+name: ARRL Sweepstakes (CW)
+group: HF
+sponsor: ARRL
+source: https://www.arrl.org/sweepstakes
+
+bands: ['160', '80', '40', '20', '15', '10']
+defaultBands: ['160', '80', '40', '20', '15', '10']
+modes: [CW]
+
+setup: [cat, power, chk, sec]
+
+categories:
+  - id: SO
+    label: Single op
+    cabrillo: {mode: CW, assisted: NON-ASSISTED}
+  - id: SOU
+    label: Single op unlimited
+    cabrillo: {mode: CW, assisted: ASSISTED}
+powers: [QRP, LOW, HIGH]
+
+exchange:
+  received:
+    - {id: nr, label: Nr, pattern: '^[1-9]\d{0,3}$', maxLength: 4, numeric: true}
+    - {id: prec, label: Prec, pattern: '^[QABUMS]$', maxLength: 1}
+    - {id: chk, label: Check, pattern: '^\d{2}$', maxLength: 2, numeric: true}
+    - id: sec
+      label: Section
+      lists: [arrl-sections]
+      values: [DX]
+      maxLength: 3
+  sent:
+    - serial
+    - precedence:
+        assisted: U
+        byPower: {QRP: Q, LOW: A, HIGH: B}
+        default: A
+    - {config: chk}
+    - {config: sec}
+
+dupe: [call]
+
+multiplier:
+  label: Sections
+  key:
+    - {exchange: 3}
+
+points: {fixed: 2}
+
+score: {method: points-times-multipliers, text: '{points} points × {multipliers} sections'}
+
+editions:
+  - year: 2027
+    windows:
+      - {start: 2027-11-06T21:00Z, end: 2027-11-08T02:59Z}
+    logDeadline: 2027-11-15T02:59Z
+
+cabrillo:
+  contest: ARRL-SS-CW
+  headers: standard
+  location: sec
+  assistedDefault: NON-ASSISTED
+  qsoMode: mode
+
+submission:
+  url: https://contest-log-submission.arrl.org/
+  outputs: [cabrillo]
+  form: arrl
+  steps:
+    - Press Copy Cabrillo log.
+    - Open [contest-log-submission.arrl.org](https://contest-log-submission.arrl.org/), pick this contest and paste it in.
+    - Fill in ARRL's form with the values below so it matches your log.
+
+maintainers: []

@@ -1,0 +1,30 @@
+{
+  "description": "Mixed mode from Colorado: CW 4 points, phone 2; the same station counts once per mode; DX multipliers by prefix from their serial.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "SOM",
+      "power": "LOW",
+      "loc10": "CO"
+    },
+    "myGrid": "DM79",
+    "mode": "PH",
+    "qsos": [
+      {"id": 1, "t": "2026-12-11T00:00Z", "band": "10", "mode": "CW", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "CO"]},
+      {"id": 2, "t": "2026-12-12T00:01Z", "band": "10", "mode": "CW", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "CO"]},
+      {"id": 3, "t": "2026-12-12T00:02Z", "band": "10", "mode": "PH", "call": "N1TEST", "x": ["59", "NY"], "s": ["59", "CO"]},
+      {"id": 4, "t": "2026-12-12T00:03Z", "band": "10", "mode": "PH", "call": "N1TEST", "x": ["59", "NY"], "s": ["59", "CO"]},
+      {"id": 5, "t": "2026-12-12T00:04Z", "band": "10", "mode": "CW", "call": "JA1DEMO", "x": ["599", "14"], "s": ["599", "CO"]},
+      {"id": 6, "t": "2026-12-12T00:05Z", "band": "10", "mode": "PH", "call": "JA1DEMO", "x": ["59", "15"], "s": ["59", "CO"]},
+      {"id": 7, "t": "2026-12-12T00:06Z", "band": "10", "mode": "CW", "call": "VE3MOCK", "x": ["579", "ON"], "s": ["599", "CO"]},
+      {"id": 8, "t": "2026-12-12T00:07Z", "band": "10", "mode": "PH", "call": "XE1FAKE", "x": ["59", "JAL"], "s": ["59", "CO"]},
+      {"id": 9, "t": "2026-12-12T00:08Z", "band": "10", "mode": "PH", "call": "KP4TEST", "x": ["59", "33"], "s": ["59", "CO"]}
+    ]
+  }
+}

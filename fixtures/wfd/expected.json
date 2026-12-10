@@ -1,0 +1,31 @@
+{
+  "score": 234,
+  "description": "26 points × (objective multiplier 8 + 1)",
+  "points": 26,
+  "multipliers": 0,
+  "ownGrids": 1,
+  "byBand": {"10": 3, "15": 3, "20": 3, "40": 3, "80": 3, "144": 1, "160": 3},
+  "contacts": [
+    {"id": 1, "dupe": false, "mult": false, "practice": true},
+    {"id": 2, "dupe": false, "mult": false, "practice": false},
+    {"id": 3, "dupe": false, "mult": false, "practice": false},
+    {"id": 4, "dupe": false, "mult": false, "practice": false},
+    {"id": 5, "dupe": false, "mult": false, "practice": false},
+    {"id": 6, "dupe": false, "mult": false, "practice": false},
+    {"id": 7, "dupe": false, "mult": false, "practice": false},
+    {"id": 8, "dupe": true, "mult": false, "practice": false},
+    {"id": 9, "dupe": false, "mult": false, "practice": false},
+    {"id": 10, "dupe": false, "mult": false, "practice": false},
+    {"id": 11, "dupe": false, "mult": false, "practice": false},
+    {"id": 12, "dupe": false, "mult": false, "practice": false},
+    {"id": 13, "dupe": false, "mult": false, "practice": false},
+    {"id": 14, "dupe": false, "mult": false, "practice": false},
+    {"id": 15, "dupe": false, "mult": false, "practice": false},
+    {"id": 16, "dupe": false, "mult": false, "practice": false},
+    {"id": 17, "dupe": false, "mult": false, "practice": false},
+    {"id": 18, "dupe": false, "mult": false, "practice": false},
+    {"id": 19, "dupe": false, "mult": false, "practice": false},
+    {"id": 20, "dupe": true, "mult": false, "practice": false},
+    {"id": 21, "dupe": false, "mult": false, "practice": false}
+  ]
+}

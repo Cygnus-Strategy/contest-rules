@@ -1,0 +1,26 @@
+{
+  "description": "Single op unlimited (precedence U), high power.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "SOU",
+      "power": "HIGH",
+      "chk": "03"
+    },
+    "myGrid": "DM79",
+    "mode": "PH",
+    "qsos": [
+      {"id": 1, "t": "2027-11-20T21:01Z", "band": "40", "mode": "PH", "call": "N1TEST", "x": ["12", "A", "85", "ENY"], "s": ["1", "U", "03", "CO"]},
+      {"id": 2, "t": "2027-11-20T21:02Z", "band": "40", "mode": "PH", "call": "W2DEMO", "x": ["140", "B", "99", "NFL"], "s": ["2", "U", "03", "CO"]},
+      {"id": 3, "t": "2027-11-20T21:03Z", "band": "20", "mode": "PH", "call": "W2DEMO", "x": ["141", "B", "99", "NFL"], "s": ["3", "U", "03", "CO"]},
+      {"id": 4, "t": "2027-11-20T21:04Z", "band": "80", "mode": "PH", "call": "K3FAKE", "x": ["9999", "Q", "61", "SV"], "s": ["4", "U", "03", "CO"]},
+      {"id": 5, "t": "2027-11-22T23:00Z", "band": "20", "mode": "PH", "call": "N4MOCK", "x": ["1", "A", "00", "CO"], "s": ["5", "U", "03", "CO"]}
+    ]
+  }
+}

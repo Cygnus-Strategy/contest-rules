@@ -1,0 +1,23 @@
+{
+  "description": "Classic rover: dupes reset when you change grids, and every grid you operate from adds a multiplier.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {"call": "N0CALL", "grid": "DM79", "sec": "CO", "name": "Sam Example", "email": "n0call@example.com", "club": "Example Radio Club", "cat": "R"},
+    "myGrid": "DN80",
+    "mode": "FM",
+    "qsos": [
+      {"id": 1, "t": "2027-06-11T18:00Z", "band": "144", "mode": "FM", "call": "N1TEST", "x": ["DN70"], "s": ["DM79"]},
+      {"id": 2, "t": "2027-06-12T18:03Z", "band": "144", "mode": "FM", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 3, "t": "2027-06-12T18:04Z", "band": "432", "mode": "FM", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 4, "t": "2027-06-12T18:09Z", "band": "50", "mode": "PH", "call": "W2DEMO", "x": ["DM78"], "s": ["DM79"]},
+      {"id": 5, "t": "2027-06-12T18:10Z", "band": "50", "mode": "CW", "call": "W2DEMO", "x": ["DM78"], "s": ["DM79"]},
+      {"id": 6, "t": "2027-06-12T19:20Z", "band": "144", "mode": "FM", "call": "N1TEST", "x": ["DM79"], "s": ["DN70"]},
+      {"id": 7, "t": "2027-06-12T19:22Z", "band": "222", "mode": "FM", "call": "K3FAKE", "x": ["DN70"], "s": ["DN70"]},
+      {"id": 8, "t": "2027-06-12T19:25Z", "band": "902", "mode": "PH", "call": "K3FAKE", "x": ["DN70"], "s": ["DN70"]},
+      {"id": 9, "t": "2027-06-12T19:30Z", "band": "2.3G", "mode": "CW", "call": "K3FAKE", "x": ["DN70"], "s": ["DN70"]},
+      {"id": 10, "t": "2027-06-12T21:20Z", "band": "144", "mode": "FM", "call": "N4MOCK/R", "x": ["DN80"], "s": ["DN80"]},
+      {"id": 11, "t": "2027-06-12T22:20Z", "band": "144", "mode": "FM", "call": "N4MOCK/R", "x": ["DN81"], "s": ["DN80"]},
+      {"id": 12, "t": "2027-06-12T22:21Z", "band": "144", "mode": "FM", "call": "N4MOCK/R", "x": ["DN81"], "s": ["DN80"]}
+    ]
+  }
+}

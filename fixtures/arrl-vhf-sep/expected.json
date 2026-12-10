@@ -1,0 +1,19 @@
+{
+  "score": 104,
+  "description": "13 points × 8 grids",
+  "points": 13,
+  "multipliers": 8,
+  "ownGrids": 1,
+  "byBand": {"50": 1, "144": 3, "222": 1, "432": 2, "902": 1},
+  "contacts": [
+    {"id": 1, "dupe": false, "mult": true, "practice": false},
+    {"id": 2, "dupe": false, "mult": true, "practice": false},
+    {"id": 3, "dupe": false, "mult": true, "practice": false},
+    {"id": 4, "dupe": false, "mult": true, "practice": false},
+    {"id": 5, "dupe": false, "mult": true, "practice": false},
+    {"id": 6, "dupe": true, "mult": false, "practice": false},
+    {"id": 7, "dupe": false, "mult": true, "practice": false},
+    {"id": 8, "dupe": false, "mult": true, "practice": false},
+    {"id": 9, "dupe": false, "mult": true, "practice": true}
+  ]
+}

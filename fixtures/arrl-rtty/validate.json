@@ -1,0 +1,14 @@
+[
+  {
+    "contact": {"band": "20", "mode": "RY", "call": "N1TEST", "x": ["", "NY"]},
+    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": true, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "80", "mode": "RY", "call": "N1TEST", "x": ["", "NY"]},
+    "expected": {"call": "ok", "exchange": ["599", "NY"], "errors": ["", ""], "dupe": false, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "80", "mode": "RY", "call": "K3FAKE", "x": ["", "JAL"]},
+    "expected": {"call": "ok", "exchange": ["599", "JAL"], "errors": ["", "list"], "dupe": false, "newMultiplier": true}
+  }
+]

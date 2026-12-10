@@ -1,0 +1,71 @@
+# NAQP (SSB)
+# Rules: https://ncjweb.com/naqp/
+# Format: schema/contest.schema.json, explained in CONTRIBUTING.md.
+
+id: naqp-ssb
+name: NAQP (SSB)
+group: HF
+sponsor: National Contest Journal (NCJ)
+source: https://ncjweb.com/naqp/
+
+bands: ['160', '80', '40', '20', '15', '10']
+defaultBands: ['160', '80', '40', '20', '15', '10']
+modes: [PH]
+
+setup: [cat, power, opname, nloc]
+setupChoices:
+  nloc:
+    lists: [us-states, canada-naqp, naqp-prefixes]
+    values: [DX]
+
+categories:
+  - id: SO
+    label: Single op
+    cabrillo: {mode: SSB, assisted: NON-ASSISTED}
+  - id: SOA
+    label: Single op assisted
+    cabrillo: {mode: SSB, assisted: ASSISTED}
+powers: [LOW, QRP]
+
+exchange:
+  received:
+    - {id: name, label: Name, pattern: '^[A-Z]{1,12}$', maxLength: 12}
+    - id: nal
+      label: Location
+      lists: [us-states, canada-naqp, naqp-prefixes]
+      values: [DX]
+      maxLength: 4
+  sent:
+    - {config: opname}
+    - {config: nloc}
+
+dupe: [band, call]
+
+multiplier:
+  label: Mults
+  key:
+    - band
+    - {exchange: 1}
+  skip: {exchange: 1, equals: DX}
+
+points: {fixed: 1}
+
+score: {method: points-times-multipliers, text: '{points} contacts × {multipliers} band mults'}
+
+editions:
+  - year: 2027
+    windows:
+      - {start: 2027-01-16T18:00Z, end: 2027-01-17T05:59Z}
+    logDeadline: 2027-01-24T06:00Z
+    unconfirmed: Dates follow the usual rule; 2027 rules not out yet
+
+cabrillo: {contest: NAQP-SSB, headers: standard, location: nloc, qsoMode: mode}
+
+submission:
+  url: https://www.ncjweb.com/naqplogsubmit/
+  outputs: [cabrillo]
+  steps:
+    - Press Copy Cabrillo log.
+    - Submit it at [ncjweb.com/naqplogsubmit](https://www.ncjweb.com/naqplogsubmit/).
+
+maintainers: []

@@ -1,0 +1,79 @@
+name: Contest rule changed
+description: A sponsor changed a rule, or Callboard has a rule wrong.
+title: "[rule] <contest>: <what changed>"
+labels: ["rule change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us. Please link the sponsor's rules so we can check the change against them.
+  - type: dropdown
+    id: contest
+    attributes:
+      label: Contest
+      options:
+        - ARRL January VHF (arrl-vhf-jan)
+        - ARRL June VHF (arrl-vhf-jun)
+        - ARRL September VHF (arrl-vhf-sep)
+        - CQ WW VHF, SSB, CW and FM (cq-vhf)
+        - CQ WW VHF, Digital (cq-vhf-dg)
+        - ARRL 222 MHz and Up Distance (arrl-222)
+        - ARRL 10 GHz and Up (arrl-10g)
+        - ARRL Field Day (arrl-fd)
+        - Winter Field Day (wfd)
+        - ARRL Sweepstakes, CW (arrl-ss-cw)
+        - ARRL Sweepstakes, Phone (arrl-ss-ph)
+        - ARRL 10-Meter Contest (arrl-10m)
+        - ARRL RTTY Roundup (arrl-rtty)
+        - NAQP, CW (naqp-cw)
+        - NAQP, SSB (naqp-ssb)
+        - NAQP, RTTY (naqp-rtty)
+    validations:
+      required: true
+  - type: checkboxes
+    id: area
+    attributes:
+      label: What is affected
+      options:
+        - label: Dates, times or log deadline
+        - label: Exchange
+        - label: Bands or modes
+        - label: Dupes
+        - label: Points or multipliers
+        - label: Categories
+        - label: Cabrillo file
+        - label: How to submit
+        - label: Something else
+  - type: textarea
+    id: what
+    attributes:
+      label: What the rules say now
+      description: Quote or summarize the rule. Say what Callboard does today if you know.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the sponsor's rules
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section or page in the rules
+      placeholder: "2027 rules, section 5.2"
+  - type: dropdown
+    id: when
+    attributes:
+      label: Does this affect a contest coming up soon?
+      options:
+        - Not sure
+        - Yes, within the next month
+        - No
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Pull request
+      options:
+        - label: I'd like to send the pull request myself.

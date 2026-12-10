@@ -1,0 +1,17 @@
+{
+  "description": "Digital weekend, single op low power.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {"call": "N0CALL", "grid": "DM79", "sec": "CO", "name": "Sam Example", "email": "n0call@example.com", "club": "Example Radio Club", "cat": "SOLP"},
+    "myGrid": "DM79",
+    "mode": "DG",
+    "qsos": [
+      {"id": 1, "t": "2027-07-17T14:01Z", "band": "50", "mode": "DG", "call": "N1TEST", "x": ["EN61"], "s": ["DM79"]},
+      {"id": 2, "t": "2027-07-17T14:02Z", "band": "144", "mode": "DG", "call": "N1TEST", "x": ["EN61"], "s": ["DM79"]},
+      {"id": 3, "t": "2027-07-17T14:03Z", "band": "50", "mode": "DG", "call": "N1TEST", "x": ["EN61"], "s": ["DM79"]},
+      {"id": 4, "t": "2027-07-17T14:40Z", "band": "50", "mode": "DG", "call": "JA1DEMO", "x": ["PM95"], "s": ["DM79"]},
+      {"id": 5, "t": "2027-07-17T14:41Z", "band": "144", "mode": "DG", "call": "W2DEMO", "x": ["EN61"], "s": ["DM79"]},
+      {"id": 6, "t": "2027-07-18T15:00Z", "band": "50", "mode": "DG", "call": "K3FAKE", "x": ["FN31"], "s": ["DM79"]}
+    ]
+  }
+}

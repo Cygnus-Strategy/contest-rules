@@ -1,0 +1,18 @@
+[
+  {
+    "contact": {"band": "20", "mode": "CW", "call": "N1TEST", "x": ["ALEX", "NY"]},
+    "expected": {"call": "ok", "exchange": ["ALEX", "NY"], "errors": ["", ""], "dupe": true, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "80", "mode": "CW", "call": "N7FAKE", "x": ["ADA", "DX"]},
+    "expected": {"call": "ok", "exchange": ["ADA", "DX"], "errors": ["", ""], "dupe": false, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "80", "mode": "CW", "call": "N7FAKE", "x": ["ADA", "QQ"]},
+    "expected": {"call": "ok", "exchange": ["ADA", "QQ"], "errors": ["", "list"], "dupe": false, "newMultiplier": true}
+  },
+  {
+    "contact": {"band": "80", "mode": "CW", "call": "N7FAKE", "x": ["ADA2", "NY"]},
+    "expected": {"call": "ok", "exchange": ["ADA2", "NY"], "errors": ["bad", ""], "dupe": false, "newMultiplier": true}
+  }
+]

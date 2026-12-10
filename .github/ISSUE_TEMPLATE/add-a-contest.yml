@@ -1,0 +1,51 @@
+name: Add a contest
+description: Ask for a contest Callboard doesn't have yet.
+title: "[new contest] <contest name>"
+labels: ["new contest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Callboard works best for contests with a clear exchange and a Cabrillo log. Tell us about the one you'd like.
+  - type: input
+    id: name
+    attributes:
+      label: Contest name
+    validations:
+      required: true
+  - type: input
+    id: sponsor
+    attributes:
+      label: Sponsor
+      placeholder: Club, magazine or national society
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the rules
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When it runs
+      placeholder: "Third full weekend of March, 1400 UTC Saturday to 1400 UTC Sunday"
+  - type: textarea
+    id: rules
+    attributes:
+      label: The rules in brief
+      description: Exchange, bands and modes, dupes, points, multipliers and the Cabrillo CONTEST tag, as far as you know them.
+  - type: input
+    id: cabrillo
+    attributes:
+      label: Cabrillo CONTEST tag
+      placeholder: "As the sponsor's rules give it"
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Helping out
+      options:
+        - label: I'd like to write the contest file and fixture.
+        - label: I could help maintain this contest's rules each year.

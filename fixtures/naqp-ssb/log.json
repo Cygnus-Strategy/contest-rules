@@ -1,0 +1,26 @@
+{
+  "description": "Single op assisted, QRP.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "SOA",
+      "power": "QRP",
+      "opname": "ADA",
+      "nloc": "KP4"
+    },
+    "myGrid": "DM79",
+    "mode": "PH",
+    "qsos": [
+      {"id": 1, "t": "2027-01-16T18:01Z", "band": "20", "mode": "PH", "call": "N1TEST", "x": ["ALEX", "NY"], "s": ["ADA", "KP4"]},
+      {"id": 2, "t": "2027-01-16T18:02Z", "band": "20", "mode": "PH", "call": "W2DEMO", "x": ["SAM", "FL"], "s": ["ADA", "KP4"]},
+      {"id": 3, "t": "2027-01-16T18:03Z", "band": "15", "mode": "PH", "call": "W2DEMO", "x": ["SAM", "FL"], "s": ["ADA", "KP4"]},
+      {"id": 4, "t": "2027-01-17T07:20Z", "band": "10", "mode": "PH", "call": "K3FAKE", "x": ["ALEX", "TX"], "s": ["ADA", "KP4"]}
+    ]
+  }
+}

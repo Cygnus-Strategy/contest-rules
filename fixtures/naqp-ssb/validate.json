@@ -1,0 +1,6 @@
+[
+  {
+    "contact": {"band": "20", "mode": "PH", "call": "W2DEMO", "x": ["SAM", "FL"]},
+    "expected": {"call": "ok", "exchange": ["SAM", "FL"], "errors": ["", ""], "dupe": true, "newMultiplier": false}
+  }
+]

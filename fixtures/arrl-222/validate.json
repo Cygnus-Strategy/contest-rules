@@ -1,0 +1,14 @@
+[
+  {
+    "contact": {"band": "222", "mode": "FM", "call": "N1TEST", "x": ["DM79AB"]},
+    "expected": {"call": "ok", "exchange": ["DM79AB"], "errors": [""], "dupe": true, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "902", "mode": "FM", "call": "N1TEST", "x": ["DM79AB"]},
+    "expected": {"call": "ok", "exchange": ["DM79AB"], "errors": [""], "dupe": false, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "222", "mode": "FM", "call": "N4MOCK", "x": ["DM79"]},
+    "expected": {"call": "ok", "exchange": ["DM79"], "errors": ["bad"], "dupe": false, "newMultiplier": false}
+  }
+]

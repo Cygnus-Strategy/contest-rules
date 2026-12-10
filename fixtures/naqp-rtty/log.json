@@ -1,0 +1,26 @@
+{
+  "description": "Single op, low power, sent from Canada.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "SO",
+      "power": "LOW",
+      "opname": "ALEX",
+      "nloc": "ON"
+    },
+    "myGrid": "DM79",
+    "mode": "RY",
+    "qsos": [
+      {"id": 1, "t": "2027-02-27T18:01Z", "band": "40", "mode": "RY", "call": "N1TEST", "x": ["SAM", "NY"], "s": ["ALEX", "ON"]},
+      {"id": 2, "t": "2027-02-27T18:02Z", "band": "80", "mode": "RY", "call": "N1TEST", "x": ["SAM", "NY"], "s": ["ALEX", "ON"]},
+      {"id": 3, "t": "2027-02-27T18:03Z", "band": "80", "mode": "RY", "call": "XE1FAKE", "x": ["ADA", "XE"], "s": ["ALEX", "ON"]},
+      {"id": 4, "t": "2027-02-27T18:04Z", "band": "20", "mode": "RY", "call": "XE1FAKE", "x": ["ADA", "XE"], "s": ["ALEX", "ON"]}
+    ]
+  }
+}

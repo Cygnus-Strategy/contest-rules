@@ -1,0 +1,14 @@
+[
+  {
+    "contact": {"band": "50", "mode": "FM", "call": "W2DEMO", "x": ["DM69"]},
+    "expected": {"call": "ok", "exchange": ["DM69"], "errors": [""], "dupe": false, "newMultiplier": true}
+  },
+  {
+    "contact": {"band": "144", "mode": "FM", "call": "W2DEMO", "x": ["DM69"]},
+    "expected": {"call": "ok", "exchange": ["DM69"], "errors": [""], "dupe": true, "newMultiplier": false}
+  },
+  {
+    "contact": {"band": "144", "mode": "FM", "call": "N7FAKE", "x": ["dm79"]},
+    "expected": {"call": "ok", "exchange": ["dm79"], "errors": ["bad"], "dupe": false, "newMultiplier": true}
+  }
+]

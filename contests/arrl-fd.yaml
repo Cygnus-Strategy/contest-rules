@@ -1,0 +1,93 @@
+# ARRL Field Day
+# Rules: https://www.arrl.org/field-day
+# Format: schema/contest.schema.json, explained in CONTRIBUTING.md.
+
+id: arrl-fd
+name: ARRL Field Day
+group: Field Day
+sponsor: ARRL
+source: https://www.arrl.org/field-day
+
+bands:
+  - '160'
+  - '80'
+  - '40'
+  - '20'
+  - '15'
+  - '10'
+  - '50'
+  - '144'
+  - '222'
+  - '432'
+  - '902'
+  - 1.2G
+  - 2.3G
+  - 3.4G
+  - 5.7G
+  - 10G
+  - 24G
+  - 47G
+  - 75G
+  - 122G
+  - 134G
+  - 241G
+defaultBands: ['40', '20', '144']
+modes: [PH, FM, CW, DG]
+
+setup: [fdc, sec, fdp]
+setupChoices:
+  fdp:
+    - {value: '5', label: '×5: 5 W or less, battery/solar'}
+    - {value: '2', label: '×2: 100 W or less'}
+    - {value: '1', label: '×1: over 100 W'}
+
+exchange:
+  received:
+    - {id: fdc, label: Class, pattern: '^\d{1,2}(AB|BB|[A-F])$', maxLength: 4}
+    - id: sec
+      label: Section
+      lists: [arrl-sections]
+      values: [DX]
+      maxLength: 3
+  sent:
+    - {config: fdc}
+    - {config: sec}
+
+dupe: [band, modeGroup, call]
+
+multiplier: {label: Points}
+
+points:
+  byModeGroup: {PH: 1}
+  default: 2
+
+score:
+  method: points-times-power-multiplier
+  config: fdp
+  default: 2
+  text: '{points} points × {power} power (bonus points not included)'
+
+editions:
+  - year: 2027
+    windows:
+      - {start: 2027-06-26T18:00Z, end: 2027-06-27T20:59Z}
+    logDeadline: 2027-07-27T23:59Z
+    unconfirmed: Dates follow the usual rule; 2027 rules not out yet
+
+cabrillo:
+  contest: ARRL-FD
+  tagConfirmed: false
+  headers:
+    - {tag: LOCATION, config: sec}
+    - {tag: X-CLASS, config: fdc}
+  qsoMode: mode-group
+
+submission:
+  url: https://field-day.arrl.org/fdentry.php
+  outputs: [dupe-sheet, cabrillo]
+  steps:
+    - Field Day takes a summary entry, not a full log. Open [field-day.arrl.org](https://field-day.arrl.org/fdentry.php) (web entries earn a 50-point bonus).
+    - Enter your class, section, power and bonus points there.
+    - 'Upload the dupe sheet: press Copy dupe sheet. The Cabrillo version is accepted in its place.'
+
+maintainers: []

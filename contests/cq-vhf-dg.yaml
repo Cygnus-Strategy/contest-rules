@@ -1,0 +1,74 @@
+# CQ WW VHF (Digital)
+# Rules: https://cqww-vhf.com/rules/
+# Format: schema/contest.schema.json, explained in CONTRIBUTING.md.
+
+id: cq-vhf-dg
+name: CQ WW VHF (Digital)
+group: VHF and up
+sponsor: CQ magazine
+source: https://cqww-vhf.com/rules/
+vhf: true
+
+bands: ['50', '144']
+defaultBands: ['50', '144']
+modes: [DG]
+
+setup: [cat, grid, sec, autoLoc]
+
+categories:
+  - id: SOLP
+    label: Single op, low power
+    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DIGI, power: LOW}
+  - id: SOHP
+    label: Single op, high power
+    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DIGI, power: HIGH}
+  - id: SOQ
+    label: Single op, QRP
+    cabrillo: {operator: SINGLE-OP, band: ALL, mode: DIGI, power: QRP}
+  - id: R
+    label: Rover
+    rover: true
+    cabrillo: {operator: ROVER, band: ALL, mode: DIGI, power: LOW}
+  - id: HT
+    label: Hilltopper (6 h, 100 W)
+    cabrillo: {operator: HILLTOPPER, band: ALL, mode: DIGI, power: LOW}
+
+exchange:
+  received:
+    - {id: grid4, label: Grid, pattern: '^[A-R]{2}[0-9]{2}$', maxLength: 4}
+  sent: [grid]
+
+dupe:
+  - band
+  - call
+  - {exchange: 0, when: their-call-is-rover}
+  - {sent: 0, when: my-log-is-rover}
+
+multiplier:
+  label: Grids
+  key:
+    - {sent: 0, when: my-log-is-rover}
+    - band
+    - {exchange: 0}
+
+points:
+  byBand: {'144': 2}
+  default: 1
+
+score: {method: points-times-multipliers, text: '{points} points × {multipliers} grids'}
+
+editions:
+  - year: 2027
+    windows:
+      - {start: 2027-07-17T14:00Z, end: 2027-07-18T14:00Z}
+    logDeadline: 2027-07-23T23:59Z
+    unconfirmed: Deadline estimated from last year
+
+cabrillo: {contest: CQ-VHF-DIGI, headers: standard, location: sec, gridLocator: true, qsoMode: mode}
+
+submission:
+  url: https://cqww-vhf.com/logcheck/
+  outputs: [cabrillo]
+  steps: [Press Copy Cabrillo log., 'Upload it at [cqww-vhf.com/logcheck](https://cqww-vhf.com/logcheck/).']
+
+maintainers: []
