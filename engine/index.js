@@ -2,12 +2,13 @@
 // Pure functions. No DOM, no storage, no network and no clock: every time comes from the log itself.
 
 import { distanceKm, gridCenter } from './geo.js';
+import { dxcc, dxccEntity } from './dxcc.js';
 import {
   CALL_RULE, HEADER, SCORE, SENT, WHEN, WHEN_NUMBER, baseCall, category, contactPoints, fill, isRover, modeGroup, myGrid,
-  outsideCategory, winterFieldDayObjectives,
+  operatorCalls, operatorsField, outsideCategory, winterFieldDayObjectives,
 } from './named.js';
 
-export { distanceKm, gridCenter, baseCall, category, isRover, modeGroup, outsideCategory, winterFieldDayObjectives };
+export { distanceKm, gridCenter, baseCall, category, dxcc, dxccEntity, isRover, modeGroup, operatorCalls, operatorsField, outsideCategory, winterFieldDayObjectives };
 
 /**
  * A contact as Callboard stores it.
@@ -45,7 +46,9 @@ export { distanceKm, gridCenter, baseCall, category, isRover, modeGroup, outside
  */
 
 /**
- * @typedef {Contact & {dupe: boolean, mult: boolean, practice: boolean, outside: boolean}} ScoredContact
+ * @typedef {Contact & {dupe: boolean, mult: boolean, practice: boolean, outside: boolean, check?: string}} ScoredContact
+ *   `check` is set when the multiplier rule wants the operator to look again (see KeyPart in named.js): 'dxcc-unknown',
+ *   'location-expected' or 'itu-region'.
  * @typedef {Object} Tally
  * @property {number} points
  * @property {number} multipliers
@@ -125,6 +128,7 @@ export function sentExchange(contest, log, n) {
     if (p.byMode) return p.byMode[log.mode || ''] ?? p.byMode['*'];
     if (p.precedence) {
       const pr = p.precedence, k = category(contest, log);
+      if (k && pr.byCategory && pr.byCategory[k.id]) return pr.byCategory[k.id];
       if (k && k.cabrillo && k.cabrillo.assisted === 'ASSISTED' && pr.assisted) return pr.assisted;
       return pr.byPower[cfg.power] || pr.default;
     }
@@ -134,8 +138,12 @@ export function sentExchange(contest, log, n) {
 }
 
 const SKIP = Symbol('skip');
-/** Build a dupe or multiplier key from its parts, joined with '|'. */
-function key(/** @type {Contest} */ c, /** @type {any[]} */ parts, /** @type {Contact} */ q, /** @type {Log} */ lg) {
+/**
+ * Build a dupe or multiplier key from its parts, joined with '|'. Null when a part says the contact is no multiplier.
+ * A part's `check` goes in info.check.
+ * @returns {string|null}
+ */
+function key(/** @type {Contest} */ c, /** @type {any[]} */ parts, /** @type {Contact} */ q, /** @type {Log} */ lg, /** @type {{check?: string}} */ info = {}) {
   const out = [];
   for (const p of parts) {
     let v;
@@ -148,8 +156,12 @@ function key(/** @type {Contest} */ c, /** @type {any[]} */ parts, /** @type {Co
       else {
         v = ('exchange' in p ? q.x : q.s)[p.exchange ?? p.sent];
         if (v !== undefined && p.chars) v = v.slice(0, p.chars);
-        if (p.whenNumber && /^\d+$/.test(v)) v = WHEN_NUMBER[/** @type {keyof WHEN_NUMBER} */ (p.whenNumber)](q);
-        if (p.callRule && v !== undefined) v = CALL_RULE[/** @type {keyof CALL_RULE} */ (p.callRule)](v, q);
+        if (p.whenNumber && /^\d+$/.test(v)) {
+          const r = WHEN_NUMBER[p.whenNumber](q, v, c);
+          if (r && typeof r === 'object') { info.check = r.check; v = r.key; } else v = r;
+          if (v === null) return null;
+        }
+        if (p.callRule && v !== undefined) v = CALL_RULE[p.callRule](v, q, c);
       }
     }
     if (v !== SKIP) out.push(v ?? '');
@@ -158,14 +170,18 @@ function key(/** @type {Contest} */ c, /** @type {any[]} */ parts, /** @type {Co
 }
 
 /** The dupe key of a contact: two contacts with the same key are dupes. */
-export const dupeKey = (/** @type {Contest} */ c, /** @type {Contact} */ q, /** @type {Log} */ lg) => key(c, c.dupe, q, lg);
+export const dupeKey = (/** @type {Contest} */ c, /** @type {Contact} */ q, /** @type {Log} */ lg) => /** @type {string} */ (key(c, c.dupe, q, lg));
 
-/** The multiplier key of a contact, or null when it can't be a multiplier. */
-export function multiplierKey(/** @type {Contest} */ c, /** @type {Contact} */ q, /** @type {Log} */ lg) {
+/**
+ * The multiplier key of a contact, or null when it can't be a multiplier. When the rule wants the operator to look
+ * again (an unknown DXCC prefix, say), out.check says why.
+ * @param {Contest} c @param {Contact} q @param {Log} lg @param {{check?: string}} [out]
+ */
+export function multiplierKey(c, q, lg, out = {}) {
   const m = c.multiplier;
   if (!m || !m.key) return null;
   if (m.skip && ('exchange' in m.skip ? q.x : q.s)[m.skip.exchange ?? m.skip.sent] === m.skip.equals) return null;
-  return key(c, m.key, q, lg) || null;
+  return key(c, m.key, q, lg, out) || null;
 }
 
 /** True when q repeats an accepted contact: same dupe key and, with `rework`, neither station has moved far enough. */
@@ -209,6 +225,9 @@ function run(/** @type {Contest} */ contest, /** @type {Log} */ log) {
   const contacts = log.qsos.map((q) => /** @type {ScoredContact} */ ({ ...q })).sort((a, b) => toMs(a.t) - toMs(b.t));
   for (const q of contacts) {
     q.dupe = false; q.mult = false; q.practice = !inWindow(contest, log, q.t); q.outside = outsideCategory(contest, log, q);
+    const out = {};
+    multiplierKey(contest, q, log, out);
+    if (out.check) q.check = out.check; else delete q.check;
   }
   const live = scoreGroup(contest, log, contacts.filter((q) => !q.practice && !q.outside));
   const prac = scoreGroup(contest, log, contacts.filter((q) => q.practice && !q.outside));
@@ -251,6 +270,7 @@ export function fieldError(field, v) {
  * falls outside the operating windows.
  * Values are expected upper case, as Callboard's entry fields make them. A 'list' error is a warning Callboard lets
  * the operator override; 'missing' and 'bad' block logging.
+ * `check` is '' or why the multiplier rule wants the operator to look again (see ScoredContact).
  * `sent` is the exchange this station would send for it, and `worked` the contacts already logged in its group with
  * the same dupe key (with `rework`, the contact may still be new; Callboard uses them to hint at a rover who moved).
  * @param {Contest} contest @param {Log} log
@@ -264,7 +284,7 @@ export function validate(contest, log, contact) {
   /** @type {Contact} */
   const q = { t: contact.t ?? 0, band: contact.band, mode, call: contact.call, x, s: sentExchange(contest, { ...log, mode }, nextSerial(contest, log, contact.t)) };
   const { live, prac } = run(contest, log), g = contact.t !== undefined && !inWindow(contest, log, contact.t) ? prac : live;
-  const mk = multiplierKey(contest, q, log);
+  const out = /** @type {{check?: string}} */ ({}), mk = multiplierKey(contest, q, log, out);
   return {
     sent: q.s,
     worked: (g.seen.get(dupeKey(contest, q, log)) || []).map((o) => ({ ...o })),
@@ -273,13 +293,15 @@ export function validate(contest, log, contact) {
     fields,
     dupe: isDupe(contest, log, q, g.seen),
     newMultiplier: !!(mk && !g.mults.has(mk)),
+    check: out.check || '',
   };
 }
 
 const pad = (/** @type {number} */ n) => String(n).padStart(2, '0');
 
 /**
- * Write the Cabrillo 3.0 log. CRLF line endings, as Callboard writes it. CLAIMED-SCORE is the contest score
+ * Write the Cabrillo 3.0 log. CRLF line endings, as Callboard writes it. OPERATORS is every operator's call from setup
+ * (cfg.ops) when the category asks for them (operatorsField), else the station's call. CLAIMED-SCORE is the contest score
  * (never practice); contacts outside the category are left out. A rover's GRID-LOCATOR is the grid of its first
  * contact in the file.
  * @param {Contest} contest @param {Log} log
@@ -289,6 +311,7 @@ export function cabrillo(contest, log, opts = {}) {
   const { includePractice = true, createdBy = 'Callboard' } = opts;
   const T = tally(contest, log), qs = T.contacts.filter((q) => (includePractice || !q.practice) && !q.outside);
   const cab = contest.cabrillo, cf = log.cfg || {}, k = (category(contest, log) || {}).cabrillo || {};
+  const ops = operatorsField(contest, log) ? operatorCalls(cf) : [];
   const out = ['START-OF-LOG: 3.0', 'CONTEST: ' + cab.contest, 'CALLSIGN: ' + (cf.call || '')];
   if (Array.isArray(cab.headers)) {
     for (const h of cab.headers) {
@@ -296,7 +319,7 @@ export function cabrillo(contest, log, opts = {}) {
       out.push(h.tag + ': ' + v);
     }
   } else {
-    out.push('LOCATION: ' + (cf[cab.location || 'sec'] || ''), 'CATEGORY-OPERATOR: ' + (k.operator || 'SINGLE-OP'));
+    out.push('LOCATION: ' + (cf[cab.location || 'sec'] || ''), 'CATEGORY-OPERATOR: ' + (k.operator || (ops.length > 1 ? 'MULTI-OP' : 'SINGLE-OP')));
     if (k.assisted) out.push('CATEGORY-ASSISTED: ' + k.assisted);
     else if (cab.assistedDefault) out.push('CATEGORY-ASSISTED: ' + cab.assistedDefault);
     if (k.band) out.push('CATEGORY-BAND: ' + k.band);
@@ -304,13 +327,19 @@ export function cabrillo(contest, log, opts = {}) {
     const pw = k.power || cf.power;
     if (pw) out.push('CATEGORY-POWER: ' + pw);
     if (k.station) out.push('CATEGORY-STATION: ' + k.station);
-    out.push('CATEGORY-TRANSMITTER: ONE');
+    out.push('CATEGORY-TRANSMITTER: ' + (k.transmitter || 'ONE'));
     const grid = isRover(contest, log) ? ((qs.find((q) => q.s && q.s[0]) || { s: [log.myGrid] }).s || [])[0] : cf.grid;
     if (cab.gridLocator && grid) out.push('GRID-LOCATOR: ' + grid);
   }
   out.push('CLAIMED-SCORE: ' + T.score);
   if (cf.club) out.push('CLUB: ' + cf.club);
-  out.push('OPERATORS: ' + (cf.call || ''), 'NAME: ' + (cf.name || ''), 'EMAIL: ' + (cf.email || ''), 'CREATED-BY: ' + createdBy);
+  // Cabrillo 3.0: OPERATORS lines are at most 75 characters; a long list continues on more OPERATORS lines.
+  const opLines = [];
+  for (const o of ops.length ? ops : [cf.call || '']) {
+    if (opLines.length && opLines[opLines.length - 1].length + 1 + o.length <= 75) opLines[opLines.length - 1] += ' ' + o;
+    else opLines.push('OPERATORS: ' + o);
+  }
+  out.push(...opLines, 'NAME: ' + (cf.name || ''), 'EMAIL: ' + (cf.email || ''), 'CREATED-BY: ' + createdBy);
   for (const q of qs) {
     const d = new Date(toMs(q.t)), fr = contest.shared.bands[q.band].cabrillo;
     const mode = cab.qsoMode === 'mode-group' ? modeGroup(q.mode) : q.mode;

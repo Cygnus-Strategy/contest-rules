@@ -48,11 +48,13 @@ The score Callboard shows is a claimed score. The sponsor's log checking decides
 ```
 contests/<id>.yaml     one file per contest
 data/shared.yaml       lists (ARRL sections, states, provinces, NAQP prefixes), bands, modes
+data/dxcc.json         DXCC entities and their call prefixes, from AD1C's Big CTY (npm run dxcc refreshes it)
 schema/                JSON Schemas for the YAML files
 engine/                validate, tally, cabrillo, dupeSheet: plain JavaScript, no dependencies
 fixtures/<id>/         a made-up log per contest with its exact expected score and Cabrillo file
+fixtures/<id>-<name>/  more made-up logs for a contest (a multi-op category, say), naming the contest in log.json
 dist/                  callboard-rules.js, the browser build (npm run build; committed, checked in CI)
-scripts/               validator, YAML loader, fixture updater, browser build
+scripts/               validator, YAML loader, fixture updater, browser build, DXCC table refresh
 test/                  node --test suites
 ```
 
@@ -77,6 +79,10 @@ validate(contest, log, { call: 'W2DEMO', band: '20', mode: 'CW', x: ['ADA', 'FL'
 ```
 
 `tally()` also gives `count` (contacts that score), `practiceCount`, `outside` and the practice contacts' own score; `validate()` gives the exchange you would send (`sent`) and the contacts it would repeat (`worked`).
+
+DX multipliers in the ARRL 10-Meter Contest and RTTY Roundup count DXCC entities, as their rules say: `dxcc(call, shared.dxcc)` gives a call's entity (`JA1DEMO` and `JA2DEMO` are both Japan, `W1AW/KH6` is Hawaii, `VP2E/N1TEST` is Anguilla). A call no prefix matches counts as its own multiplier, and the contact carries `check: 'dxcc-unknown'` so a logger can ask the operator to look again. `check` is also `'location-expected'` when a W/VE station sent a number instead of its state, and `'itu-region'` when a maritime mobile sent something other than ITU region 1, 2 or 3.
+
+Multi-op categories ask for every operator's call: `operatorsField(contest, log)` says whether a log's category wants them (`'required'`, `'optional'` for a rover or Field Day, `''` for single op), and `cabrillo()` writes `cfg.ops` (calls separated by spaces or commas) to the OPERATORS lines.
 
 In a browser, use the build: one script with no dependencies that holds the engine and every contest, already compiled from YAML to JSON, so no YAML parser ships to the browser.
 
@@ -111,3 +117,5 @@ npm run build        # rewrite dist/callboard-rules.js after changing contests/,
 ## License
 
 BSD 3-Clause. See [LICENSE](LICENSE).
+
+`data/dxcc.json` is made from the Big CTY country file by Jim Reisert, AD1C ([country-files.com](https://www.country-files.com/big-cty/)), under the MIT License. Its notice is in the file and at the top of `dist/callboard-rules.js`.

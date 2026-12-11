@@ -25,13 +25,21 @@ categories:
   - id: SOQ
     label: Single op, QRP
     cabrillo: {operator: SINGLE-OP, band: ALL, mode: DG, power: QRP}
+  # VII: a rover has no more than two operators; OPERATORS lists them.
   - id: R
     label: Rover
     rover: true
+    operators: optional
     cabrillo: {operator: ROVER, band: ALL, mode: DG, power: LOW}
   - id: HT
     label: Hilltopper (6 h, 100 W)
     cabrillo: {operator: HILLTOPPER, band: ALL, mode: DG, power: LOW}
+  # VII: two or more operators, one signal per band. The log robot rejects a multi-op log without the operators' calls.
+  - id: MO
+    label: Multi-op
+    powers: [LOW, HIGH]
+    operators: required
+    cabrillo: {operator: MULTI-OP, band: ALL, mode: DG, transmitter: UNLIMITED}
 
 exchange:
   received:

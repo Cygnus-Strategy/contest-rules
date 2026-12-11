@@ -18,5 +18,47 @@
   {
     "contact": {"band": "10", "mode": "CW", "call": "W2DEMO", "x": ["60", "NY"]},
     "expected": {"call": "ok", "exchange": ["60", "NY"], "errors": ["bad", ""], "dupe": false, "newMultiplier": true, "sent": ["599", "CO"], "worked": []}
+  },
+  {
+    "contact": {"band": "10", "mode": "PH", "call": "JA3DEMO", "x": ["", "40"]},
+    "expected": {"call": "ok", "exchange": ["59", "40"], "errors": ["", ""], "dupe": false, "newMultiplier": false, "sent": ["59", "CO"], "worked": []}
+  },
+  {
+    "contact": {"band": "10", "mode": "CW", "call": "JA3DEMO", "x": ["", "40"]},
+    "expected": {"call": "ok", "exchange": ["599", "40"], "errors": ["", ""], "dupe": false, "newMultiplier": true, "sent": ["599", "CO"], "worked": []}
+  },
+  {
+    "contact": {"band": "10", "mode": "PH", "call": "KG4/N1TEST", "x": ["", "5"]},
+    "expected": {"call": "ok", "exchange": ["59", "5"], "errors": ["", ""], "dupe": false, "newMultiplier": true, "sent": ["59", "CO"], "worked": []}
+  },
+  {
+    "contact": {"band": "10", "mode": "PH", "call": "N2DEMO/AM", "x": ["", "5"]},
+    "expected": {"call": "ok", "exchange": ["59", "5"], "errors": ["", ""], "dupe": false, "newMultiplier": false, "sent": ["59", "CO"], "worked": []}
+  },
+  {
+    "contact": {"band": "10", "mode": "PH", "call": "W2DEMO/MM", "x": ["", "4"]},
+    "expected": {
+      "call": "ok",
+      "exchange": ["59", "4"],
+      "errors": ["", ""],
+      "dupe": false,
+      "newMultiplier": false,
+      "check": "itu-region",
+      "sent": ["59", "CO"],
+      "worked": []
+    }
+  },
+  {
+    "contact": {"band": "10", "mode": "PH", "call": "Q2DEMO", "x": ["", "9"]},
+    "expected": {
+      "call": "ok",
+      "exchange": ["59", "9"],
+      "errors": ["", ""],
+      "dupe": false,
+      "newMultiplier": true,
+      "check": "dxcc-unknown",
+      "sent": ["59", "CO"],
+      "worked": []
+    }
   }
 ]

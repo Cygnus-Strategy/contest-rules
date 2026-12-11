@@ -1,8 +1,17 @@
 {
-  "description": "Classic rover: dupes reset when you change grids, and every grid you operate from adds a multiplier.",
+  "description": "Classic rover: dupes reset when you change grids, and every grid you operate from adds a multiplier. Two operators (VCAT.5.2.1): both calls in OPERATORS, and CATEGORY-OPERATOR: MULTI-OP.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
-    "cfg": {"call": "N0CALL", "grid": "DM79", "sec": "CO", "name": "Sam Example", "email": "n0call@example.com", "club": "Example Radio Club", "cat": "R"},
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "R",
+      "ops": "N0CALL W2DEMO"
+    },
     "myGrid": "DN80",
     "mode": "FM",
     "qsos": [

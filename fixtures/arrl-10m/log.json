@@ -1,5 +1,5 @@
 {
-  "description": "Single op, phone only, entered after logging CW too: CW contacts are left out of the score and the file. Mixed mode from Colorado: CW 4 points, phone 2; the same station counts once per mode; DX multipliers by prefix from their serial.",
+  "description": "Single op, phone only, entered after logging CW too: CW contacts are left out of the score and the file. Mixed mode from Colorado: CW 4 points, phone 2; the same station counts once per mode. DX multipliers are DXCC entities from the call (rules 5.2.3): JA2DEMO is Japan again, VP2E/N1TEST is Anguilla, a maritime mobile counts its ITU region (5.2.4), an unknown prefix counts as its own and is flagged, and a US call (K3FAKE) sending a number is flagged.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -24,7 +24,12 @@
       {"id": 6, "t": "2026-12-12T00:05Z", "band": "10", "mode": "PH", "call": "JA1DEMO", "x": ["59", "15"], "s": ["59", "CO"]},
       {"id": 7, "t": "2026-12-12T00:06Z", "band": "10", "mode": "CW", "call": "VE3MOCK", "x": ["579", "ON"], "s": ["599", "CO"]},
       {"id": 8, "t": "2026-12-12T00:07Z", "band": "10", "mode": "PH", "call": "XE1FAKE", "x": ["59", "JAL"], "s": ["59", "CO"]},
-      {"id": 9, "t": "2026-12-12T00:08Z", "band": "10", "mode": "PH", "call": "KP4TEST", "x": ["59", "33"], "s": ["59", "CO"]}
+      {"id": 9, "t": "2026-12-12T00:08Z", "band": "10", "mode": "PH", "call": "KP4TEST", "x": ["59", "33"], "s": ["59", "CO"]},
+      {"id": 10, "t": "2026-12-12T00:09Z", "band": "10", "mode": "PH", "call": "JA2DEMO", "x": ["59", "22"], "s": ["59", "CO"]},
+      {"id": 11, "t": "2026-12-12T00:10Z", "band": "10", "mode": "PH", "call": "VP2E/N1TEST", "x": ["59", "3"], "s": ["59", "CO"]},
+      {"id": 12, "t": "2026-12-12T00:11Z", "band": "10", "mode": "PH", "call": "N1TEST/MM", "x": ["59", "2"], "s": ["59", "CO"]},
+      {"id": 13, "t": "2026-12-12T00:12Z", "band": "10", "mode": "PH", "call": "Q1DEMO", "x": ["59", "7"], "s": ["59", "CO"]},
+      {"id": 14, "t": "2026-12-12T00:13Z", "band": "10", "mode": "PH", "call": "K3FAKE", "x": ["59", "12"], "s": ["59", "CO"]}
     ]
   }
 }

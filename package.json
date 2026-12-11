@@ -1,6 +1,6 @@
 {
   "name": "contest-rules",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Ham radio contest definitions, scoring and Cabrillo output used by Callboard.",
   "license": "BSD-3-Clause",
   "private": true,
@@ -17,7 +17,8 @@
     "validate": "node scripts/validate.js",
     "test": "node --test",
     "fixture": "node scripts/update-fixture.js",
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "dxcc": "node scripts/dxcc.js"
   },
   "dependencies": {
     "yaml": "2.9.1"

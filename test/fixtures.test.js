@@ -2,22 +2,22 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, contestIds, loadContest, loadShared } from '../scripts/load.js';
+import { ROOT, fixtureContact, fixtureContest, fixtureIds, loadContest, loadShared } from '../scripts/load.js';
 import { cabrillo, dupeSheet, isRover, nextSerial, sentExchange, tally, validate } from '../engine/index.js';
 
 const shared = loadShared();
 const read = (/** @type {string} */ id, /** @type {string} */ f) => fs.readFileSync(path.join(ROOT, 'fixtures', id, f), 'utf8');
 const json = (/** @type {string} */ id, /** @type {string} */ f) => JSON.parse(read(id, f));
 
-for (const id of contestIds()) {
-  const contest = loadContest(id, shared);
+for (const id of fixtureIds()) {
+  const contest = loadContest(fixtureContest(id), shared);
   const fx = json(id, 'log.json');
   const log = () => structuredClone(fx.log);
 
   test(`${id}: score`, () => {
     const exp = json(id, 'expected.json'), T = tally(contest, log());
     assert.deepEqual(
-      { score: T.score, description: T.description, points: T.points, multipliers: T.multipliers, scoreMultipliers: T.scoreMultipliers, ownGrids: T.ownGrids, byBand: T.byBand, count: T.count, outside: T.outside, practiceCount: T.practiceCount, practice: T.practice, contacts: T.contacts.map((q) => ({ id: q.id, dupe: q.dupe, mult: q.mult, practice: q.practice, outside: q.outside })) },
+      { score: T.score, description: T.description, points: T.points, multipliers: T.multipliers, scoreMultipliers: T.scoreMultipliers, ownGrids: T.ownGrids, byBand: T.byBand, count: T.count, outside: T.outside, practiceCount: T.practiceCount, practice: T.practice, contacts: T.contacts.map(fixtureContact) },
       exp);
   });
 
@@ -35,7 +35,7 @@ for (const id of contestIds()) {
   test(`${id}: entry checks`, () => {
     for (const { contact, expected } of json(id, 'validate.json')) {
       const v = validate(contest, log(), contact);
-      assert.deepEqual({ call: v.call, exchange: v.exchange, errors: v.fields.map((f) => f.error), dupe: v.dupe, newMultiplier: v.newMultiplier, sent: v.sent, worked: v.worked.map((q) => q.id) }, expected, JSON.stringify(contact));
+      assert.deepEqual({ call: v.call, exchange: v.exchange, errors: v.fields.map((f) => f.error), dupe: v.dupe, newMultiplier: v.newMultiplier, ...(v.check ? { check: v.check } : {}), sent: v.sent, worked: v.worked.map((q) => q.id) }, expected, JSON.stringify(contact));
     }
   });
 

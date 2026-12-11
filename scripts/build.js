@@ -14,7 +14,7 @@ import path from 'node:path';
 import { ROOT, contestIds, loadShared, readContest } from './load.js';
 
 const OUT = path.join(ROOT, 'dist', 'callboard-rules.js');
-const MODULES = ['geo', 'named', 'index']; // dependency order
+const MODULES = ['geo', 'dxcc', 'named', 'index']; // dependency order
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
 /** One engine module as a function scope: imports become destructuring, exports the returned object. */
@@ -36,12 +36,26 @@ function wrap(/** @type {string} */ name) {
   return `const __${name} = (() => {\n${imports.join('\n')}${imports.length ? '\n' : ''}${src}\nreturn { ${[...new Set(exported)].join(', ')} };\n})();`;
 }
 
+/** Words of a text in lines of at most n characters. */
+function wrapText(/** @type {string} */ text, /** @type {number} */ n) {
+  const lines = [''];
+  for (const w of text.split(/\s+/)) {
+    if (lines[lines.length - 1] && lines[lines.length - 1].length + 1 + w.length > n) lines.push(w);
+    else lines[lines.length - 1] += (lines[lines.length - 1] ? ' ' : '') + w;
+  }
+  return lines;
+}
+
 export function build() {
   const shared = loadShared();
   const raw = contestIds().map((id) => readContest(id));
   return [
     `/*! contest-rules ${pkg.version} | BSD-3-Clause | https://github.com/Cygnus-Strategy/contest-rules`,
-    ` * Built by scripts/build.js from engine/, contests/ and data/. Do not edit: change the sources and build again. */`,
+    ` * Built by scripts/build.js from engine/, contests/ and data/. Do not edit: change the sources and build again.`,
+    ` *`,
+    ` * The DXCC prefix table (shared.dxcc) is from ${shared.dxcc.version}, by Jim Reisert AD1C, country-files.com:`,
+    ...wrapText(shared.dxcc.license, 110).map((l) => ' * ' + l),
+    ` */`,
     `(() => {`,
     `'use strict';`,
     ...MODULES.map(wrap),

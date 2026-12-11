@@ -1,0 +1,31 @@
+{
+  "contest": "cq-vhf",
+  "description": "Multi-op (VII: two or more operators, one signal per band), low power, from one grid: CATEGORY-OPERATOR: MULTI-OP, CATEGORY-TRANSMITTER: UNLIMITED, and every operator in OPERATORS (the log robot rejects a multi-op log without them).",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "MO",
+      "ops": "N0CALL W2DEMO K3FAKE",
+      "power": "LOW"
+    },
+    "myGrid": "DM79",
+    "mode": "FM",
+    "qsos": [
+      {"id": 1, "t": "2027-07-02T14:00Z", "band": "50", "mode": "PH", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 2, "t": "2027-07-03T14:01Z", "band": "50", "mode": "PH", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 3, "t": "2027-07-03T14:02Z", "band": "144", "mode": "FM", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 4, "t": "2027-07-03T14:03Z", "band": "144", "mode": "CW", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 5, "t": "2027-07-03T14:10Z", "band": "50", "mode": "CW", "call": "W2DEMO", "x": ["DN70"], "s": ["DM79"]},
+      {"id": 6, "t": "2027-07-03T14:12Z", "band": "144", "mode": "PH", "call": "K3FAKE/R", "x": ["DM78"], "s": ["DM79"]},
+      {"id": 7, "t": "2027-07-03T17:20Z", "band": "50", "mode": "PH", "call": "N1TEST", "x": ["DM79"], "s": ["DM79"]},
+      {"id": 8, "t": "2027-07-03T17:21Z", "band": "144", "mode": "FM", "call": "W2DEMO", "x": ["DN70"], "s": ["DM79"]},
+      {"id": 9, "t": "2027-07-03T17:22Z", "band": "144", "mode": "FM", "call": "K3FAKE/R", "x": ["DM89"], "s": ["DM79"]}
+    ]
+  }
+}

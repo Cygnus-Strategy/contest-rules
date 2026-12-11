@@ -19,7 +19,7 @@
     "modes": { "$ref": "#/$defs/modeList" },
     "setup": {
       "type": "array", "uniqueItems": true,
-      "items": { "enum": ["cat", "grid", "sec", "autoLoc", "power", "chk", "loc10", "opname", "nloc", "fdc", "fdp", "fdop", "wfc", "wpow", "obj"] },
+      "items": { "enum": ["cat", "grid", "sec", "autoLoc", "power", "chk", "loc10", "opname", "nloc", "fdc", "fdp", "fdop", "wfc", "wpow", "obj", "ops"] },
       "description": "Setup questions Callboard asks. Each one is a key in the log's cfg."
     },
     "setupChoices": {
@@ -42,12 +42,15 @@
           "fmOnly": { "type": "boolean" },
           "bands": { "$ref": "#/$defs/bandList" },
           "modes": { "$ref": "#/$defs/modeList" },
+          "powers": { "type": "array", "minItems": 1, "items": { "enum": ["QRP", "LOW", "HIGH"] }, "uniqueItems": true, "description": "Power levels this category allows, when it differs from the contest's powers. Callboard asks for power in Setup when a category has these." },
+          "operators": { "enum": ["required", "optional"], "description": "Setup asks for every operator's call (cfg.ops), written to the Cabrillo OPERATORS lines. required: a multi-op category, whose rules ask for the full list; optional: a category that may have more than one operator (a rover with a co-operator)." },
           "cabrillo": {
             "type": "object", "additionalProperties": false,
             "properties": {
               "operator": { "type": "string" }, "band": { "type": "string" }, "mode": { "type": "string" },
               "power": { "enum": ["QRP", "LOW", "HIGH"] }, "station": { "type": "string" },
-              "assisted": { "enum": ["ASSISTED", "NON-ASSISTED"] }
+              "assisted": { "enum": ["ASSISTED", "NON-ASSISTED"] },
+              "transmitter": { "enum": ["ONE", "TWO", "LIMITED", "UNLIMITED"], "description": "CATEGORY-TRANSMITTER. ONE when left out." }
             }
           }
         }
@@ -191,7 +194,7 @@
         { "type": "object", "additionalProperties": false, "required": ["config"], "properties": { "config": { "type": "string" }, "serialWhen": { "type": "string", "description": "Send the contact number instead when the setup value is this." } } },
         {
           "type": "object", "additionalProperties": false, "required": ["precedence"],
-          "properties": { "precedence": { "type": "object", "additionalProperties": false, "required": ["byPower", "default"], "properties": { "assisted": { "type": "string" }, "byPower": { "type": "object", "additionalProperties": { "type": "string" } }, "default": { "type": "string" } } } }
+          "properties": { "precedence": { "type": "object", "additionalProperties": false, "required": ["byPower", "default"], "properties": { "byCategory": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Precedence by category id, before assisted and power (Sweepstakes M and S)." }, "assisted": { "type": "string" }, "byPower": { "type": "object", "additionalProperties": { "type": "string" } }, "default": { "type": "string" } } } }
         }
       ]
     },
@@ -208,8 +211,8 @@
               "sent": { "type": "integer", "minimum": 0 },
               "chars": { "type": "integer", "minimum": 1, "description": "Use only the first n characters." },
               "when": { "enum": ["their-call-is-rover", "my-log-is-rover"], "description": "Leave the part out unless this holds." },
-              "whenNumber": { "enum": ["dx-prefix"], "description": "If the value is a number, use DX plus the call's prefix instead." },
-              "callRule": { "enum": ["naqp-hi"], "description": "naqp-hi: location HI from an HI-prefix call is the Dominican Republic (HI-DR), not Hawaii." }
+              "whenNumber": { "enum": ["dx-prefix", "arrl-10m-dx", "arrl-rtty-dx"], "description": "If the value is a number, use something from the call instead. dx-prefix: DX plus the call's prefix. arrl-10m-dx: the call's DXCC entity, or a maritime mobile's ITU region. arrl-rtty-dx: the call's DXCC entity, never the US or Canada." },
+              "callRule": { "enum": ["naqp-hi", "arrl-rtty-ak-hi"], "description": "naqp-hi: location HI from an HI-prefix call is the Dominican Republic (HI-DR), not Hawaii. arrl-rtty-ak-hi: AK and HI count as the DXCC entities Alaska and Hawaii, the same multiplier as a KL7 or KH6 sending a number." }
             },
             "oneOf": [{ "required": ["exchange"] }, { "required": ["sent"] }]
           }

@@ -6,7 +6,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { ROOT, contestIds, loadShared, readContest } from './load.js';
-import { SCORE, WHEN, WHEN_NUMBER } from '../engine/named.js';
+import { CALL_RULE, SCORE, WHEN, WHEN_NUMBER } from '../engine/named.js';
 
 const schema = (/** @type {string} */ n) => JSON.parse(fs.readFileSync(path.join(ROOT, 'schema', n), 'utf8'));
 
@@ -55,6 +55,7 @@ export function validateAll() {
       if (part.sent !== undefined && part.sent >= ns) p(`key part refers to sent field ${part.sent}, but only ${ns} are sent`);
       if (part.when && !(part.when in WHEN)) p(`unknown condition ${part.when}`);
       if (part.whenNumber && !(part.whenNumber in WHEN_NUMBER)) p(`unknown replacement ${part.whenNumber}`);
+      if (part.callRule && !(part.callRule in CALL_RULE)) p(`unknown call rule ${part.callRule}`);
     }
     if (!(c.score.method in SCORE)) p(`score method ${c.score.method} is not in engine/named.js`);
     if (c.score.method === 'winter-field-day-objectives' && !c.objectives) p('winter-field-day-objectives needs objectives');
