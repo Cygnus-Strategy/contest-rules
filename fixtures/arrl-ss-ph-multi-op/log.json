@@ -1,0 +1,29 @@
+{
+  "contest": "arrl-ss-ph",
+  "description": "Multioperator (rules 3.3, HCAT.3), high power: sends precedence M (4.2). ELOG.4: OPERATORS lists every operator. Contact 5 is after the contest (practice, its own serial 1); N1TEST/1 dupes N1TEST (COND.2.1).",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "M",
+      "power": "HIGH",
+      "chk": "03",
+      "ops": "N0CALL K3FAKE"
+    },
+    "myGrid": "DM79",
+    "mode": "PH",
+    "qsos": [
+      {"id": 1, "t": "2027-11-20T21:01Z", "band": "40", "mode": "PH", "call": "N1TEST", "x": ["12", "A", "85", "ENY"], "s": ["1", "M", "03", "CO"]},
+      {"id": 2, "t": "2027-11-20T21:02Z", "band": "40", "mode": "PH", "call": "W2DEMO", "x": ["140", "B", "99", "NFL"], "s": ["2", "M", "03", "CO"]},
+      {"id": 3, "t": "2027-11-20T21:03Z", "band": "20", "mode": "PH", "call": "W2DEMO", "x": ["141", "B", "99", "NFL"], "s": ["3", "M", "03", "CO"]},
+      {"id": 4, "t": "2027-11-20T21:04Z", "band": "80", "mode": "PH", "call": "K3FAKE", "x": ["9999", "Q", "61", "SV"], "s": ["4", "M", "03", "CO"]},
+      {"id": 5, "t": "2027-11-22T23:00Z", "band": "20", "mode": "PH", "call": "N4MOCK", "x": ["1", "A", "00", "CO"], "s": ["1", "M", "03", "CO"]},
+      {"id": 6, "t": "2027-11-21T01:00Z", "band": "15", "mode": "PH", "call": "N1TEST/1", "x": ["30", "A", "85", "ENY"], "s": ["5", "M", "03", "CO"]}
+    ]
+  }
+}

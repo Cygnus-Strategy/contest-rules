@@ -1,0 +1,23 @@
+[
+  {
+    "contact": {"band": "10", "mode": "CW", "call": "JA3DEMO", "x": ["", "40"]},
+    "expected": {"call": "ok", "exchange": ["599", "40"], "errors": ["", ""], "dupe": false, "newMultiplier": false, "sent": ["599", "CO"], "worked": []}
+  },
+  {
+    "contact": {"band": "10", "mode": "PH", "call": "KH6/W2DEMO", "x": ["", "14"]},
+    "expected": {
+      "call": "ok",
+      "exchange": ["59", "14"],
+      "errors": ["", ""],
+      "dupe": false,
+      "newMultiplier": true,
+      "check": "location-expected",
+      "sent": ["59", "CO"],
+      "worked": []
+    }
+  },
+  {
+    "contact": {"band": "10", "mode": "CW", "call": "AL7DEMO", "x": ["", "AK"]},
+    "expected": {"call": "ok", "exchange": ["599", "AK"], "errors": ["", ""], "dupe": false, "newMultiplier": true, "sent": ["599", "CO"], "worked": []}
+  }
+]

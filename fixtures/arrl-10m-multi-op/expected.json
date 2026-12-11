@@ -1,0 +1,23 @@
+{
+  "score": 156,
+  "description": "26 points × 6 multipliers",
+  "points": 26,
+  "multipliers": 6,
+  "scoreMultipliers": 6,
+  "ownGrids": 2,
+  "byBand": {"10": 8},
+  "count": 8,
+  "outside": 0,
+  "practiceCount": 0,
+  "practice": {"score": 0, "description": "0 points × 0 multipliers", "points": 0, "multipliers": 0, "contacts": 0},
+  "contacts": [
+    {"id": 1, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 2, "dupe": false, "mult": false, "practice": false, "outside": false},
+    {"id": 3, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 4, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 5, "dupe": false, "mult": false, "practice": false, "outside": false},
+    {"id": 6, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 7, "dupe": false, "mult": true, "practice": false, "outside": false},
+    {"id": 8, "dupe": false, "mult": true, "practice": false, "outside": false}
+  ]
+}

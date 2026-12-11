@@ -50,19 +50,33 @@ categories:
   - id: SOP
     label: Single op portable (10 W)
     cabrillo: {band: ALL, mode: MIXED, power: QRP, station: PORTABLE}
+  # VCAT.5.2.1: a rover has one or two operators (an unlimited rover any number, VCAT 7.1); ELOG.4 lists them.
   - id: R
     label: Classic rover
     rover: true
+    operators: optional
     cabrillo: {band: ALL, mode: MIXED, station: ROVER}
   - id: LR
     label: Limited rover
     rover: true
+    operators: optional
     bands: ['50', '144', '222', '432']
     cabrillo: {band: ALL, mode: MIXED, power: LOW, station: ROVER-LIMITED}
   - id: UR
     label: Unlimited rover
     rover: true
+    operators: optional
     cabrillo: {band: ALL, mode: MIXED, station: ROVER-UNLIMITED}
+  # 3.3, VCAT.8 and VCAT.9: multioperator stations, no power sub-categories, any band. A limited multi-op entry
+  # scores up to four bands (VCAT.9.1): choose them in Bands you have. ELOG.4: OPERATORS lists every operator.
+  - id: LM
+    label: Limited multi-op (4 bands)
+    operators: required
+    cabrillo: {operator: MULTI-OP, band: ALL, mode: MIXED, station: FIXED, transmitter: LIMITED}
+  - id: UM
+    label: Unlimited multi-op
+    operators: required
+    cabrillo: {operator: MULTI-OP, band: ALL, mode: MIXED, station: FIXED, transmitter: UNLIMITED}
 
 exchange:
   received:

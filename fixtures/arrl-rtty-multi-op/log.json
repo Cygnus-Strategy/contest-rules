@@ -1,0 +1,36 @@
+{
+  "contest": "arrl-rtty",
+  "description": "Multioperator, single transmitter (rules 3.4, HCAT.3.2), low power, from Japan. ELOG.4: OPERATORS lists every operator.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "JA1DEMO",
+      "grid": "DM79",
+      "sec": "DX",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "MS",
+      "power": "LOW",
+      "loc10": "DX",
+      "ops": "JA1DEMO JA2DEMO"
+    },
+    "myGrid": "DM79",
+    "mode": "RY",
+    "qsos": [
+      {"id": 1, "t": "2027-01-01T18:00Z", "band": "20", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "1"]},
+      {"id": 2, "t": "2027-01-02T18:01Z", "band": "20", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "1"]},
+      {"id": 3, "t": "2027-01-02T18:02Z", "band": "40", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "2"]},
+      {"id": 4, "t": "2027-01-02T18:03Z", "band": "40", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "3"]},
+      {"id": 5, "t": "2027-01-02T18:04Z", "band": "20", "mode": "RY", "call": "VE3MOCK", "x": ["599", "ON"], "s": ["599", "4"]},
+      {"id": 6, "t": "2027-01-02T18:05Z", "band": "15", "mode": "RY", "call": "DL1TEST", "x": ["599", "101"], "s": ["599", "5"]},
+      {"id": 7, "t": "2027-01-02T18:06Z", "band": "10", "mode": "RY", "call": "W2DEMO", "x": ["599", "NY"], "s": ["599", "6"]},
+      {"id": 8, "t": "2027-01-02T18:07Z", "band": "10", "mode": "RY", "call": "JA2DEMO", "x": ["599", "7"], "s": ["599", "7"]},
+      {"id": 9, "t": "2027-01-02T18:08Z", "band": "10", "mode": "RY", "call": "KL7FAKE", "x": ["599", "12"], "s": ["599", "8"]},
+      {"id": 10, "t": "2027-01-02T18:09Z", "band": "15", "mode": "RY", "call": "N2DEMO", "x": ["599", "AK"], "s": ["599", "9"]},
+      {"id": 11, "t": "2027-01-02T18:10Z", "band": "15", "mode": "RY", "call": "W1AW/KH6", "x": ["599", "3"], "s": ["599", "10"]},
+      {"id": 12, "t": "2027-01-02T18:11Z", "band": "15", "mode": "RY", "call": "VE3MOCK", "x": ["599", "88"], "s": ["599", "11"]},
+      {"id": 13, "t": "2027-01-02T18:12Z", "band": "20", "mode": "RY", "call": "DL2TEST", "x": ["599", "14"], "s": ["599", "12"]}
+    ]
+  }
+}

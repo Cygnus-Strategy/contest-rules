@@ -1,5 +1,5 @@
 {
-  "description": "Class 2O, QRP, with objectives: 100% alternative power implies station equipment, away from home, and three contacts on six bands and two mode groups counted from the log.",
+  "description": "Class 2O, QRP, with objectives: 100% alternative power implies station equipment, away from home, and three contacts on six bands and two mode groups counted from the log. Every operator's call goes in OPERATORS (2027 rules, Cabrillo example).",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -11,7 +11,8 @@
       "club": "Example Radio Club",
       "wfc": "2O",
       "wpow": "QRP",
-      "obj": ["alt100", "away", "b12"]
+      "obj": ["alt100", "away", "b12"],
+      "ops": "N0CALL K3FAKE"
     },
     "myGrid": "DM79",
     "mode": "DG",

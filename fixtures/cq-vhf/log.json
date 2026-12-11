@@ -1,8 +1,17 @@
 {
-  "description": "Rover: 2 m counts 2 points; dupes and grid multipliers reset in each grid the rover operates from.",
+  "description": "Rover: 2 m counts 2 points; dupes and grid multipliers reset in each grid the rover operates from. Two operators (VII: no more than two): both calls in OPERATORS; the category stays ROVER.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
-    "cfg": {"call": "N0CALL", "grid": "DM79", "sec": "CO", "name": "Sam Example", "email": "n0call@example.com", "club": "Example Radio Club", "cat": "R"},
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "R",
+      "ops": "N0CALL W2DEMO"
+    },
     "myGrid": "DM78",
     "mode": "FM",
     "qsos": [

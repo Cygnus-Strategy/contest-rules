@@ -3,6 +3,7 @@
 // Each one is small and pure. Add a new one here, add its name to the schema, and cover it with a fixture.
 
 import { distanceKm } from './geo.js';
+import { dxcc, dxccEntity } from './dxcc.js';
 
 /** @typedef {import('./index.js').Contest} Contest */
 /** @typedef {import('./index.js').Log} Log */
@@ -46,15 +47,78 @@ export const WHEN = {
   'my-log-is-rover': (/** @type {Contest} */ c, /** @type {Log} */ lg) => isRover(c, lg),
 };
 
-/** Replacements a key part can make (`whenNumber`): a serial number in place of a location means DX. */
+/**
+ * A multiplier key part, or null when the contact is no multiplier, with what to check about it.
+ * `check` names why the operator should look again: 'dxcc-unknown' (no DXCC prefix matches the call: it counts as its
+ * own multiplier until fixed), 'location-expected' (a W/VE station sent a number, not its state or province) or
+ * 'itu-region' (a maritime mobile sent something other than ITU region 1, 2 or 3).
+ * @typedef {string|null|{key: string|null, check: string}} KeyPart
+ */
+
+/** A DXCC entity as a multiplier key: DX: and its primary prefix (DX:JA, DX:KH6). */
+const dxKey = (/** @type {{prefix?: string}} */ d) => 'DX:' + d.prefix;
+
+/**
+ * Replacements a key part can make (`whenNumber`): a serial number in place of a location means DX.
+ * @type {Record<string, (q: Contact, v: string, c: Contest) => KeyPart>}
+ */
 export const WHEN_NUMBER = {
-  'dx-prefix': (/** @type {Contact} */ q) => 'DX' + callPrefix(q.call),
+  'dx-prefix': (q) => 'DX' + callPrefix(q.call),
+  /* ARRL 10-Meter rules 5.2: DXCC entities and ITU regions (maritime mobiles send their region, 4.4). Aeronautical
+     mobiles count for contact credit only (OPRG.5.1). W/VE, Mexican, Alaska and Hawaii stations send a state (4.2). */
+  'arrl-10m-dx': (q, v, c) => {
+    const d = dxcc(q.call, c.shared.dxcc);
+    if (d.mm) return /^[1-3]$/.test(v) ? 'ITU' + v : { key: null, check: 'itu-region' };
+    if (d.am) return null;
+    if (d.unknown) return { key: 'DX?' + callPrefix(q.call), check: 'dxcc-unknown' };
+    return [291, 1, 50, 6, 110].includes(/** @type {number} */ (d.n)) ? { key: dxKey(d), check: 'location-expected' } : dxKey(d);
+  },
+  /* ARRL RTTY Roundup rules 5.2.2: DXCC entities except the US and Canada; Alaska and Hawaii count as DXCC entities.
+     Maritime and aeronautical mobiles count for contact credit only (OPRG.5.1). */
+  'arrl-rtty-dx': (q, v, c) => {
+    const d = dxcc(q.call, c.shared.dxcc);
+    if (d.mm || d.am) return null;
+    if (d.unknown) return { key: 'DX?' + callPrefix(q.call), check: 'dxcc-unknown' };
+    return d.n === 291 || d.n === 1 ? { key: null, check: 'location-expected' } : dxKey(d);
+  },
 };
 
-/** Rules that change a key part's value by the call (`callRule`). */
+/**
+ * Rules that change a key part's value by the call (`callRule`).
+ * @type {Record<string, (v: string, q: Contact, c: Contest) => string>}
+ */
 export const CALL_RULE = {
   /* NAQP rule 11: other North American entities log their DXCC prefix, so the Dominican Republic (HI) logs the same code as Hawaii. */
-  'naqp-hi': (/** @type {string} */ v, /** @type {Contact} */ q) => (v === 'HI' && /^HI\d/.test(baseCall(q.call)) ? 'HI-DR' : v),
+  'naqp-hi': (v, q) => (v === 'HI' && /^HI\d/.test(baseCall(q.call)) ? 'HI-DR' : v),
+  /* RTTY Roundup 5.2.2: Hawaii (KH6) and Alaska (KL7) count as DXCC entities, so AK and HI are the same multiplier as their entity. */
+  'arrl-rtty-ak-hi': (v, q, c) => (v === 'AK' || v === 'HI' ? dxKey(dxccEntity(v === 'AK' ? 6 : 110, c.shared.dxcc)) : v),
+};
+
+/**
+ * Every operator's call from setup (cfg.ops: calls separated by spaces or commas), upper case, each once, in order.
+ * @param {Record<string, any>} [cfg]
+ */
+export const operatorCalls = (cfg) => [...new Set(String((cfg || {}).ops || '').toUpperCase().split(/[\s,;]+/).filter(Boolean))];
+
+/**
+ * Whether Setup asks for every operator's call for this log: 'required' (a multi-op category, whose rules ask for the
+ * full list in the Cabrillo OPERATORS lines), 'optional' (a category or contest that may have more than one operator)
+ * or '' (single op: OPERATORS is the station's own call).
+ * @param {Contest} contest @param {Log} log
+ * @returns {''|'optional'|'required'}
+ */
+export function operatorsField(contest, log) {
+  const k = category(contest, log);
+  if (k && k.operators) return k.operators;
+  if (!(contest.setup || []).includes('ops')) return '';
+  const fd = (contest.cabrillo.headers || []).some((/** @type {any} */ h) => h.named === 'fd-operator');
+  return fd && fdGroup(log) ? 'required' : 'optional';
+}
+
+/** Field Day: setup's choice of operators, else a group by class letter (A or F). */
+const fdGroup = (/** @type {Log} */ lg) => {
+  const cf = lg.cfg || {}, l = (/^\d+([A-F])/.exec(cf.fdc || '') || [0, 'D'])[1];
+  return cf.fdop ? cf.fdop === 'MULTI-OP' : l === 'A' || l === 'F';
 };
 
 /**
@@ -72,14 +136,14 @@ export function outsideCategory(contest, log, q) {
 
 /**
  * Header values worked out from setup (`cabrillo.headers[].named`).
- * Field Day: class letter A or F means a group (MULTI-OP) unless setup says otherwise; A and B are portable, C mobile,
- * D, E and F fixed; the power multiplier gives the power (x5 QRP, x2 LOW, x1 HIGH).
+ * Field Day: class letter A or F means a group (MULTI-OP) unless setup says otherwise, and so does listing more than
+ * one operator; A and B are portable, C mobile, D, E and F fixed; the power multiplier gives the power (x5 QRP, x2 LOW, x1 HIGH).
  * @type {Record<string, (c: Contest, lg: Log) => string>}
  */
 export const HEADER = {
   'fd-operator': (c, lg) => {
-    const cf = lg.cfg || {}, l = (/^\d+([A-F])/.exec(cf.fdc || '') || [0, 'D'])[1];
-    return cf.fdop || (l === 'A' || l === 'F' ? 'MULTI-OP' : 'SINGLE-OP');
+    const cf = lg.cfg || {};
+    return cf.fdop || (fdGroup(lg) || operatorCalls(cf).length > 1 ? 'MULTI-OP' : 'SINGLE-OP');
   },
   'fd-power': (c, lg) => ({ 5: 'QRP', 1: 'HIGH' })[/** @type {1|5} */ (+(lg.cfg || {}).fdp)] || 'LOW',
   'fd-station': (c, lg) => ({ A: 'PORTABLE', B: 'PORTABLE', C: 'MOBILE' })[/** @type {'A'} */ ((/^\d+([A-F])/.exec((lg.cfg || {}).fdc || '') || [0, 'D'])[1])] || 'FIXED',

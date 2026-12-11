@@ -25,6 +25,19 @@ categories:
   - id: SOU
     label: Single op unlimited
     cabrillo: {band: ALL, mode: RTTY, assisted: ASSISTED}
+  # Rules 3.4 and HCAT.3: multioperator single transmitter (low or high power) and multitransmitter (high power, one
+  # signal per band). ELOG.4: the Cabrillo OPERATORS field lists every operator. Multioperator two transmitter isn't
+  # offered: ELOG.5 asks which transmitter made each contact, which Callboard doesn't record.
+  - id: MS
+    label: Multi-op, one transmitter
+    powers: [LOW, HIGH]
+    operators: required
+    cabrillo: {operator: MULTI-OP, band: ALL, mode: RTTY, assisted: ASSISTED, transmitter: ONE}
+  - id: MM
+    label: Multi-op, multi-transmitter
+    powers: [HIGH]
+    operators: required
+    cabrillo: {operator: MULTI-OP, band: ALL, mode: RTTY, assisted: ASSISTED, transmitter: UNLIMITED}
 powers: [QRP, LOW, HIGH]
 
 exchange:
@@ -46,16 +59,18 @@ exchange:
 
 dupe: [band, call]
 
+# Rules 5.2.2: US states and DC, Canadian provinces and territories, and DXCC entities other than the US and Canada,
+# each once. Hawaii (KH6) and Alaska (KL7) count as DXCC entities, so AK and HI are their entity too.
 multiplier:
   label: Multipliers
   key:
-    - {exchange: 1, whenNumber: dx-prefix}
+    - {exchange: 1, whenNumber: arrl-rtty-dx, callRule: arrl-rtty-ak-hi}
 
 points: {fixed: 1}
 
 score:
   method: points-times-multipliers
-  text: '{points:point} × {multipliers:multiplier} (DX counted by prefix, an estimate)'
+  text: '{points:point} × {multipliers:multiplier}'
 
 editions:
   - year: 2027

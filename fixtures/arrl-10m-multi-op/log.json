@@ -1,0 +1,31 @@
+{
+  "contest": "arrl-10m",
+  "description": "Multioperator, single transmitter (rules 3.3, HCAT.3), high power, mixed mode. Every operator's call goes in the OPERATORS lines (ELOG.4), wrapped at 75 characters. KH6 and KL7 send a state and count as US states (5.2.2.1); W1AW/KH6 is Hawaii; 4U1UN is the United Nations HQ; JA2DEMO counts once per mode with JA1DEMO.",
+  "options": {"createdBy": "Callboard 0.3"},
+  "log": {
+    "cfg": {
+      "call": "N0CALL",
+      "grid": "DM79",
+      "sec": "CO",
+      "name": "Sam Example",
+      "email": "n0call@example.com",
+      "club": "Example Radio Club",
+      "cat": "MS",
+      "power": "HIGH",
+      "loc10": "CO",
+      "ops": "N0CALL, N1TEST W2DEMO K3FAKE N4DEMO W5FAKE K6TEST N7MOCK W8DEMO K9FAKE KA1DEMO n1test"
+    },
+    "myGrid": "DM79",
+    "mode": "CW",
+    "qsos": [
+      {"id": 1, "t": "2026-12-12T00:00Z", "band": "10", "mode": "CW", "call": "JA1DEMO", "x": ["599", "1"], "s": ["599", "CO"]},
+      {"id": 2, "t": "2026-12-12T00:01Z", "band": "10", "mode": "CW", "call": "JA2DEMO", "x": ["599", "5"], "s": ["599", "CO"]},
+      {"id": 3, "t": "2026-12-12T00:02Z", "band": "10", "mode": "PH", "call": "JA2DEMO", "x": ["59", "6"], "s": ["59", "CO"]},
+      {"id": 4, "t": "2026-12-12T00:03Z", "band": "10", "mode": "CW", "call": "KH6DEMO", "x": ["599", "HI"], "s": ["599", "CO"]},
+      {"id": 5, "t": "2026-12-12T00:04Z", "band": "10", "mode": "CW", "call": "W1AW/KH6", "x": ["599", "HI"], "s": ["599", "CO"]},
+      {"id": 6, "t": "2026-12-12T00:05Z", "band": "10", "mode": "PH", "call": "4U1UN", "x": ["59", "12"], "s": ["59", "CO"]},
+      {"id": 7, "t": "2026-12-12T00:06Z", "band": "10", "mode": "CW", "call": "KL7FAKE/W4", "x": ["599", "FL"], "s": ["599", "CO"]},
+      {"id": 8, "t": "2026-12-12T00:07Z", "band": "10", "mode": "PH", "call": "XE1FAKE", "x": ["59", "JAL"], "s": ["59", "CO"]}
+    ]
+  }
+}

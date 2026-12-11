@@ -42,6 +42,13 @@ categories:
     label: Single op unlimited, CW only
     modes: [CW]
     cabrillo: {band: 10M, mode: CW, assisted: ASSISTED}
+  # Rules 3.3 and HCAT.3: multioperator, single transmitter, mixed mode only, low or high power, spotting allowed.
+  # ELOG.4: the Cabrillo OPERATORS field lists every operator.
+  - id: MS
+    label: Multi-op, one transmitter
+    powers: [LOW, HIGH]
+    operators: required
+    cabrillo: {operator: MULTI-OP, band: 10M, mode: MIXED, assisted: ASSISTED, transmitter: ONE}
 powers: [QRP, LOW, HIGH]
 
 exchange:
@@ -63,11 +70,13 @@ exchange:
 
 dupe: [call, mode]
 
+# Rules 5.2: states (Alaska and Hawaii are states, 5.2.2.1), DC, Canadian areas and Mexican states from the exchange;
+# DXCC entities and ITU regions (maritime mobiles send theirs, 4.4) from a DX station's call; each once per mode.
 multiplier:
   label: Multipliers
   key:
     - mode
-    - {exchange: 1, whenNumber: dx-prefix}
+    - {exchange: 1, whenNumber: arrl-10m-dx}
 
 points:
   byMode: {CW: 4}
@@ -75,7 +84,7 @@ points:
 
 score:
   method: points-times-multipliers
-  text: '{points:point} × {multipliers:multiplier} (DX counted by prefix, an estimate)'
+  text: '{points:point} × {multipliers:multiplier}'
 
 editions:
   - year: 2026

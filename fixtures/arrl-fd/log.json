@@ -1,5 +1,5 @@
 {
-  "description": "Class 2A on battery (power multiplier 5): phone 1 point, CW and digital 2; FM and phone share a dupe group.",
+  "description": "Class 2A on battery (power multiplier 5): phone 1 point, CW and digital 2; FM and phone share a dupe group. Every operator's call goes in OPERATORS.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -10,7 +10,8 @@
       "email": "n0call@example.com",
       "club": "Example Radio Club",
       "fdc": "2A",
-      "fdp": "5"
+      "fdp": "5",
+      "ops": "N0CALL N1TEST W2DEMO"
     },
     "myGrid": "DM79",
     "mode": "PH",

@@ -25,6 +25,12 @@ categories:
   - id: SOA
     label: Single op assisted
     cabrillo: {band: ALL, mode: SSB, assisted: ASSISTED}
+  # Rule 5C: multioperator two transmitter, assistance allowed, two signals at once on different bands, the whole
+  # 12 hours. Both stations log into this one log (sync it to the second device). OPERATORS lists every operator.
+  - id: M2
+    label: Multi-op, two transmitters
+    operators: required
+    cabrillo: {operator: MULTI-OP, band: ALL, mode: SSB, assisted: ASSISTED, transmitter: TWO}
 powers: [LOW, QRP]
 
 exchange:

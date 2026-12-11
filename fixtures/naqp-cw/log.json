@@ -1,5 +1,5 @@
 {
-  "description": "Single op, low power: 1 point a contact, multipliers per band, DX stations count for points but not multipliers. Hawaii and the Dominican Republic both log HI; the HI8 call makes it a separate multiplier.",
+  "description": "Single op, low power: 1 point a contact, multipliers per band, DX stations count for points but not multipliers. Hawaii and the Dominican Republic both log HI; the HI8 call makes it a separate multiplier. Setup still holds an operator list from a multi-op category: single op writes only the station's own call in OPERATORS.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -12,7 +12,8 @@
       "cat": "SO",
       "power": "LOW",
       "opname": "SAM",
-      "nloc": "CO"
+      "nloc": "CO",
+      "ops": "N1TEST W2DEMO"
     },
     "myGrid": "DM79",
     "mode": "CW",

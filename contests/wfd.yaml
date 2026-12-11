@@ -34,7 +34,8 @@ bands:
 defaultBands: ['40', '20', '144']
 modes: [PH, FM, CW, DG]
 
-setup: [wfc, sec, wpow, obj]
+# ops: every operator's call, for the OPERATORS line (2027 rules, Cabrillo log example).
+setup: [wfc, sec, wpow, obj, ops]
 setupChoices:
   wpow:
     - {value: LOW, label: Low (100 W or less)}

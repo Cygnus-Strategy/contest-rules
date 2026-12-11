@@ -25,6 +25,18 @@ categories:
   - id: SOU
     label: Single op unlimited
     cabrillo: {band: ALL, mode: SSB, assisted: ASSISTED}
+  # Rules 3.3 and HCAT.3: multioperator single transmitter, low or high power, spotting allowed; sends precedence M (4.2).
+  # ELOG.4: the Cabrillo OPERATORS field lists every operator.
+  - id: M
+    label: Multi-op, one transmitter
+    powers: [LOW, HIGH]
+    operators: required
+    cabrillo: {operator: MULTI-OP, band: ALL, mode: SSB, assisted: ASSISTED, transmitter: ONE}
+  # HCAT.4: a school club station, run by its students and staff; sends precedence S (4.2). No power sub-categories.
+  - id: SC
+    label: School club
+    operators: optional
+    cabrillo: {band: ALL, mode: SSB, station: SCHOOL}
 powers: [QRP, LOW, HIGH]
 
 exchange:
@@ -39,6 +51,7 @@ exchange:
   sent:
     - serial
     - precedence:
+        byCategory: {M: M, SC: S}
         assisted: U
         byPower: {QRP: Q, LOW: A, HIGH: B}
         default: A

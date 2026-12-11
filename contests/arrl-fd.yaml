@@ -34,7 +34,8 @@ bands:
 defaultBands: ['40', '20', '144']
 modes: [PH, FM, CW, DG]
 
-setup: [fdc, sec, fdp, fdop]
+# ops: every operator's call for the OPERATORS line (a group's class letter A or F, or "More than one" in fdop, needs them).
+setup: [fdc, sec, fdp, fdop, ops]
 setupChoices:
   fdp:
     - {value: '5', label: '×5: 5 W or less, battery/solar'}

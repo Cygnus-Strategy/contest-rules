@@ -28,6 +28,14 @@ Open an "Add a contest" issue first so we can agree it fits. Then copy the conte
 
 If the rule can't be said with the fields below, it needs a small named function in `engine/named.js`. Keep it short and pure, add its name to `schema/contest.schema.json`, and explain it in the pull request.
 
+### The DXCC table
+
+`data/dxcc.json` is made by `npm run dxcc` from the newest [Big CTY](https://www.country-files.com/big-cty/) release (or `npm run dxcc -- <bigcty-YYYYMMDD.zip>` for one you downloaded). It keeps every DXCC entity and its prefixes, and leaves out the file's exact-call exceptions except the international organizations' 4U stations. Refresh it when a new entity or prefix matters for a contest, read the diff, run the tests and say in the pull request which release it is.
+
+### More than one fixture for a contest
+
+A contest's own fixture is `fixtures/<id>/`. To show a second category working (a multi-op entry, say), add `fixtures/<id>-<name>/` with `"contest": "<id>"` in its `log.json`. The tests, `npm run fixture -- <id>-<name>` and Callboard's page test treat it like any other fixture.
+
 ## Test data
 
 Fixtures must not contain real people. Use calls that can't be issued, like `N0CALL`, `N1TEST`, `W2DEMO`, `K3FAKE` or `JA1DEMO` (four-letter suffixes after a single-letter US prefix are never issued). Use `example.com` for email and made-up names like Sam, Alex and Ada. Don't use your own call, a friend's call or anyone's address.
@@ -45,7 +53,7 @@ The schema in `schema/contest.schema.json` is the full reference. Field by field
 | `bands`, `defaultBands`, `modes` | Band ids come from `data/shared.yaml`. Modes are `PH`, `FM`, `CW`, `DG` and `RY`. |
 | `setup` | Questions Callboard asks in Setup. Each is a key in the log's `cfg`, like `sec` or `chk`. |
 | `setupChoices` | Choices for a setup question, as a list or as named lists. |
-| `categories` | Entry categories. `cabrillo` holds the CATEGORY-* values. `rover`, `fmOnly`, `bands` and `modes` change what the category may do. |
+| `categories` | Entry categories. `cabrillo` holds the CATEGORY-* values (`transmitter` is CATEGORY-TRANSMITTER, ONE when left out). `rover`, `fmOnly`, `bands` and `modes` change what the category may do; `powers` lists the power levels it allows; `operators: required` (multi-op) or `optional` (a rover with a co-operator) asks for every operator's call. |
 | `powers` | Power levels offered in Setup. |
 | `exchange.received` | What the other station sends, in order. Each field has a `pattern` (a JavaScript regular expression), or `lists` and `values` of allowed entries, or both. `orNumber` also accepts a serial. `default` fills an empty field by mode, like RST. |
 | `exchange.sent` | What you send: `grid`, `serial`, `{config: <setup key>}`, `{fixed: '599'}`, `{byMode: ...}` or the Sweepstakes `precedence`. |
@@ -59,7 +67,7 @@ The schema in `schema/contest.schema.json` is the full reference. Field by field
 | `submission` | Where and how to send the log. `steps` are plain sentences with `[text](url)` links. |
 | `maintainers` | GitHub handles of people who look after this contest. Empty is fine. |
 
-Key parts (`dupe` and `multiplier.key`) are `band`, `mode`, `modeGroup`, `call`, `baseCall` (the call without anything after a slash), or `{exchange: n}` and `{sent: n}` for a field, counted from 0. A part can add `chars: 4` (first 4 characters), `when: their-call-is-rover` or `when: my-log-is-rover` (left out otherwise), or `whenNumber: dx-prefix` (a number becomes DX plus the call's prefix).
+Key parts (`dupe` and `multiplier.key`) are `band`, `mode`, `modeGroup`, `call`, `baseCall` (the call without anything after a slash), or `{exchange: n}` and `{sent: n}` for a field, counted from 0. A part can add `chars: 4` (first 4 characters), `when: their-call-is-rover` or `when: my-log-is-rover` (left out otherwise), `whenNumber` (a number in place of a location becomes something from the call: `dx-prefix` is DX plus the call's prefix, `arrl-10m-dx` and `arrl-rtty-dx` the call's DXCC entity as those contests count them) or `callRule` (`naqp-hi`, `arrl-rtty-ak-hi`).
 
 ## Releases and how a fix reaches Callboard
 

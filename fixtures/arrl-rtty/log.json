@@ -1,5 +1,5 @@
 {
-  "description": "Sent from outside North America (DX sends a serial): 1 point a contact, one per band, states and provinces as multipliers. Contact 1 is practice: contest serials start again at 1.",
+  "description": "Sent from outside North America (DX sends a serial): 1 point a contact, one per band, states and provinces as multipliers. Contact 1 is practice: contest serials start again at 1. DXCC entities count once (rules 5.2.2): JA2DEMO is Japan, DL2TEST is Germany again, KL7FAKE and an AK from N2DEMO are the same entity, Alaska; W1AW/KH6 is Hawaii; a Canadian sending a number counts no entity and is flagged.",
   "options": {"createdBy": "Callboard 0.3"},
   "log": {
     "cfg": {
@@ -22,7 +22,13 @@
       {"id": 4, "t": "2027-01-02T18:03Z", "band": "40", "mode": "RY", "call": "N1TEST", "x": ["599", "NY"], "s": ["599", "3"]},
       {"id": 5, "t": "2027-01-02T18:04Z", "band": "20", "mode": "RY", "call": "VE3MOCK", "x": ["599", "ON"], "s": ["599", "4"]},
       {"id": 6, "t": "2027-01-02T18:05Z", "band": "15", "mode": "RY", "call": "DL1TEST", "x": ["599", "101"], "s": ["599", "5"]},
-      {"id": 7, "t": "2027-01-02T18:06Z", "band": "10", "mode": "RY", "call": "W2DEMO", "x": ["599", "NY"], "s": ["599", "6"]}
+      {"id": 7, "t": "2027-01-02T18:06Z", "band": "10", "mode": "RY", "call": "W2DEMO", "x": ["599", "NY"], "s": ["599", "6"]},
+      {"id": 8, "t": "2027-01-02T18:07Z", "band": "10", "mode": "RY", "call": "JA2DEMO", "x": ["599", "7"], "s": ["599", "7"]},
+      {"id": 9, "t": "2027-01-02T18:08Z", "band": "10", "mode": "RY", "call": "KL7FAKE", "x": ["599", "12"], "s": ["599", "8"]},
+      {"id": 10, "t": "2027-01-02T18:09Z", "band": "15", "mode": "RY", "call": "N2DEMO", "x": ["599", "AK"], "s": ["599", "9"]},
+      {"id": 11, "t": "2027-01-02T18:10Z", "band": "15", "mode": "RY", "call": "W1AW/KH6", "x": ["599", "3"], "s": ["599", "10"]},
+      {"id": 12, "t": "2027-01-02T18:11Z", "band": "15", "mode": "RY", "call": "VE3MOCK", "x": ["599", "88"], "s": ["599", "11"]},
+      {"id": 13, "t": "2027-01-02T18:12Z", "band": "20", "mode": "RY", "call": "DL2TEST", "x": ["599", "14"], "s": ["599", "12"]}
     ]
   }
 }
