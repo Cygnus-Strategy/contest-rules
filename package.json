@@ -11,7 +11,7 @@
     "./callboard-rules.js": "./dist/callboard-rules.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "validate": "node scripts/validate.js",
