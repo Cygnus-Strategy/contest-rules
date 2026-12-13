@@ -105,7 +105,7 @@ Or resolve each contest yourself with `resolveContest(parsedYaml, parsedShared)`
 
 ## Running the checks
 
-You need Node.js 20 or later.
+You need Node.js 22 or later.
 
 ```
 npm ci

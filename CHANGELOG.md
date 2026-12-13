@@ -2,6 +2,10 @@
 
 What changed for someone's score, log file or entry checks, release by release. Versions follow [semver](https://semver.org/); each is a tag on main.
 
+## Unreleased
+
+- The checks need Node.js 22 or later (`engines`), because Node.js 20 reached its end of life on 2026-04-30. CI runs Node.js 26.14.0. No score, log file or entry check changes.
+
 ## 1.2.0 (2026-12-10)
 
 DX multipliers by DXCC entity, and multi-op categories with every operator in the log file.
